@@ -2166,7 +2166,7 @@
         },
         {
             "name": "AdydForm",
-            "id": "component-AdydForm-0b94f9025baab831192cec0f55d8ba4224ea86ab01805773b4fea30e5ee8522bf7fbe59f1527e6495fbf84028029104864e9b44f1481d11a0e063c1e65181497",
+            "id": "component-AdydForm-d8f49fc427d69363880340ec1fe5133b6783f959ee2eea48bffd224a76f613030fe654ed97d440b33794f5179e501a09fac28fbac043c93a3c0954509174d4c4",
             "file": "projects/components/src/lib/adyd-form/adyd-form.ts",
             "changeDetection": "ChangeDetectionStrategy.OnPush",
             "encapsulation": [],
@@ -2187,23 +2187,7 @@
             "hostDirectives": [],
             "inputsClass": [
                 {
-                    "name": "formData",
-                    "coverageIgnore": false,
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "FormlyFieldConfig[]",
-                    "indexKey": "",
-                    "optional": false,
-                    "description": "",
-                    "line": 33,
-                    "rawdescription": "\n",
-                    "modifierKind": [
-                        125
-                    ],
-                    "required": true
-                },
-                {
-                    "name": "initialModel",
+                    "name": "editableModel",
                     "coverageIgnore": false,
                     "deprecated": false,
                     "deprecationMessage": "",
@@ -2211,7 +2195,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 31,
+                    "line": 20,
                     "rawdescription": "\n",
                     "modifierKind": [
                         125
@@ -2219,15 +2203,31 @@
                     "required": true
                 },
                 {
-                    "name": "saveConfig",
+                    "name": "formGroupInputSignal",
                     "coverageIgnore": false,
                     "deprecated": false,
                     "deprecationMessage": "",
-                    "type": "AdydFormConfig",
+                    "type": "FormGroup",
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 34,
+                    "line": 18,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        125
+                    ],
+                    "required": true
+                },
+                {
+                    "name": "formlyFields",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "FormlyFieldConfig[]",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 19,
                     "rawdescription": "\n",
                     "modifierKind": [
                         125
@@ -2238,229 +2238,41 @@
             "outputsClass": [],
             "propertiesClass": [
                 {
-                    "name": "apiApplications",
+                    "name": "options",
                     "coverageIgnore": false,
-                    "defaultValue": "inject(API_APPLICATIONS)",
+                    "defaultValue": "{formState: {}}",
                     "deprecated": false,
                     "deprecationMessage": "",
-                    "type": "unknown",
+                    "type": "FormlyFormOptions",
                     "indexKey": "",
                     "optional": false,
-                    "description": "",
-                    "line": 42,
-                    "rawdescription": "\n",
+                    "description": "<p>Opciones de Formly. <code>formState</code> queda disponible en <code>field.options.formState</code>.</p>\n",
+                    "line": 26,
+                    "rawdescription": "\nOpciones de Formly. `formState` queda disponible en `field.options.formState`.",
                     "modifierKind": [
-                        123,
+                        125,
                         148
                     ]
                 },
                 {
-                    "name": "destroyRef",
+                    "name": "projectedField",
                     "coverageIgnore": false,
-                    "defaultValue": "inject(DestroyRef)",
+                    "defaultValue": "contentChild(AdydFormField)",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "type": "unknown",
                     "indexKey": "",
                     "optional": false,
-                    "description": "",
-                    "line": 43,
-                    "rawdescription": "\n",
+                    "description": "<p>Componente proyectado que aporta valores extra al formulario.</p>\n",
+                    "line": 23,
+                    "rawdescription": "\nComponente proyectado que aporta valores extra al formulario.",
                     "modifierKind": [
-                        123,
+                        125,
                         148
-                    ]
-                },
-                {
-                    "name": "editable",
-                    "coverageIgnore": false,
-                    "defaultValue": "signal<boolean>(false)",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "unknown",
-                    "indexKey": "",
-                    "optional": false,
-                    "description": "",
-                    "line": 35,
-                    "rawdescription": "\n",
-                    "modifierKind": [
-                        125
-                    ]
-                },
-                {
-                    "name": "editableModel",
-                    "coverageIgnore": false,
-                    "defaultValue": "linkedSignal(() => structuredClone(this.initialModel()))",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "unknown",
-                    "indexKey": "",
-                    "optional": false,
-                    "description": "",
-                    "line": 32,
-                    "rawdescription": "\n",
-                    "modifierKind": [
-                        125
-                    ]
-                },
-                {
-                    "name": "fields",
-                    "coverageIgnore": false,
-                    "defaultValue": "contentChildren(AdydFormField, {descendants: true})",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "unknown",
-                    "indexKey": "",
-                    "optional": false,
-                    "description": "<p>Componentes proyectados que aportan valores extra al payload de guardado.</p>\n",
-                    "line": 45,
-                    "rawdescription": "\nComponentes proyectados que aportan valores extra al payload de guardado.",
-                    "modifierKind": [
-                        123,
-                        148
-                    ]
-                },
-                {
-                    "name": "form",
-                    "coverageIgnore": false,
-                    "defaultValue": "linkedSignal(() => {\n        this.initialModel(); // Creamos dependencia con el input\n        return new FormGroup({});\n    })",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "unknown",
-                    "indexKey": "",
-                    "optional": false,
-                    "description": "",
-                    "line": 37,
-                    "rawdescription": "\n",
-                    "modifierKind": [
-                        125
-                    ]
-                },
-                {
-                    "name": "formlyFields",
-                    "coverageIgnore": false,
-                    "defaultValue": "computed<FormlyFieldConfig[]>(() =>\n        this.applyEditable(this.formData(), this.editable())\n    )",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "unknown",
-                    "indexKey": "",
-                    "optional": false,
-                    "description": "",
-                    "line": 47,
-                    "rawdescription": "\n",
-                    "modifierKind": [
-                        124,
-                        148
-                    ]
-                },
-                {
-                    "name": "saving",
-                    "coverageIgnore": false,
-                    "defaultValue": "signal<boolean>(false)",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "unknown",
-                    "indexKey": "",
-                    "optional": false,
-                    "description": "",
-                    "line": 36,
-                    "rawdescription": "\n",
-                    "modifierKind": [
-                        125
                     ]
                 }
             ],
-            "methodsClass": [
-                {
-                    "name": "applyEditable",
-                    "coverageIgnore": false,
-                    "args": [
-                        {
-                            "name": "fields",
-                            "type": "FormlyFieldConfig[]",
-                            "optional": false,
-                            "dotDotDotToken": false,
-                            "deprecated": false,
-                            "deprecationMessage": ""
-                        },
-                        {
-                            "name": "editing",
-                            "type": "boolean",
-                            "optional": false,
-                            "dotDotDotToken": false,
-                            "deprecated": false,
-                            "deprecationMessage": ""
-                        }
-                    ],
-                    "optional": false,
-                    "returnType": "FormlyFieldConfig[]",
-                    "typeParameters": [],
-                    "line": 86,
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "rawdescription": "\n",
-                    "description": "",
-                    "modifierKind": [
-                        123
-                    ],
-                    "jsdoctags": [
-                        {
-                            "name": "fields",
-                            "type": "FormlyFieldConfig[]",
-                            "optional": false,
-                            "dotDotDotToken": false,
-                            "deprecated": false,
-                            "deprecationMessage": "",
-                            "tagName": {
-                                "text": "param"
-                            }
-                        },
-                        {
-                            "name": "editing",
-                            "type": "boolean",
-                            "optional": false,
-                            "dotDotDotToken": false,
-                            "deprecated": false,
-                            "deprecationMessage": "",
-                            "tagName": {
-                                "text": "param"
-                            }
-                        }
-                    ]
-                },
-                {
-                    "name": "save",
-                    "coverageIgnore": false,
-                    "args": [],
-                    "optional": false,
-                    "returnType": "void",
-                    "typeParameters": [],
-                    "line": 55,
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "rawdescription": "\n",
-                    "description": "",
-                    "modifierKind": [
-                        124
-                    ]
-                },
-                {
-                    "name": "setEditable",
-                    "coverageIgnore": false,
-                    "args": [],
-                    "optional": false,
-                    "returnType": "void",
-                    "typeParameters": [],
-                    "line": 51,
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "rawdescription": "\n",
-                    "description": "",
-                    "modifierKind": [
-                        124
-                    ]
-                }
-            ],
+            "methodsClass": [],
             "coverageIgnore": false,
             "deprecated": false,
             "deprecationMessage": "",
@@ -2480,7 +2292,7 @@
             "description": "",
             "rawdescription": "\n",
             "type": "component",
-            "sourceCode": "import {\n    Component,\n    computed,\n    contentChildren,\n    DestroyRef,\n    inject,\n    input,\n    linkedSignal,\n    output,\n    signal\n} from '@angular/core';\nimport {takeUntilDestroyed} from '@angular/core/rxjs-interop';\nimport {FormGroup, ReactiveFormsModule} from \"@angular/forms\";\nimport {FormlyFieldConfig, FormlyModule} from \"@ngx-formly/core\";\nimport {finalize} from \"rxjs\";\nimport {API_APPLICATIONS} from \"../services/api-applications\";\nimport {AdydFormConfig} from \"../model/AdydFormConfig\";\nimport {AdydFormField} from \"../model/AdydFormField\";\n\n\n@Component({\n    imports: [\n        ReactiveFormsModule,\n        FormlyModule\n    ],\n    selector: 'adyd-form',\n    styleUrl: './adyd-form.css',\n    templateUrl: './adyd-form.html',\n})\nexport class AdydForm<T extends Record<string, any> = Record<string, any>> {\n    public initialModel = input.required<T>();\n    public editableModel = linkedSignal(() => structuredClone(this.initialModel()));\n    public formData = input.required<FormlyFieldConfig[]>();\n    public saveConfig = input.required<AdydFormConfig>();\n    public editable = signal<boolean>(false);\n    public saving = signal<boolean>(false);\n    public form = linkedSignal(() => {\n        this.initialModel(); // Creamos dependencia con el input\n        return new FormGroup({});\n    });\n\n    private readonly apiApplications = inject(API_APPLICATIONS);\n    private readonly destroyRef = inject(DestroyRef);\n    /** Componentes proyectados que aportan valores extra al payload de guardado. */\n    private readonly fields = contentChildren(AdydFormField, {descendants: true});\n\n    protected readonly formlyFields = computed<FormlyFieldConfig[]>(() =>\n        this.applyEditable(this.formData(), this.editable())\n    );\n\n    protected setEditable() {\n        this.editable.update(value => !value);\n    }\n\n    protected save(): void {\n        const form = this.form();\n        if (form.invalid) {\n            form.markAllAsTouched();\n            return;\n        }\n\n        const {api, operationId} = this.saveConfig();\n        const data: Record<string, string | number | File> = {...this.editableModel()};\n        for (const field of this.fields()) {\n            const value = field.fieldValue();\n            if (value !== null) {\n                data[field.fieldName()] = value;\n            }\n        }\n\n        this.saving.set(true);\n        this.apiApplications\n            .executeService(api, data, operationId)\n            .pipe(\n                finalize(() => this.saving.set(false)),\n                takeUntilDestroyed(this.destroyRef),\n            )\n            .subscribe({\n                next: response => {\n                    this.fields().forEach(field => field.reset());\n                    this.editable.set(false);\n                }\n            });\n    }\n\n    private applyEditable(fields: FormlyFieldConfig[], editing: boolean): FormlyFieldConfig[] {\n        return fields.map(field => ({\n            ...field,\n            props: {\n                ...field.props,\n                disabled: !editing || field.props?.['locked'] === true,\n            },\n            ...(field.fieldGroup\n                ? {fieldGroup: this.applyEditable(field.fieldGroup, editing)}\n                : {}),\n        }));\n    }\n}\n",
+            "sourceCode": "import {Component, contentChild, effect, input} from '@angular/core';\nimport {FormControl, FormGroup, ReactiveFormsModule} from \"@angular/forms\";\nimport {FormlyFieldConfig, FormlyFormOptions, FormlyModule} from \"@ngx-formly/core\";\nimport {AdydFormField} from \"../model/AdydFormField\";\n\n\n\n@Component({\n    imports: [\n        ReactiveFormsModule,\n        FormlyModule\n    ],\n    selector: 'adyd-form',\n    styleUrl: './adyd-form.css',\n    templateUrl: './adyd-form.html',\n})\nexport class AdydForm<T extends Record<string, any> = Record<string, any>> {\n    public formGroupInputSignal = input.required<FormGroup>();\n    public formlyFields = input.required<FormlyFieldConfig[]>();\n    public editableModel = input.required<T>();\n\n    /** Componente proyectado que aporta valores extra al formulario. */\n    public readonly projectedField = contentChild(AdydFormField);\n\n    /** Opciones de Formly. `formState` queda disponible en `field.options.formState`. */\n    public readonly options: FormlyFormOptions = {formState: {}};\n\n    constructor() {\n        effect(() => {\n            const field = this.projectedField();\n            if (!field) {\n                return;\n            }\n\n            const name = field.fieldName();\n            const value = field.fieldValue();\n\n            this.options.formState = {\n                ...(this.options.formState as Record<string, unknown>),\n                [name]: value,\n            };\n\n            const group = this.formGroupInputSignal();\n            const control = group.get(name);\n            if (control) {\n                control.setValue(value, {emitEvent: false});\n            } else {\n                group.addControl(name, new FormControl(value));\n            }\n        });\n    }\n}\n",
             "styleUrl": "./adyd-form.css",
             "assetsDirs": [],
             "styleUrlsData": [
@@ -2490,6 +2302,15 @@
                 }
             ],
             "stylesData": "",
+            "constructorObj": {
+                "name": "constructor",
+                "description": "",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "args": [],
+                "line": 26,
+                "rawdescription": "\n"
+            },
             "extends": [],
             "relationships": {
                 "incoming": [],
@@ -2504,7 +2325,7 @@
                     }
                 ]
             },
-            "templateData": "<div class=\"container\">\n    <form [formGroup]=this.form() (ngSubmit)=\"this.save()\">\n        <ng-content></ng-content>\n        <formly-form\n                [form]=\"this.form()\"\n                [fields]=\"formlyFields()\"\n                [model]=\"this.editableModel()\">\n        </formly-form>\n        <ng-content></ng-content>\n        <div class=\"d-flex justify-content-between align-items-center gap-2\">\n            <button type=\"button\" class=\"btn btn-primary\" [disabled]=\"this.editable() || this.saving()\" (click)=\"this.setEditable()\">\n                <i class=\"bi bi-pencil-fill\">edit</i>\n            </button>\n            <button type=\"submit\" class=\"btn btn-primary\" [disabled]=\"!this.editable() || this.saving()\">\n                <i class=\"bi bi-floppy-fill\">save</i>\n            </button>\n        </div>\n    </form>\n</div>\n"
+            "templateData": "<div class=\"container\">\n        <ng-content></ng-content>\n        <formly-form\n                [form]=\"formGroupInputSignal()\"\n                [fields]=\"formlyFields()\"\n                [model]=\"editableModel()\"\n                [options]=\"options\">\n        </formly-form>\n\n</div>\n"
         },
         {
             "name": "AdydImgEditable",
@@ -3418,90 +3239,6 @@
                 ]
             },
             "templateData": "<div class=\"container\">\n<div class=\"adnd-navbar\" role=\"tablist\">\n    @for(tab of tabs(); track $index; let idx = $index){\n    <button type=\"button\"\n            class=\"nav-link adnd-nav-tab\"\n            role=\"tab\"\n            [class.active]=\"activeTab() === idx\"\n            [attr.aria-selected]=\"activeTab() === idx\"\n            (click)=\"selectTab(idx)\">\n        <span class=\"adnd-tab-seal\" aria-hidden=\"true\"></span>\n        {{ tab.title() }}\n    </button>\n    }\n</div>\n\n<div class=\"tab-content adnd-tab-panel\">\n    @if (tabs()[activeTab()]; as tab) {\n    <div class=\"tab-pane active\" role=\"tabpanel\">\n        <ng-container [ngTemplateOutlet]=\"tab.template\" />\n    </div>\n    }\n</div>\n</div>"
-        },
-        {
-            "name": "AdydSelect",
-            "id": "component-AdydSelect-83aa7d132e1fb72b727e606ed7c171ffb6581cf9e932ff95acbbb9b290dd0572d1bb01ee75ff7fd395ae32ddee6c07bc07bb279afe1588ee7550d3dd405a1d33",
-            "file": "projects/components/src/lib/adyd-select/adyd-select.ts",
-            "changeDetection": "ChangeDetectionStrategy.OnPush",
-            "encapsulation": [],
-            "entryComponents": [],
-            "inputs": [],
-            "outputs": [],
-            "providers": [],
-            "selector": "adyd-select",
-            "styleUrls": [
-                "./adyd-select.css"
-            ],
-            "styles": [],
-            "templateUrl": [
-                "./adyd-select.html"
-            ],
-            "templateVariables": [],
-            "viewProviders": [],
-            "hostDirectives": [],
-            "inputsClass": [],
-            "outputsClass": [],
-            "propertiesClass": [],
-            "methodsClass": [],
-            "coverageIgnore": false,
-            "deprecated": false,
-            "deprecationMessage": "",
-            "hostBindings": [],
-            "hostListeners": [],
-            "standalone": true,
-            "imports": [
-                {
-                    "name": "CommonModule",
-                    "type": "module"
-                },
-                {
-                    "name": "ReactiveFormsModule",
-                    "type": "module"
-                },
-                {
-                    "name": "FormlyModule",
-                    "type": "module"
-                }
-            ],
-            "description": "",
-            "rawdescription": "\n",
-            "type": "component",
-            "sourceCode": "import {Component} from '@angular/core';\nimport {CommonModule} from \"@angular/common\";\nimport {ReactiveFormsModule} from \"@angular/forms\";\nimport {FieldType, FieldTypeConfig, FormlyModule} from \"@ngx-formly/core\";\n\n@Component({\n  imports: [CommonModule,ReactiveFormsModule, FormlyModule],\n  selector: 'adyd-select',\n  styleUrl: './adyd-select.css',\n  templateUrl: './adyd-select.html',\n})\nexport class AdydSelect extends FieldType<FieldTypeConfig> {\n\n\n}\n",
-            "styleUrl": "./adyd-select.css",
-            "assetsDirs": [],
-            "styleUrlsData": [
-                {
-                    "data": "",
-                    "styleUrl": "./adyd-select.css"
-                }
-            ],
-            "stylesData": "",
-            "extends": [
-                "FieldType<FieldTypeConfig>"
-            ],
-            "relationships": {
-                "incoming": [],
-                "outgoing": [
-                    {
-                        "name": "CommonModule",
-                        "type": "module"
-                    },
-                    {
-                        "name": "ReactiveFormsModule",
-                        "type": "module"
-                    },
-                    {
-                        "name": "FormlyModule",
-                        "type": "module"
-                    },
-                    {
-                        "name": "FieldType<FieldTypeConfig>",
-                        "type": "class"
-                    }
-                ]
-            },
-            "templateData": "<label class=\"form-label\">\n    {{ props.label }}\n</label>\n\n<select\n        class=\"form-control\"\n        [formControl]=\"formControl\"\n        [formlyAttributes]=\"field\"\n        >\n\n    <option>{{this.props.placeholder}}</option>\n\n    @for (item of this.props['options']; track item.value) {\n        <option [value]=\"item.value\">\n            {{ item.label }}\n        </option>\n    }\n\n</select>"
         },
         {
             "name": "AdydSpinner",
@@ -4646,15 +4383,15 @@
                 "defaultValue": "new InjectionToken<AuthService>('AUTH_SERVICE')"
             },
             {
-                "name": "BasicSelect",
+                "name": "Basico",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-select/adyd-select.stories.ts",
+                "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Story",
-                "defaultValue": "{\n  render: () => {\n    const form = new FormGroup({});\n    const model: Record<string, unknown> = {};\n\n    const fields: FormlyFieldConfig[] = [\n      {\n        key: 'campaña',\n        type: 'adyd-select',\n        props: {\n          label: 'Escenario de campaña',\n          placeholder: 'Selecciona escenario',\n          required: true,\n          options: [\n            { label: 'Dragonlance', value: 1 },\n            { label: 'Dark Sun', value: 2 },\n          ],\n        },\n      },\n    ];\n\n    return {\n      props: {\n        form,\n        model,\n        fields,\n      },\n      template: `\n        <form [formGroup]=\"form\">\n          <formly-form\n            [form]=\"form\"\n            [model]=\"model\"\n            [fields]=\"fields\">\n          </formly-form>\n\n          <pre class=\"mt-3\">{{ model | json }}</pre>\n        </form>\n      `,\n    };\n  },\n}"
+                "defaultValue": "{}"
             },
             {
                 "name": "cards",
@@ -4688,17 +4425,6 @@
                 "deprecationMessage": "",
                 "type": "Story",
                 "defaultValue": "{\n  render: () => ({\n    template: `\n      <div class=\"p-4\">\n        <button\n          tooltipText=\"Click para guardar\"\n          tooltipPlacement=\"top\"\n          class=\"btn btn-primary\">\n          Guardar\n        </button>\n        <button\n          tooltipText=\"Click para cancelar\"\n          tooltipPlacement=\"bottom\"\n          class=\"btn btn-secondary\">\n          Cancelar\n        </button>\n      </div>\n    `,\n  }),\n}"
-            },
-            {
-                "name": "ConImagen",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
-                "coverageIgnore": false,
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Story",
-                "defaultValue": "{\n  decorators: [\n    moduleMetadata({\n      imports: [AdydImgEditable],\n    }),\n  ],\n  render: args => ({\n    props: args,\n    template: `\n      <adyd-form\n        #adydForm\n        [initialModel]=\"initialModel\"\n        [formData]=\"formData\"\n        [saveConfig]=\"saveConfig\"\n      >\n        <adyd-img-editable\n          fieldName=\"imagen\"\n          imageUrl=\"https://placehold.co/600x400\"\n          [showButtons]=\"adydForm.editable()\"\n          title=\"Imagen del formulario\"\n        />\n      </adyd-form>\n    `,\n  }),\n  play: async ({ canvasElement }) => {\n    const canvas = within(canvasElement);\n    const file = new File(['fake'], 'foto.png', { type: 'image/png' });\n    const fileInput = canvasElement.querySelector<HTMLInputElement>(\n      'input[type=\"file\"]',\n    );\n\n    await userEvent.click(canvas.getByRole('button', { name: /edit/i }));\n    await userEvent.upload(fileInput!, file);\n    await userEvent.click(canvas.getByRole('button', { name: /save/i }));\n\n    await expect(executeService).toHaveBeenCalledWith(\n      ApiApplicationsEnum.CAMPAIGN,\n      expect.objectContaining({ imagen: file }),\n      'saveCampaign',\n    );\n  },\n}"
             },
             {
                 "name": "ConLogout",
@@ -4770,17 +4496,6 @@
                 "name": "Default",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-card/adyd-card.stories.ts",
-                "coverageIgnore": false,
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Story",
-                "defaultValue": "{}"
-            },
-            {
-                "name": "Default",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
                 "file": "projects/components/src/lib/adyd-carousel/adyd-carousel.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
@@ -4803,12 +4518,12 @@
                 "name": "Default",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-navbar/adyd-navbar.stories.ts",
+                "file": "projects/components/src/lib/adyd-card/adyd-card.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Story",
-                "defaultValue": "{\n  render: () => ({\n    template: `<adyd-navbar></adyd-navbar>`,\n  }),\n}"
+                "defaultValue": "{}"
             },
             {
                 "name": "Default",
@@ -4820,6 +4535,17 @@
                 "deprecationMessage": "",
                 "type": "Story",
                 "defaultValue": "{\n  render: () => ({\n    template: `\n      <adyd-nav-tab>\n        <ng-template adydTab title=\"Inicio\">\n          <h3>Inicio</h3>\n          <p>Contenido de la pestaña Inicio.</p>\n        </ng-template>\n\n        <ng-template adydTab title=\"Perfil\">\n          <h3>Perfil</h3>\n          <p>Datos del usuario.</p>\n        </ng-template>\n\n        <ng-template adydTab title=\"Proyectos\">\n          <h3>Proyectos</h3>\n          <ul>\n            <li>Proyecto A</li>\n            <li>Proyecto B</li>\n          </ul>\n        </ng-template>\n\n        <ng-template adydTab title=\"Equipo\">\n          <h3>Equipo</h3>\n          <p>Miembros del equipo.</p>\n        </ng-template>\n\n        <ng-template adydTab title=\"Ajustes\">\n          <h3>Ajustes</h3>\n          <p>Configuración de la cuenta.</p>\n        </ng-template>\n      </adyd-nav-tab>\n    `,\n  }),\n}"
+            },
+            {
+                "name": "Default",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-navbar/adyd-navbar.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{\n  render: () => ({\n    template: `<adyd-navbar></adyd-navbar>`,\n  }),\n}"
             },
             {
                 "name": "Default",
@@ -4847,34 +4573,12 @@
                 "name": "Editable",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
-                "coverageIgnore": false,
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Story",
-                "defaultValue": "{\n  play: async ({ canvasElement }) => {\n    const canvas = within(canvasElement);\n\n    const editButton = canvas.getByRole('button', { name: /edit/i });\n    const id = canvas.getByLabelText(/^id$/i);\n    const nombre = canvas.getByLabelText(/nombre/i);\n    const activo = canvas.getByLabelText(/activo/i);\n\n    await expect(id).toBeDisabled();\n    await expect(nombre).toBeDisabled();\n    await expect(activo).toBeDisabled();\n\n    await userEvent.click(editButton);\n\n    await expect(id).toBeDisabled();\n    await expect(nombre).toBeEnabled();\n    await expect(activo).toBeDisabled();\n\n    const saveButton = canvas.getByRole('button', { name: /save/i });\n    await expect(saveButton).toBeEnabled();\n\n    await userEvent.click(saveButton);\n\n    await expect(executeService).toHaveBeenCalledWith(\n      ApiApplicationsEnum.CAMPAIGN,\n      expect.objectContaining({ nombre: 'Aragorn' }),\n      'saveCampaign',\n    );\n    await expect(editButton).toBeEnabled();\n  },\n}"
-            },
-            {
-                "name": "Editable",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
                 "file": "projects/components/src/lib/adyd-img-editable/adyd-img-editable.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Story",
                 "defaultValue": "{\n  args: {\n    showButtons: true,\n  },\n}"
-            },
-            {
-                "name": "executeService",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
-                "coverageIgnore": false,
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "unknown",
-                "defaultValue": "fn(() => of({ ok: true }))"
             },
             {
                 "name": "formData",
@@ -4885,7 +4589,7 @@
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "FormlyFieldConfig[]",
-                "defaultValue": "[\n  {\n    key: 'id',\n    type: 'input',\n    props: {\n      label: 'ID',\n      description: 'Campo bloqueado: no se habilita porque tiene locked: true',\n      locked: true,\n    },\n  },\n  {\n    key: 'nombre',\n    type: 'input',\n    props: {\n      label: 'Nombre',\n      placeholder: 'Introduce el nombre',\n      required: true,\n    },\n  },\n  {\n    key: 'email',\n    type: 'input',\n    props: {\n      label: 'Email',\n      type: 'email',\n      placeholder: 'correo@ejemplo.com',\n      required: true,\n    },\n  },\n  {\n    key: 'descripcion',\n    type: 'textarea',\n    props: {\n      label: 'Descripción',\n      placeholder: 'Escribe una descripción',\n      rows: 3,\n    },\n  },\n  {\n    key: 'activo',\n    type: 'checkbox',\n    props: {\n      label: 'Activo',\n      description: 'Campo bloqueado: no se habilita porque tiene locked: true',\n      locked: true,\n    },\n  },\n]"
+                "defaultValue": "[\n  {\n    key: 'id',\n    type: 'input',\n    props: {\n      label: 'ID',\n      description: 'Campo bloqueado',\n      locked: true,\n    },\n  },\n  {\n    key: 'nombre',\n    type: 'input',\n    props: {\n      label: 'Nombre',\n      placeholder: 'Introduce el nombre',\n      required: true,\n    },\n  },\n  {\n    key: 'email',\n    type: 'input',\n    props: {\n      label: 'Email',\n      type: 'email',\n      placeholder: 'correo@ejemplo.com',\n      required: true,\n    },\n  },\n  {\n    key: 'descripcion',\n    type: 'textarea',\n    props: {\n      label: 'Descripción',\n      placeholder: 'Escribe una descripción',\n      rows: 3,\n    },\n  },\n  {\n    key: 'activo',\n    type: 'checkbox',\n    props: {\n      label: 'Activo',\n      description: 'Campo bloqueado',\n      locked: true,\n    },\n  },\n]"
             },
             {
                 "name": "Grande",
@@ -5012,17 +4716,6 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-card/adyd-card.stories.ts",
-                "coverageIgnore": false,
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Meta<AdydCard>",
-                "defaultValue": "{\n  title: 'Moléculas/AdydCard',\n  component: AdydCard,\n  tags: ['autodocs'],\n  args: {\n    id: 1,\n    tooltipText: 'Información de la carta',\n    theme: 'parchment',\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <adyd-card [id]=\"id\" [tooltipText]=\"tooltipText\" [theme]=\"theme\">\n        <img src=\"https://placehold.co/220x300\" alt=\"Carta de ejemplo\" />\n      </adyd-card>\n    `,\n  }),\n}"
-            },
-            {
-                "name": "meta",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
                 "file": "projects/components/src/lib/adyd-carousel/adyd-carousel.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
@@ -5045,12 +4738,23 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-card/adyd-card.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Meta<AdydCard>",
+                "defaultValue": "{\n  title: 'Moléculas/AdydCard',\n  component: AdydCard,\n  tags: ['autodocs'],\n  args: {\n    id: 1,\n    tooltipText: 'Información de la carta',\n    theme: 'parchment',\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <adyd-card [id]=\"id\" [tooltipText]=\"tooltipText\" [theme]=\"theme\">\n        <img src=\"https://placehold.co/220x300\" alt=\"Carta de ejemplo\" />\n      </adyd-card>\n    `,\n  }),\n}"
+            },
+            {
+                "name": "meta",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
                 "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Meta<AdydForm>",
-                "defaultValue": "{\n  title: 'Moléculas/AdydForm',\n  component: AdydForm,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      imports: [\n        ReactiveFormsModule,\n        FormlyModule.forRoot(),\n        FormlyBootstrapModule,\n      ],\n      providers: [\n        {\n          provide: API_APPLICATIONS,\n          useValue: { executeService },\n        },\n      ],\n    }),\n  ],\n  args: {\n    initialModel,\n    formData,\n    saveConfig,\n  },\n}"
+                "defaultValue": "{\n  title: 'Moléculas/AdydForm',\n  component: AdydForm,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      imports: [\n        CommonModule,\n        ReactiveFormsModule,\n        FormlyModule.forRoot(),\n        FormlyBootstrapModule,\n        AdydImgEditable,\n      ],\n    }),\n  ],\n  args: {\n    formlyFields: formData,\n    editableModel: initialModel,\n  },\n  render: (args) => {\n    const props = {\n      ...args,\n      formGroup: new FormGroup({}),\n      savedModel: null as Record<string, unknown> | null,\n      save(this: {\n        formGroup: FormGroup;\n        savedModel: Record<string, unknown> | null;\n      }): void {\n        this.savedModel = { ...this.formGroup.value };\n      },\n    };\n\n    return {\n      props,\n      template: `\n        <form [formGroup]=\"formGroup\" (ngSubmit)=\"save()\">\n          <adyd-form\n            [formGroupInputSignal]=\"formGroup\"\n            [formlyFields]=\"formlyFields\"\n            [editableModel]=\"editableModel\">\n            <adyd-img-editable\n              fieldName=\"imagen\"\n              imageUrl=\"https://placehold.co/600x400\"\n              [showButtons]=\"true\"\n              title=\"Imagen\">\n            </adyd-img-editable>\n          </adyd-form>\n\n          <button type=\"submit\" class=\"btn btn-primary mt-3\">\n            Guardar\n          </button>\n\n          <pre class=\"mt-3\">Modelo actual: {{ formGroup.value | json }}</pre>\n          <pre class=\"mt-3\">Guardado: {{ savedModel | json }}</pre>\n        </form>\n      `,\n    };\n  },\n}"
             },
             {
                 "name": "meta",
@@ -5078,17 +4782,6 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-navbar/adyd-navbar.stories.ts",
-                "coverageIgnore": false,
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Meta<AdydNavbar>",
-                "defaultValue": "{\n  title: 'Organismos/AdydNavbar',\n  component: AdydNavbar,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      providers: [\n        { provide: AUTH_SERVICE, useValue: createMockAuth('player') },\n      ],\n    }),\n  ],\n}"
-            },
-            {
-                "name": "meta",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
                 "file": "projects/components/src/lib/adyd-nav-tab/adyd-nav-tab.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
@@ -5100,12 +4793,12 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-select/adyd-select.stories.ts",
+                "file": "projects/components/src/lib/adyd-navbar/adyd-navbar.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
-                "type": "Meta<AdydSelect>",
-                "defaultValue": "{\n  title: 'Moléculas/adyd-select',\n  component: AdydSelect,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      imports: [\n        CommonModule,\n        ReactiveFormsModule,\n        FormlyModule.forRoot({\n          types: [\n            {\n              name: 'adyd-select',\n              component: AdydSelect,\n            },\n          ],\n        }),\n        FormlyBootstrapModule,\n      ],\n    }),\n  ],\n}"
+                "type": "Meta<AdydNavbar>",
+                "defaultValue": "{\n  title: 'Organismos/AdydNavbar',\n  component: AdydNavbar,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      providers: [\n        { provide: AUTH_SERVICE, useValue: createMockAuth('player') },\n      ],\n    }),\n  ],\n}"
             },
             {
                 "name": "meta",
@@ -5161,17 +4854,6 @@
                 "deprecationMessage": "",
                 "type": "Meta",
                 "defaultValue": "{\n  title: 'Directivas/SpinnerDirective',\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      imports: [SpinnerDirective],\n    }),\n  ],\n}"
-            },
-            {
-                "name": "ModeloVacio",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
-                "coverageIgnore": false,
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Story",
-                "defaultValue": "{\n  args: {\n    initialModel: {\n      id: null,\n      nombre: '',\n      email: '',\n      descripcion: '',\n      activo: false,\n    },\n  },\n}"
             },
             {
                 "name": "Mostrar",
@@ -5262,17 +4944,6 @@
                 "defaultValue": "{\n  args: {\n    primary: true,\n    label: 'Button',\n  },\n}"
             },
             {
-                "name": "saveConfig",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
-                "coverageIgnore": false,
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "object",
-                "defaultValue": "{\n  api: ApiApplicationsEnum.CAMPAIGN,\n  operationId: 'saveCampaign',\n}"
-            },
-            {
                 "name": "Secondary",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
@@ -5348,17 +5019,6 @@
                 "deprecationMessage": "",
                 "type": "Story",
                 "defaultValue": "{\n  args: {\n    size: 'small',\n    label: 'Button',\n  },\n}"
-            },
-            {
-                "name": "SoloLectura",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
-                "coverageIgnore": false,
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Story",
-                "defaultValue": "{}"
             },
             {
                 "name": "SoloLectura",
@@ -5503,19 +5163,6 @@
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
                 "coverageIgnore": false,
-                "rawtype": "StoryObj<AdydCard>",
-                "file": "projects/components/src/lib/adyd-card/adyd-card.stories.ts",
-                "deprecated": false,
-                "deprecationMessage": "",
-                "rawdescription": "",
-                "description": "",
-                "kind": 184
-            },
-            {
-                "name": "Story",
-                "ctype": "miscellaneous",
-                "subtype": "typealias",
-                "coverageIgnore": false,
                 "rawtype": "StoryObj<AdydCarousel>",
                 "file": "projects/components/src/lib/adyd-carousel/adyd-carousel.stories.ts",
                 "deprecated": false,
@@ -5531,6 +5178,19 @@
                 "coverageIgnore": false,
                 "rawtype": "StoryObj<AdydError404>",
                 "file": "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "rawdescription": "",
+                "description": "",
+                "kind": 184
+            },
+            {
+                "name": "Story",
+                "ctype": "miscellaneous",
+                "subtype": "typealias",
+                "coverageIgnore": false,
+                "rawtype": "StoryObj<AdydCard>",
+                "file": "projects/components/src/lib/adyd-card/adyd-card.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "rawdescription": "",
@@ -5581,19 +5241,6 @@
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
                 "coverageIgnore": false,
-                "rawtype": "StoryObj<AdydNavbar>",
-                "file": "projects/components/src/lib/adyd-navbar/adyd-navbar.stories.ts",
-                "deprecated": false,
-                "deprecationMessage": "",
-                "rawdescription": "",
-                "description": "",
-                "kind": 184
-            },
-            {
-                "name": "Story",
-                "ctype": "miscellaneous",
-                "subtype": "typealias",
-                "coverageIgnore": false,
                 "rawtype": "StoryObj<AdydNavTab>",
                 "file": "projects/components/src/lib/adyd-nav-tab/adyd-nav-tab.stories.ts",
                 "deprecated": false,
@@ -5607,8 +5254,8 @@
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
                 "coverageIgnore": false,
-                "rawtype": "StoryObj<AdydSelect>",
-                "file": "projects/components/src/lib/adyd-select/adyd-select.stories.ts",
+                "rawtype": "StoryObj<AdydNavbar>",
+                "file": "projects/components/src/lib/adyd-navbar/adyd-navbar.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "rawdescription": "",
@@ -6048,28 +5695,50 @@
                     "defaultValue": "new InjectionToken<AuthService>('AUTH_SERVICE')"
                 }
             ],
-            "projects/components/src/lib/adyd-select/adyd-select.stories.ts": [
+            "projects/components/src/lib/adyd-form/adyd-form.stories.ts": [
                 {
-                    "name": "BasicSelect",
+                    "name": "Basico",
                     "ctype": "miscellaneous",
                     "subtype": "variable",
-                    "file": "projects/components/src/lib/adyd-select/adyd-select.stories.ts",
+                    "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
                     "coverageIgnore": false,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "type": "Story",
-                    "defaultValue": "{\n  render: () => {\n    const form = new FormGroup({});\n    const model: Record<string, unknown> = {};\n\n    const fields: FormlyFieldConfig[] = [\n      {\n        key: 'campaña',\n        type: 'adyd-select',\n        props: {\n          label: 'Escenario de campaña',\n          placeholder: 'Selecciona escenario',\n          required: true,\n          options: [\n            { label: 'Dragonlance', value: 1 },\n            { label: 'Dark Sun', value: 2 },\n          ],\n        },\n      },\n    ];\n\n    return {\n      props: {\n        form,\n        model,\n        fields,\n      },\n      template: `\n        <form [formGroup]=\"form\">\n          <formly-form\n            [form]=\"form\"\n            [model]=\"model\"\n            [fields]=\"fields\">\n          </formly-form>\n\n          <pre class=\"mt-3\">{{ model | json }}</pre>\n        </form>\n      `,\n    };\n  },\n}"
+                    "defaultValue": "{}"
+                },
+                {
+                    "name": "formData",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "FormlyFieldConfig[]",
+                    "defaultValue": "[\n  {\n    key: 'id',\n    type: 'input',\n    props: {\n      label: 'ID',\n      description: 'Campo bloqueado',\n      locked: true,\n    },\n  },\n  {\n    key: 'nombre',\n    type: 'input',\n    props: {\n      label: 'Nombre',\n      placeholder: 'Introduce el nombre',\n      required: true,\n    },\n  },\n  {\n    key: 'email',\n    type: 'input',\n    props: {\n      label: 'Email',\n      type: 'email',\n      placeholder: 'correo@ejemplo.com',\n      required: true,\n    },\n  },\n  {\n    key: 'descripcion',\n    type: 'textarea',\n    props: {\n      label: 'Descripción',\n      placeholder: 'Escribe una descripción',\n      rows: 3,\n    },\n  },\n  {\n    key: 'activo',\n    type: 'checkbox',\n    props: {\n      label: 'Activo',\n      description: 'Campo bloqueado',\n      locked: true,\n    },\n  },\n]"
+                },
+                {
+                    "name": "initialModel",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "object",
+                    "defaultValue": "{\n  id: 1,\n  nombre: 'Aragorn',\n  email: 'aragorn@example.com',\n  descripcion: 'Montaraz del Norte y heredero de Gondor.',\n  activo: true,\n}"
                 },
                 {
                     "name": "meta",
                     "ctype": "miscellaneous",
                     "subtype": "variable",
-                    "file": "projects/components/src/lib/adyd-select/adyd-select.stories.ts",
+                    "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
                     "coverageIgnore": false,
                     "deprecated": false,
                     "deprecationMessage": "",
-                    "type": "Meta<AdydSelect>",
-                    "defaultValue": "{\n  title: 'Moléculas/adyd-select',\n  component: AdydSelect,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      imports: [\n        CommonModule,\n        ReactiveFormsModule,\n        FormlyModule.forRoot({\n          types: [\n            {\n              name: 'adyd-select',\n              component: AdydSelect,\n            },\n          ],\n        }),\n        FormlyBootstrapModule,\n      ],\n    }),\n  ],\n}"
+                    "type": "Meta<AdydForm>",
+                    "defaultValue": "{\n  title: 'Moléculas/AdydForm',\n  component: AdydForm,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      imports: [\n        CommonModule,\n        ReactiveFormsModule,\n        FormlyModule.forRoot(),\n        FormlyBootstrapModule,\n        AdydImgEditable,\n      ],\n    }),\n  ],\n  args: {\n    formlyFields: formData,\n    editableModel: initialModel,\n  },\n  render: (args) => {\n    const props = {\n      ...args,\n      formGroup: new FormGroup({}),\n      savedModel: null as Record<string, unknown> | null,\n      save(this: {\n        formGroup: FormGroup;\n        savedModel: Record<string, unknown> | null;\n      }): void {\n        this.savedModel = { ...this.formGroup.value };\n      },\n    };\n\n    return {\n      props,\n      template: `\n        <form [formGroup]=\"formGroup\" (ngSubmit)=\"save()\">\n          <adyd-form\n            [formGroupInputSignal]=\"formGroup\"\n            [formlyFields]=\"formlyFields\"\n            [editableModel]=\"editableModel\">\n            <adyd-img-editable\n              fieldName=\"imagen\"\n              imageUrl=\"https://placehold.co/600x400\"\n              [showButtons]=\"true\"\n              title=\"Imagen\">\n            </adyd-img-editable>\n          </adyd-form>\n\n          <button type=\"submit\" class=\"btn btn-primary mt-3\">\n            Guardar\n          </button>\n\n          <pre class=\"mt-3\">Modelo actual: {{ formGroup.value | json }}</pre>\n          <pre class=\"mt-3\">Guardado: {{ savedModel | json }}</pre>\n        </form>\n      `,\n    };\n  },\n}"
                 }
             ],
             "projects/components/src/lib/adyd-carousel/adyd-carousel.stories.ts": [
@@ -6162,107 +5831,6 @@
                     "deprecationMessage": "",
                     "type": "Story",
                     "defaultValue": "{\n  render: () => ({\n    template: `\n      <div class=\"d-flex gap-3 p-4\">\n        <button tooltipText=\"Tooltip en la parte superior\" tooltipPlacement=\"top\">\n          Hover aquí (top)\n        </button>\n        <button tooltipText=\"Tooltip a la derecha\" tooltipPlacement=\"right\">\n          Hover aquí (right)\n        </button>\n        <button tooltipText=\"Tooltip a la izquierda\" tooltipPlacement=\"left\">\n          Hover aquí (left)\n        </button>\n        <button tooltipText=\"Tooltip abajo\" tooltipPlacement=\"bottom\">\n          Hover aquí (bottom)\n        </button>\n      </div>\n    `,\n  }),\n}"
-                }
-            ],
-            "projects/components/src/lib/adyd-form/adyd-form.stories.ts": [
-                {
-                    "name": "ConImagen",
-                    "ctype": "miscellaneous",
-                    "subtype": "variable",
-                    "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
-                    "coverageIgnore": false,
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "Story",
-                    "defaultValue": "{\n  decorators: [\n    moduleMetadata({\n      imports: [AdydImgEditable],\n    }),\n  ],\n  render: args => ({\n    props: args,\n    template: `\n      <adyd-form\n        #adydForm\n        [initialModel]=\"initialModel\"\n        [formData]=\"formData\"\n        [saveConfig]=\"saveConfig\"\n      >\n        <adyd-img-editable\n          fieldName=\"imagen\"\n          imageUrl=\"https://placehold.co/600x400\"\n          [showButtons]=\"adydForm.editable()\"\n          title=\"Imagen del formulario\"\n        />\n      </adyd-form>\n    `,\n  }),\n  play: async ({ canvasElement }) => {\n    const canvas = within(canvasElement);\n    const file = new File(['fake'], 'foto.png', { type: 'image/png' });\n    const fileInput = canvasElement.querySelector<HTMLInputElement>(\n      'input[type=\"file\"]',\n    );\n\n    await userEvent.click(canvas.getByRole('button', { name: /edit/i }));\n    await userEvent.upload(fileInput!, file);\n    await userEvent.click(canvas.getByRole('button', { name: /save/i }));\n\n    await expect(executeService).toHaveBeenCalledWith(\n      ApiApplicationsEnum.CAMPAIGN,\n      expect.objectContaining({ imagen: file }),\n      'saveCampaign',\n    );\n  },\n}"
-                },
-                {
-                    "name": "Editable",
-                    "ctype": "miscellaneous",
-                    "subtype": "variable",
-                    "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
-                    "coverageIgnore": false,
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "Story",
-                    "defaultValue": "{\n  play: async ({ canvasElement }) => {\n    const canvas = within(canvasElement);\n\n    const editButton = canvas.getByRole('button', { name: /edit/i });\n    const id = canvas.getByLabelText(/^id$/i);\n    const nombre = canvas.getByLabelText(/nombre/i);\n    const activo = canvas.getByLabelText(/activo/i);\n\n    await expect(id).toBeDisabled();\n    await expect(nombre).toBeDisabled();\n    await expect(activo).toBeDisabled();\n\n    await userEvent.click(editButton);\n\n    await expect(id).toBeDisabled();\n    await expect(nombre).toBeEnabled();\n    await expect(activo).toBeDisabled();\n\n    const saveButton = canvas.getByRole('button', { name: /save/i });\n    await expect(saveButton).toBeEnabled();\n\n    await userEvent.click(saveButton);\n\n    await expect(executeService).toHaveBeenCalledWith(\n      ApiApplicationsEnum.CAMPAIGN,\n      expect.objectContaining({ nombre: 'Aragorn' }),\n      'saveCampaign',\n    );\n    await expect(editButton).toBeEnabled();\n  },\n}"
-                },
-                {
-                    "name": "executeService",
-                    "ctype": "miscellaneous",
-                    "subtype": "variable",
-                    "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
-                    "coverageIgnore": false,
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "unknown",
-                    "defaultValue": "fn(() => of({ ok: true }))"
-                },
-                {
-                    "name": "formData",
-                    "ctype": "miscellaneous",
-                    "subtype": "variable",
-                    "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
-                    "coverageIgnore": false,
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "FormlyFieldConfig[]",
-                    "defaultValue": "[\n  {\n    key: 'id',\n    type: 'input',\n    props: {\n      label: 'ID',\n      description: 'Campo bloqueado: no se habilita porque tiene locked: true',\n      locked: true,\n    },\n  },\n  {\n    key: 'nombre',\n    type: 'input',\n    props: {\n      label: 'Nombre',\n      placeholder: 'Introduce el nombre',\n      required: true,\n    },\n  },\n  {\n    key: 'email',\n    type: 'input',\n    props: {\n      label: 'Email',\n      type: 'email',\n      placeholder: 'correo@ejemplo.com',\n      required: true,\n    },\n  },\n  {\n    key: 'descripcion',\n    type: 'textarea',\n    props: {\n      label: 'Descripción',\n      placeholder: 'Escribe una descripción',\n      rows: 3,\n    },\n  },\n  {\n    key: 'activo',\n    type: 'checkbox',\n    props: {\n      label: 'Activo',\n      description: 'Campo bloqueado: no se habilita porque tiene locked: true',\n      locked: true,\n    },\n  },\n]"
-                },
-                {
-                    "name": "initialModel",
-                    "ctype": "miscellaneous",
-                    "subtype": "variable",
-                    "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
-                    "coverageIgnore": false,
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "object",
-                    "defaultValue": "{\n  id: 1,\n  nombre: 'Aragorn',\n  email: 'aragorn@example.com',\n  descripcion: 'Montaraz del Norte y heredero de Gondor.',\n  activo: true,\n}"
-                },
-                {
-                    "name": "meta",
-                    "ctype": "miscellaneous",
-                    "subtype": "variable",
-                    "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
-                    "coverageIgnore": false,
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "Meta<AdydForm>",
-                    "defaultValue": "{\n  title: 'Moléculas/AdydForm',\n  component: AdydForm,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      imports: [\n        ReactiveFormsModule,\n        FormlyModule.forRoot(),\n        FormlyBootstrapModule,\n      ],\n      providers: [\n        {\n          provide: API_APPLICATIONS,\n          useValue: { executeService },\n        },\n      ],\n    }),\n  ],\n  args: {\n    initialModel,\n    formData,\n    saveConfig,\n  },\n}"
-                },
-                {
-                    "name": "ModeloVacio",
-                    "ctype": "miscellaneous",
-                    "subtype": "variable",
-                    "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
-                    "coverageIgnore": false,
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "Story",
-                    "defaultValue": "{\n  args: {\n    initialModel: {\n      id: null,\n      nombre: '',\n      email: '',\n      descripcion: '',\n      activo: false,\n    },\n  },\n}"
-                },
-                {
-                    "name": "saveConfig",
-                    "ctype": "miscellaneous",
-                    "subtype": "variable",
-                    "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
-                    "coverageIgnore": false,
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "object",
-                    "defaultValue": "{\n  api: ApiApplicationsEnum.CAMPAIGN,\n  operationId: 'saveCampaign',\n}"
-                },
-                {
-                    "name": "SoloLectura",
-                    "ctype": "miscellaneous",
-                    "subtype": "variable",
-                    "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
-                    "coverageIgnore": false,
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "Story",
-                    "defaultValue": "{}"
                 }
             ],
             "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts": [
@@ -6715,21 +6283,6 @@
                     "kind": 184
                 }
             ],
-            "projects/components/src/lib/adyd-card/adyd-card.stories.ts": [
-                {
-                    "name": "Story",
-                    "ctype": "miscellaneous",
-                    "subtype": "typealias",
-                    "coverageIgnore": false,
-                    "rawtype": "StoryObj<AdydCard>",
-                    "file": "projects/components/src/lib/adyd-card/adyd-card.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "rawdescription": "",
-                    "description": "",
-                    "kind": 184
-                }
-            ],
             "projects/components/src/lib/adyd-carousel/adyd-carousel.stories.ts": [
                 {
                     "name": "Story",
@@ -6753,6 +6306,21 @@
                     "coverageIgnore": false,
                     "rawtype": "StoryObj<AdydError404>",
                     "file": "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "",
+                    "description": "",
+                    "kind": 184
+                }
+            ],
+            "projects/components/src/lib/adyd-card/adyd-card.stories.ts": [
+                {
+                    "name": "Story",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "coverageIgnore": false,
+                    "rawtype": "StoryObj<AdydCard>",
+                    "file": "projects/components/src/lib/adyd-card/adyd-card.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "",
@@ -6805,21 +6373,6 @@
                     "kind": 184
                 }
             ],
-            "projects/components/src/lib/adyd-navbar/adyd-navbar.stories.ts": [
-                {
-                    "name": "Story",
-                    "ctype": "miscellaneous",
-                    "subtype": "typealias",
-                    "coverageIgnore": false,
-                    "rawtype": "StoryObj<AdydNavbar>",
-                    "file": "projects/components/src/lib/adyd-navbar/adyd-navbar.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "rawdescription": "",
-                    "description": "",
-                    "kind": 184
-                }
-            ],
             "projects/components/src/lib/adyd-nav-tab/adyd-nav-tab.stories.ts": [
                 {
                     "name": "Story",
@@ -6835,14 +6388,14 @@
                     "kind": 184
                 }
             ],
-            "projects/components/src/lib/adyd-select/adyd-select.stories.ts": [
+            "projects/components/src/lib/adyd-navbar/adyd-navbar.stories.ts": [
                 {
                     "name": "Story",
                     "ctype": "miscellaneous",
                     "subtype": "typealias",
                     "coverageIgnore": false,
-                    "rawtype": "StoryObj<AdydSelect>",
-                    "file": "projects/components/src/lib/adyd-select/adyd-select.stories.ts",
+                    "rawtype": "StoryObj<AdydNavbar>",
+                    "file": "projects/components/src/lib/adyd-navbar/adyd-navbar.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "",
@@ -7128,27 +6681,7 @@
                 "type": "variable",
                 "linktype": "miscellaneous",
                 "linksubtype": "variable",
-                "name": "ConImagen",
-                "coveragePercent": 0,
-                "coverageCount": "0/1",
-                "status": "low"
-            },
-            {
-                "filePath": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
-                "type": "variable",
-                "linktype": "miscellaneous",
-                "linksubtype": "variable",
-                "name": "Editable",
-                "coveragePercent": 0,
-                "coverageCount": "0/1",
-                "status": "low"
-            },
-            {
-                "filePath": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
-                "type": "variable",
-                "linktype": "miscellaneous",
-                "linksubtype": "variable",
-                "name": "executeService",
+                "name": "Basico",
                 "coveragePercent": 0,
                 "coverageCount": "0/1",
                 "status": "low"
@@ -7185,36 +6718,6 @@
             },
             {
                 "filePath": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
-                "type": "variable",
-                "linktype": "miscellaneous",
-                "linksubtype": "variable",
-                "name": "ModeloVacio",
-                "coveragePercent": 0,
-                "coverageCount": "0/1",
-                "status": "low"
-            },
-            {
-                "filePath": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
-                "type": "variable",
-                "linktype": "miscellaneous",
-                "linksubtype": "variable",
-                "name": "saveConfig",
-                "coveragePercent": 0,
-                "coverageCount": "0/1",
-                "status": "low"
-            },
-            {
-                "filePath": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
-                "type": "variable",
-                "linktype": "miscellaneous",
-                "linksubtype": "variable",
-                "name": "SoloLectura",
-                "coveragePercent": 0,
-                "coverageCount": "0/1",
-                "status": "low"
-            },
-            {
-                "filePath": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
                 "type": "type alias",
                 "linktype": "miscellaneous",
                 "linksubtype": "typealias",
@@ -7228,9 +6731,9 @@
                 "type": "component",
                 "linktype": "component",
                 "name": "AdydForm",
-                "coveragePercent": 6,
-                "coverageCount": "1/15",
-                "status": "low"
+                "coveragePercent": 28,
+                "coverageCount": "2/7",
+                "status": "medium"
             },
             {
                 "filePath": "projects/components/src/lib/adyd-img-editable/adyd-img-editable.stories.ts",
@@ -7485,45 +6988,6 @@
                 "name": "AdydNavbar",
                 "coveragePercent": 0,
                 "coverageCount": "0/5",
-                "status": "low"
-            },
-            {
-                "filePath": "projects/components/src/lib/adyd-select/adyd-select.stories.ts",
-                "type": "variable",
-                "linktype": "miscellaneous",
-                "linksubtype": "variable",
-                "name": "BasicSelect",
-                "coveragePercent": 0,
-                "coverageCount": "0/1",
-                "status": "low"
-            },
-            {
-                "filePath": "projects/components/src/lib/adyd-select/adyd-select.stories.ts",
-                "type": "variable",
-                "linktype": "miscellaneous",
-                "linksubtype": "variable",
-                "name": "meta",
-                "coveragePercent": 0,
-                "coverageCount": "0/1",
-                "status": "low"
-            },
-            {
-                "filePath": "projects/components/src/lib/adyd-select/adyd-select.stories.ts",
-                "type": "type alias",
-                "linktype": "miscellaneous",
-                "linksubtype": "typealias",
-                "name": "Story",
-                "coveragePercent": 0,
-                "coverageCount": "0/1",
-                "status": "low"
-            },
-            {
-                "filePath": "projects/components/src/lib/adyd-select/adyd-select.ts",
-                "type": "component",
-                "linktype": "component",
-                "name": "AdydSelect",
-                "coveragePercent": 0,
-                "coverageCount": "0/1",
                 "status": "low"
             },
             {

@@ -26,12 +26,12 @@ jobs:
 
       - name: Install dependencies
         working-directory: ./components
-        run: npm install --force --no-audit --no-fund
+        run: npm install --legacy-peer-deps --no-audit --no-fund
 
       - name: Set library version from tag
         if: startsWith(github.ref, 'refs/tags/')
         working-directory: ./components
-        run: npm pkg set version="${GITHUB_REF_NAME#v}" --prefix projects/components
+        run: npm pkg set version="${GITHUB_REF_NAME#v}"
 
       - name: Build library
         working-directory: ./components
@@ -39,6 +39,6 @@ jobs:
 
       - name: Publish to GitHub Packages
         working-directory: ./components
-        run: npm publish ./dist/components --access public
+        run: npm publish --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

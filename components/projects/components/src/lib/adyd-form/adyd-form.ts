@@ -1,21 +1,8 @@
-import {
-    Component,
-    computed,
-    contentChildren,
-    DestroyRef,
-    inject,
-    input,
-    linkedSignal,
-    output,
-    signal
-} from '@angular/core';
-import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
-import {FormGroup, ReactiveFormsModule} from "@angular/forms";
-import {FormlyFieldConfig, FormlyModule} from "@ngx-formly/core";
-import {finalize} from "rxjs";
-import {API_APPLICATIONS} from "../services/api-applications";
-import {AdydFormConfig} from "../model/AdydFormConfig";
+import {Component, contentChild, effect, input} from '@angular/core';
+import {FormControl, FormGroup, ReactiveFormsModule} from "@angular/forms";
+import {FormlyFieldConfig, FormlyFormOptions, FormlyModule} from "@ngx-formly/core";
 import {AdydFormField} from "../model/AdydFormField";
+
 
 
 @Component({
@@ -28,71 +15,38 @@ import {AdydFormField} from "../model/AdydFormField";
     templateUrl: './adyd-form.html',
 })
 export class AdydForm<T extends Record<string, any> = Record<string, any>> {
-    public initialModel = input.required<T>();
-    public editableModel = linkedSignal(() => structuredClone(this.initialModel()));
-    public formData = input.required<FormlyFieldConfig[]>();
-    public saveConfig = input.required<AdydFormConfig>();
-    public editable = signal<boolean>(false);
-    public saving = signal<boolean>(false);
-    public form = linkedSignal(() => {
-        this.initialModel(); // Creamos dependencia con el input
-        return new FormGroup({});
-    });
+    public formGroupInputSignal = input.required<FormGroup>();
+    public formlyFields = input.required<FormlyFieldConfig[]>();
+    public editableModel = input.required<T>();
 
-    private readonly apiApplications = inject(API_APPLICATIONS);
-    private readonly destroyRef = inject(DestroyRef);
-    /** Componentes proyectados que aportan valores extra al payload de guardado. */
-    private readonly fields = contentChildren(AdydFormField, {descendants: true});
+    /** Componente proyectado que aporta valores extra al formulario. */
+    public readonly projectedField = contentChild(AdydFormField);
 
-    protected readonly formlyFields = computed<FormlyFieldConfig[]>(() =>
-        this.applyEditable(this.formData(), this.editable())
-    );
+    /** Opciones de Formly. `formState` queda disponible en `field.options.formState`. */
+    public readonly options: FormlyFormOptions = {formState: {}};
 
-    protected setEditable() {
-        this.editable.update(value => !value);
-    }
-
-    protected save(): void {
-        const form = this.form();
-        if (form.invalid) {
-            form.markAllAsTouched();
-            return;
-        }
-
-        const {api, operationId} = this.saveConfig();
-        const data: Record<string, string | number | File> = {...this.editableModel()};
-        for (const field of this.fields()) {
-            const value = field.fieldValue();
-            if (value !== null) {
-                data[field.fieldName()] = value;
+    constructor() {
+        effect(() => {
+            const field = this.projectedField();
+            if (!field) {
+                return;
             }
-        }
 
-        this.saving.set(true);
-        this.apiApplications
-            .executeService(api, data, operationId)
-            .pipe(
-                finalize(() => this.saving.set(false)),
-                takeUntilDestroyed(this.destroyRef),
-            )
-            .subscribe({
-                next: response => {
-                    this.fields().forEach(field => field.reset());
-                    this.editable.set(false);
-                }
-            });
-    }
+            const name = field.fieldName();
+            const value = field.fieldValue();
 
-    private applyEditable(fields: FormlyFieldConfig[], editing: boolean): FormlyFieldConfig[] {
-        return fields.map(field => ({
-            ...field,
-            props: {
-                ...field.props,
-                disabled: !editing || field.props?.['locked'] === true,
-            },
-            ...(field.fieldGroup
-                ? {fieldGroup: this.applyEditable(field.fieldGroup, editing)}
-                : {}),
-        }));
+            this.options.formState = {
+                ...(this.options.formState as Record<string, unknown>),
+                [name]: value,
+            };
+
+            const group = this.formGroupInputSignal();
+            const control = group.get(name);
+            if (control) {
+                control.setValue(value, {emitEvent: false});
+            } else {
+                group.addControl(name, new FormControl(value));
+            }
+        });
     }
 }
