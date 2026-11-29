@@ -8,6 +8,7 @@
 
 :root {
     --adnd-font: 'Cinzel', Georgia, serif;
+    --adnd-font-body: 'Crimson Text', Georgia, serif;
 }
 
 /* Bootstrap 6 consume esta variable en body, formularios, botones, etc.
@@ -19,12 +20,18 @@
 
 html,
 body,
-button,
+button {
+    font-family: var(--adnd-font, 'Cinzel', Georgia, serif);
+}
+
+/* Cinzel no tiene minúsculas reales (es una fuente solo de mayúsculas).
+   Los campos de texto usan Crimson Text para que lo tecleado conserve
+   las mayúsculas y minúsculas tal cual se escribe. */
 input,
 optgroup,
 select,
 textarea {
-    font-family: var(--adnd-font, 'Cinzel', Georgia, serif);
+    font-family: var(--adnd-font-body, 'Crimson Text', Georgia, serif);
 }
 
 .adnd-btn {

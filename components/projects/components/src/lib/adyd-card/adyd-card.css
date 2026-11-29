@@ -15,10 +15,15 @@
   width: 100%;
 }
 
-.card-img-top {
+/* Caja de proporción fija: todas las imágenes ocupan el mismo tamaño
+   aunque su relación de aspecto original sea distinta.
+   `contain` mantiene la imagen completa sin recortarla (puede dejar aire). */
+.card-img-top,
+.image-wrapper > img {
   object-fit: contain;
   width: 100%;
   display: block;
+  aspect-ratio: var(--adyd-card-image-ratio, 3 / 4);
   height: auto;
 }
 
