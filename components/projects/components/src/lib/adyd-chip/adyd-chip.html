@@ -1,0 +1,11 @@
+<button type="button" class="dnd-chip"
+        [tooltipText]="buildLastModificationTooltip(adydChipItemInputSignal())"
+        tooltipPlacement="top"
+        (click)="move(adydChipItemInputSignal())">
+    <span>{{adydChipItemInputSignal().label}}</span>
+    @if(adydChipItemInputSignal().direction) {
+        <span class="dnd-chip__marker" aria-hidden="true">+</span>
+    } @else {
+        <span class="dnd-chip__marker" aria-hidden="true">-</span>
+    }     
+</button>

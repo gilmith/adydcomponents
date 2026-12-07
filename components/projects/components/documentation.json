@@ -2,29 +2,41 @@
     "pipes": [],
     "interfaces": [
         {
-            "name": "AdydFormConfig",
-            "id": "interface-AdydFormConfig-b7273708083c9191011196c547febcbb08bf649a04c002087131a15f91399dd7aa9d90530d13177fcb808c0914da8d532573f18a3f9bdc1d5ac6011afa2188ce",
-            "file": "projects/components/src/lib/model/AdydFormConfig.ts",
+            "name": "AdydChipItem",
+            "id": "interface-AdydChipItem-bdfe5d07222e28bc15aaa3afb2942a1b872b154b47029a3bd0601f63f4c43f1ce2618990dd889992f5f8354b5891c260cfb2fe7ac2bd218ee09e004c38db8cb1",
+            "file": "projects/components/src/lib/model/adyd-chip-item.ts",
             "deprecated": false,
             "deprecationMessage": "",
             "type": "interface",
-            "sourceCode": "import {ApiApplicationsEnum} from \"../services/enum/enum-api-aplications\";\n\nexport interface AdydFormConfig {\n    api: ApiApplicationsEnum;\n    operationId: string;\n}",
-            "displayName": "AdydFormConfig",
+            "sourceCode": "export interface AdydChipItem {\n\n    id: number;\n    label: string;\n    direction: boolean; // true izquierda false derecha\n    lastModificationDate: Date; // Fecha de última modificación para el tooltip\n\n}\n",
+            "displayName": "AdydChipItem",
             "properties": [
                 {
-                    "name": "api",
+                    "name": "direction",
                     "coverageIgnore": false,
                     "deprecated": false,
                     "deprecationMessage": "",
-                    "type": "ApiApplicationsEnum",
+                    "type": "boolean",
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 4,
+                    "line": 5,
                     "rawdescription": "\n"
                 },
                 {
-                    "name": "operationId",
+                    "name": "id",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "number",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 3,
+                    "rawdescription": "\n"
+                },
+                {
+                    "name": "label",
                     "coverageIgnore": false,
                     "deprecated": false,
                     "deprecationMessage": "",
@@ -32,7 +44,19 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 5,
+                    "line": 4,
+                    "rawdescription": "\n"
+                },
+                {
+                    "name": "lastModificationDate",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Date",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 6,
                     "rawdescription": "\n"
                 }
             ],
@@ -1388,6 +1412,10 @@
                     {
                         "name": "AdydCard",
                         "type": "component"
+                    },
+                    {
+                        "name": "AdydChip",
+                        "type": "component"
                     }
                 ],
                 "outgoing": [
@@ -1729,7 +1757,7 @@
             "assetsDirs": [],
             "styleUrlsData": [
                 {
-                    "data": ":host {\n  display: block;\n  width: 100%;\n  max-width: var(--adyd-card-max-width, 800px);\n  max-height: var(--adyd-card-max-height, 600px);\n}\n\n.card-body {\n  padding: 0;\n}\n\n.image-wrapper {\n  position: relative;\n  display: inline-block;\n  width: 100%;\n}\n\n.card-img-top {\n  object-fit: contain;\n  width: 100%;\n  display: block;\n  height: auto;\n}\n\n.edit-overlay-btn {\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  transform: translate(-50%, -50%);\n  display: none;\n  align-items: center;\n  gap: 8px;\n  padding: 12px 24px;\n  background: rgba(0, 0, 0, 0.7);\n  color: white;\n  border: none;\n  border-radius: 8px;\n  cursor: pointer;\n  font-size: 14px;\n  transition: background 0.2s;\n}\n\n.image-wrapper:hover .edit-overlay-btn {\n  display: flex;\n}\n\n.edit-overlay-btn:hover {\n  background: rgba(0, 0, 0, 0.9);\n}\n\n.edit-overlay-btn .icon {\n  font-size: 18px;\n}\n\n.content {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  flex-direction: column;\n  border: none;\n}\n",
+                    "data": ":host {\n  display: block;\n  width: 100%;\n  max-width: var(--adyd-card-max-width, 800px);\n  max-height: var(--adyd-card-max-height, 600px);\n}\n\n.card-body {\n  padding: 0;\n}\n\n.image-wrapper {\n  position: relative;\n  display: inline-block;\n  width: 100%;\n}\n\n/* Caja de proporción fija: todas las imágenes ocupan el mismo tamaño\n   aunque su relación de aspecto original sea distinta.\n   `contain` mantiene la imagen completa sin recortarla (puede dejar aire). */\n.card-img-top,\n.image-wrapper > img {\n  object-fit: contain;\n  width: 100%;\n  display: block;\n  aspect-ratio: var(--adyd-card-image-ratio, 3 / 4);\n  height: auto;\n}\n\n.edit-overlay-btn {\n  position: absolute;\n  top: 50%;\n  left: 50%;\n  transform: translate(-50%, -50%);\n  display: none;\n  align-items: center;\n  gap: 8px;\n  padding: 12px 24px;\n  background: rgba(0, 0, 0, 0.7);\n  color: white;\n  border: none;\n  border-radius: 8px;\n  cursor: pointer;\n  font-size: 14px;\n  transition: background 0.2s;\n}\n\n.image-wrapper:hover .edit-overlay-btn {\n  display: flex;\n}\n\n.edit-overlay-btn:hover {\n  background: rgba(0, 0, 0, 0.9);\n}\n\n.edit-overlay-btn .icon {\n  font-size: 18px;\n}\n\n.content {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  flex-direction: column;\n  border: none;\n}\n",
                     "styleUrl": "./adyd-card.css"
                 },
                 {
@@ -2092,6 +2120,197 @@
                 "outgoing": []
             },
             "templateData": "<div class=\"adyd-carousel\">\n  <div\n    #viewport\n    class=\"adyd-carousel__viewport\"\n    [style.--adyd-carousel-item-width.px]=\"itemWidth()\"\n  >\n    <div\n      #track\n      class=\"adyd-carousel__track\"\n      [style.transform]=\"'translate3d(' + -offset() + 'px, 0, 0)'\"\n    >\n      <ng-content/>\n    </div>\n  </div>\n\n  @if (showControls()) {\n    <button\n      class=\"adyd-carousel__control adyd-carousel__control--prev\"\n      type=\"button\"\n      (click)=\"prev()\"\n      aria-label=\"Anterior\"\n    >\n      <span class=\"carousel-control-prev-icon\" aria-hidden=\"true\"></span>\n    </button>\n\n    <button\n      class=\"adyd-carousel__control adyd-carousel__control--next\"\n      type=\"button\"\n      (click)=\"next()\"\n      aria-label=\"Siguiente\"\n    >\n      <span class=\"carousel-control-next-icon\" aria-hidden=\"true\"></span>\n    </button>\n  }\n</div>\n"
+        },
+        {
+            "name": "AdydChip",
+            "id": "component-AdydChip-33ba2bc206a363b84d521931e678f0a8399f5ac8dbc8f5ec9ca52a4aa2bbcf21d7bf48f22d0aaff9ed2f7e4fe16ec202a9d4fc5242b228d6c49c37dbfbe092a8",
+            "file": "projects/components/src/lib/adyd-chip/adyd-chip.ts",
+            "changeDetection": "ChangeDetectionStrategy.OnPush",
+            "encapsulation": [],
+            "entryComponents": [],
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "adyd-chip",
+            "styleUrls": [
+                "./adyd-chip.css"
+            ],
+            "styles": [],
+            "templateUrl": [
+                "./adyd-chip.html"
+            ],
+            "templateVariables": [],
+            "viewProviders": [],
+            "hostDirectives": [],
+            "inputsClass": [
+                {
+                    "name": "adydChipItemInputSignal",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "AdydChipItem",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 12,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        125
+                    ],
+                    "required": true
+                }
+            ],
+            "outputsClass": [
+                {
+                    "name": "outputSignal",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "AdydChipItem",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 13,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        125
+                    ],
+                    "required": false
+                }
+            ],
+            "propertiesClass": [
+                {
+                    "name": "dateFormatter",
+                    "coverageIgnore": false,
+                    "defaultValue": "new Intl.DateTimeFormat('es-ES', {\n    day: '2-digit',\n    month: '2-digit',\n    year: 'numeric',\n  })",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 15,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        123,
+                        148
+                    ]
+                }
+            ],
+            "methodsClass": [
+                {
+                    "name": "buildLastModificationTooltip",
+                    "coverageIgnore": false,
+                    "args": [
+                        {
+                            "name": "item",
+                            "type": "AdydChipItem",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": ""
+                        }
+                    ],
+                    "optional": false,
+                    "returnType": "string",
+                    "typeParameters": [],
+                    "line": 21,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "modifierKind": [
+                        125
+                    ],
+                    "jsdoctags": [
+                        {
+                            "name": "item",
+                            "type": "AdydChipItem",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": "",
+                            "tagName": {
+                                "text": "param"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "move",
+                    "coverageIgnore": false,
+                    "args": [
+                        {
+                            "name": "adydChipItemInputSignal",
+                            "type": "AdydChipItem",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": ""
+                        }
+                    ],
+                    "optional": false,
+                    "returnType": "void",
+                    "typeParameters": [],
+                    "line": 29,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "modifierKind": [
+                        125
+                    ],
+                    "jsdoctags": [
+                        {
+                            "name": "adydChipItemInputSignal",
+                            "type": "AdydChipItem",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": "",
+                            "tagName": {
+                                "text": "param"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "coverageIgnore": false,
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [],
+            "hostListeners": [],
+            "standalone": true,
+            "imports": [
+                {
+                    "name": "AdydTooltipDirective",
+                    "type": "directive"
+                }
+            ],
+            "description": "",
+            "rawdescription": "\n",
+            "type": "component",
+            "sourceCode": "import {Component, input, output} from '@angular/core';\nimport {AdydChipItem} from \"../model/adyd-chip-item\";\nimport {AdydTooltipDirective} from \"../directives/adyd-tooltip-directive\";\n\n@Component({\n  imports: [AdydTooltipDirective],\n  selector: 'adyd-chip',\n  styleUrl: './adyd-chip.css',\n  templateUrl: './adyd-chip.html',\n})\nexport class AdydChip {\n  public adydChipItemInputSignal = input.required<AdydChipItem>();\n  public outputSignal = output<AdydChipItem>();\n\n  private readonly dateFormatter = new Intl.DateTimeFormat('es-ES', {\n    day: '2-digit',\n    month: '2-digit',\n    year: 'numeric',\n  });\n\n  public buildLastModificationTooltip(item: AdydChipItem): string {\n    if (item.lastModificationDate) {\n      const dateStr = this.dateFormatter.format(new Date(item.lastModificationDate));\n      return `Ultima modificacion: ${dateStr}`;\n    }\n    return 'Ultima modificacion: N/A';\n  }\n\n  public move(adydChipItemInputSignal: AdydChipItem) {\n    let changeDirection = adydChipItemInputSignal;\n    changeDirection.direction = !changeDirection.direction;\n    this.outputSignal.emit(changeDirection);\n  }\n}\n",
+            "styleUrl": "./adyd-chip.css",
+            "assetsDirs": [],
+            "styleUrlsData": [
+                {
+                    "data": ".dnd-grimoire-card {\n    background: linear-gradient(180deg, #271d15 0%, #1d150f 100%);\n    border: 1px solid var(--border-bronze);\n    border-radius: 14px;\n    box-shadow:\n            0 18px 40px rgba(0, 0, 0, 0.55),\n            inset 0 1px 0 rgba(212, 175, 55, 0.22);\n}\n\n.dnd-title {\n    font-family: Georgia, \"Times New Roman\", serif;\n    color: #f3dfb3;\n    letter-spacing: 0.03em;\n    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);\n}\n\n.dnd-subtitle {\n    color: var(--text-muted-parchment);\n    font-size: 0.92rem;\n}\n\n.dnd-column-box {\n    background-color: var(--panel-inner);\n    border: 1px solid rgba(140, 98, 57, 0.55);\n    border-radius: 12px;\n    min-height: 210px;\n    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.45);\n    transition: border-color 0.2s ease;\n}\n\n.dnd-column-box--equipped {\n    border-color: rgba(212, 175, 55, 0.45);\n    background: linear-gradient(180deg, rgba(58, 17, 20, 0.24) 0%, rgba(27, 20, 15, 0.95) 100%);\n}\n\n.dnd-column-header {\n    font-family: Georgia, \"Times New Roman\", serif;\n    font-size: 0.95rem;\n    color: #e6cfa1;\n    border-bottom: 1px solid rgba(140, 98, 57, 0.35);\n    padding-bottom: 0.6rem;\n    margin-bottom: 0.9rem;\n}\n\n.dnd-counter-badge {\n    background: rgba(140, 98, 57, 0.25);\n    border: 1px solid #8c6239;\n    color: #f2dfb6;\n    font-family: Georgia, \"Times New Roman\", serif;\n    font-size: 0.78rem;\n    padding: 0.15rem 0.55rem;\n    border-radius: 999px;\n}\n\n/* Estilos de chips D&D */\n.dnd-chip {\n    display: inline-flex;\n    align-items: center;\n    gap: 0.45rem;\n    padding: 0.38rem 0.85rem;\n    border-radius: 999px;\n    border: 1px solid #8c6239;\n    background: linear-gradient(180deg, #f4e7c5 0%, #e3cfa0 100%);\n    color: #2b1b0e;\n    font-family: Georgia, \"Times New Roman\", serif;\n    font-size: 0.875rem;\n    font-weight: 600;\n    letter-spacing: 0.02em;\n    box-shadow:\n            inset 0 1px 0 rgba(255, 250, 235, 0.75),\n            0 2px 4px rgba(24, 14, 5, 0.25);\n    cursor: pointer;\n    animation: chipAppear 0.18s ease-out;\n    transition:\n            transform 0.12s ease,\n            box-shadow 0.12s ease,\n            background 0.15s ease,\n            border-color 0.15s ease;\n}\n\n.dnd-chip:hover:not(:disabled) {\n    transform: translateY(-1px);\n    border-color: #c5933b;\n    background: linear-gradient(180deg, #faf0d4 0%, #ebd6a8 100%);\n    box-shadow:\n            inset 0 1px 0 rgba(255, 255, 245, 0.9),\n            0 3px 7px rgba(197, 147, 59, 0.35);\n}\n\n.dnd-chip:active:not(:disabled) {\n    transform: translateY(0);\n    box-shadow: inset 0 2px 4px rgba(24, 14, 5, 0.35);\n}\n\n.dnd-chip:focus-visible {\n    outline: 2px solid #d4af37;\n    outline-offset: 2px;\n}\n\n.dnd-chip:disabled {\n    opacity: 0.5;\n    cursor: not-allowed;\n    box-shadow: none;\n}\n\n/* Variante activa / equipada */\n.dnd-chip--active {\n    border-color: #d4af37;\n    background: linear-gradient(180deg, #4a1518 0%, #2a0a0c 100%);\n    color: #f6e7be;\n    box-shadow:\n            inset 0 1px 0 rgba(246, 231, 190, 0.25),\n            0 2px 6px rgba(122, 24, 28, 0.45);\n}\n\n.dnd-chip--active:hover:not(:disabled) {\n    border-color: #f0cf65;\n    background: linear-gradient(180deg, #5e1b1f 0%, #360d10 100%);\n    color: #fff3d1;\n}\n\n.dnd-chip__marker {\n    font-size: 0.8rem;\n    line-height: 1;\n    opacity: 0.85;\n}\n\n@keyframes chipAppear {\n    from {\n        opacity: 0;\n        transform: scale(0.94);\n    }\n    to {\n        opacity: 1;\n        transform: scale(1);\n    }\n}\n\n.dnd-empty-hint {\n    color: #8c7a5b;\n    font-style: italic;\n    font-size: 0.85rem;\n}\n\n.dnd-event-log {\n    background-color: #120d09;\n    border: 1px solid rgba(140, 98, 57, 0.45);\n    border-radius: 10px;\n    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;\n    font-size: 0.8rem;\n    color: #d6c39c;\n    max-height: 135px;\n    overflow-y: auto;\n}\n\n.dnd-btn-reset {\n    border: 1px solid #8c6239;\n    color: #ebd8b0;\n    background: rgba(140, 98, 57, 0.16);\n    font-family: Georgia, \"Times New Roman\", serif;\n    font-size: 0.85rem;\n    border-radius: 8px;\n    transition: all 0.15s ease;\n}\n\n.dnd-btn-reset:hover {\n    background: rgba(212, 175, 55, 0.2);\n    border-color: #d4af37;\n    color: #fff4d6;\n}",
+                    "styleUrl": "./adyd-chip.css"
+                }
+            ],
+            "stylesData": "",
+            "extends": [],
+            "relationships": {
+                "incoming": [],
+                "outgoing": [
+                    {
+                        "name": "AdydTooltipDirective",
+                        "type": "directive"
+                    }
+                ]
+            },
+            "templateData": "<button type=\"button\" class=\"dnd-chip\"\n        [tooltipText]=\"buildLastModificationTooltip(adydChipItemInputSignal())\"\n        tooltipPlacement=\"top\"\n        (click)=\"move(adydChipItemInputSignal())\">\n    <span>{{adydChipItemInputSignal().label}}</span>\n    @if(adydChipItemInputSignal().direction) {\n        <span class=\"dnd-chip__marker\" aria-hidden=\"true\">+</span>\n    } @else {\n        <span class=\"dnd-chip__marker\" aria-hidden=\"true\">-</span>\n    }     \n</button>"
         },
         {
             "name": "AdydError404",
@@ -3107,7 +3326,7 @@
         },
         {
             "name": "AdydNavTab",
-            "id": "component-AdydNavTab-6ea7da0cbf6f5078b0892e89e4e7cd15c6ec898176d5a56a65bf545b0cf89b270ac3b6690040ea773e26e5f629e8f812bd21041f05e6818207549b5778cf1e9d",
+            "id": "component-AdydNavTab-523f14711dd871f6f6a6ec5f8c1f80f68e5eaa578fcc783540e52db8456690884b32679322b8982de4785457ac743b69832f312bb5682b6a95e6b4b0b07ca355",
             "file": "projects/components/src/lib/adyd-nav-tab/adyd-nav-tab.ts",
             "changeDetection": "ChangeDetectionStrategy.OnPush",
             "encapsulation": [],
@@ -3127,7 +3346,24 @@
             "viewProviders": [],
             "hostDirectives": [],
             "inputsClass": [],
-            "outputsClass": [],
+            "outputsClass": [
+                {
+                    "name": "changeTab",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "number",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 16,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        125
+                    ],
+                    "required": false
+                }
+            ],
             "propertiesClass": [
                 {
                     "name": "activeTab",
@@ -3139,7 +3375,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 17,
+                    "line": 18,
                     "rawdescription": "\n",
                     "modifierKind": [
                         124,
@@ -3181,7 +3417,7 @@
                     "optional": false,
                     "returnType": "void",
                     "typeParameters": [],
-                    "line": 19,
+                    "line": 20,
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "\n",
@@ -3218,7 +3454,7 @@
             "description": "",
             "rawdescription": "\n",
             "type": "component",
-            "sourceCode": "import {Component, contentChildren, signal} from '@angular/core';\nimport {NgTemplateOutlet} from '@angular/common';\nimport {AdydTab} from './adyd-tab';\n\n@Component({\n  imports: [\n    NgTemplateOutlet\n  ],\n  selector: 'adyd-nav-tab',\n  styleUrl: './adyd-nav-tab.css',\n  templateUrl: './adyd-nav-tab.html',\n})\nexport class AdydNavTab {\n\n  protected readonly tabs = contentChildren(AdydTab);\n\n  protected readonly activeTab = signal(0);\n\n  protected selectTab(index: number): void {\n    this.activeTab.set(index);\n  }\n}\n",
+            "sourceCode": "import {Component, contentChildren, signal, EventEmitter, Output, output} from '@angular/core';\nimport {NgTemplateOutlet} from '@angular/common';\nimport {AdydTab} from './adyd-tab';\n\n@Component({\n  imports: [\n    NgTemplateOutlet\n  ],\n  selector: 'adyd-nav-tab',\n  styleUrl: './adyd-nav-tab.css',\n  templateUrl: './adyd-nav-tab.html',\n})\nexport class AdydNavTab {\n\n  protected readonly tabs = contentChildren(AdydTab);\n  public changeTab = output<number>();\n\n  protected readonly activeTab = signal(0);\n\n  protected selectTab(index: number): void {\n    console.log(index);\n    this.activeTab.set(index);\n    this.changeTab.emit(index);\n  }\n}\n",
             "styleUrl": "./adyd-nav-tab.css",
             "assetsDirs": [],
             "styleUrlsData": [
@@ -4416,6 +4652,17 @@
                 "defaultValue": "{\n  name: 'Carmesí',\n  args: {\n    theme: 'crimson',\n  },\n}"
             },
             {
+                "name": "chipBase",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "AdydChipItem",
+                "defaultValue": "{ id: 1, label: 'Chip de ejemplo', direction: true, lastModificationDate: new Date() }"
+            },
+            {
                 "name": "ConBoton",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
@@ -4496,6 +4743,17 @@
                 "name": "Default",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-card/adyd-card.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{}"
+            },
+            {
+                "name": "Default",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
                 "file": "projects/components/src/lib/adyd-carousel/adyd-carousel.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
@@ -4507,23 +4765,23 @@
                 "name": "Default",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{\n  args: {\n    adydChipItemInputSignal: { \n      id: 1, \n      label: 'Chip de ejemplo', \n      direction: true, \n      lastModificationDate: new Date() \n    },\n  },\n}"
+            },
+            {
+                "name": "Default",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
                 "file": "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Story",
                 "defaultValue": "{\n  args: {},\n}"
-            },
-            {
-                "name": "Default",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-card/adyd-card.stories.ts",
-                "coverageIgnore": false,
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Story",
-                "defaultValue": "{}"
             },
             {
                 "name": "Default",
@@ -4669,6 +4927,17 @@
                 "defaultValue": "{}"
             },
             {
+                "name": "MarcadorAlterno",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{\n  name: 'Marcador alterno',\n  args: {\n    adydChipItemInputSignal: { ...chipBase, id: 2, direction: false, lastModificationDate: new Date() },\n  },\n}"
+            },
+            {
                 "name": "menuItems",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
@@ -4716,6 +4985,17 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-card/adyd-card.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Meta<AdydCard>",
+                "defaultValue": "{\n  title: 'Moléculas/AdydCard',\n  component: AdydCard,\n  tags: ['autodocs'],\n  args: {\n    id: 1,\n    tooltipText: 'Información de la carta',\n    theme: 'parchment',\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <adyd-card [id]=\"id\" [tooltipText]=\"tooltipText\" [theme]=\"theme\">\n        <img src=\"https://placehold.co/220x300\" alt=\"Carta de ejemplo\" />\n      </adyd-card>\n    `,\n  }),\n}"
+            },
+            {
+                "name": "meta",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
                 "file": "projects/components/src/lib/adyd-carousel/adyd-carousel.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
@@ -4727,23 +5007,23 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Meta<AdydChip>",
+                "defaultValue": "{\n  title: 'Átomos/AdydChip',\n  component: AdydChip,\n  tags: ['autodocs'],\n  args: {\n    adydChipItemInputSignal: chipBase,\n    outputSignal: fn(),\n  },\n  argTypes: {\n    adydChipItemInputSignal: {\n      control: 'object',\n      description: 'Datos del chip: id, label y estado del marcador (direction).',\n    },\n    outputSignal: {\n      control: false,\n      description: 'Emite el chip con el estado del marcador invertido al pulsarlo.',\n    },\n  },\n}"
+            },
+            {
+                "name": "meta",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
                 "file": "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Meta<AdydError404>",
                 "defaultValue": "{\n  component: AdydError404,\n  title: 'Error/404',\n  tags: ['autodocs'],\n  render: (args) => ({\n    props: args,\n    template: `<adyd-error-404></adyd-error-404>`,\n  }),\n}"
-            },
-            {
-                "name": "meta",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-card/adyd-card.stories.ts",
-                "coverageIgnore": false,
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Meta<AdydCard>",
-                "defaultValue": "{\n  title: 'Moléculas/AdydCard',\n  component: AdydCard,\n  tags: ['autodocs'],\n  args: {\n    id: 1,\n    tooltipText: 'Información de la carta',\n    theme: 'parchment',\n  },\n  render: (args) => ({\n    props: args,\n    template: `\n      <adyd-card [id]=\"id\" [tooltipText]=\"tooltipText\" [theme]=\"theme\">\n        <img src=\"https://placehold.co/220x300\" alt=\"Carta de ejemplo\" />\n      </adyd-card>\n    `,\n  }),\n}"
             },
             {
                 "name": "meta",
@@ -5163,6 +5443,19 @@
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
                 "coverageIgnore": false,
+                "rawtype": "StoryObj<AdydCard>",
+                "file": "projects/components/src/lib/adyd-card/adyd-card.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "rawdescription": "",
+                "description": "",
+                "kind": 184
+            },
+            {
+                "name": "Story",
+                "ctype": "miscellaneous",
+                "subtype": "typealias",
+                "coverageIgnore": false,
                 "rawtype": "StoryObj<AdydCarousel>",
                 "file": "projects/components/src/lib/adyd-carousel/adyd-carousel.stories.ts",
                 "deprecated": false,
@@ -5176,8 +5469,8 @@
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
                 "coverageIgnore": false,
-                "rawtype": "StoryObj<AdydError404>",
-                "file": "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts",
+                "rawtype": "StoryObj<AdydChip>",
+                "file": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "rawdescription": "",
@@ -5189,8 +5482,8 @@
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
                 "coverageIgnore": false,
-                "rawtype": "StoryObj<AdydCard>",
-                "file": "projects/components/src/lib/adyd-card/adyd-card.stories.ts",
+                "rawtype": "StoryObj<AdydError404>",
+                "file": "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "rawdescription": "",
@@ -5787,6 +6080,52 @@
                     "defaultValue": "{\n  args: {\n    itemWidth: 220,\n    controlsThreshold: 20,\n  },\n}"
                 }
             ],
+            "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts": [
+                {
+                    "name": "chipBase",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "AdydChipItem",
+                    "defaultValue": "{ id: 1, label: 'Chip de ejemplo', direction: true, lastModificationDate: new Date() }"
+                },
+                {
+                    "name": "Default",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{\n  args: {\n    adydChipItemInputSignal: { \n      id: 1, \n      label: 'Chip de ejemplo', \n      direction: true, \n      lastModificationDate: new Date() \n    },\n  },\n}"
+                },
+                {
+                    "name": "MarcadorAlterno",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{\n  name: 'Marcador alterno',\n  args: {\n    adydChipItemInputSignal: { ...chipBase, id: 2, direction: false, lastModificationDate: new Date() },\n  },\n}"
+                },
+                {
+                    "name": "meta",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Meta<AdydChip>",
+                    "defaultValue": "{\n  title: 'Átomos/AdydChip',\n  component: AdydChip,\n  tags: ['autodocs'],\n  args: {\n    adydChipItemInputSignal: chipBase,\n    outputSignal: fn(),\n  },\n  argTypes: {\n    adydChipItemInputSignal: {\n      control: 'object',\n      description: 'Datos del chip: id, label y estado del marcador (direction).',\n    },\n    outputSignal: {\n      control: false,\n      description: 'Emite el chip con el estado del marcador invertido al pulsarlo.',\n    },\n  },\n}"
+                }
+            ],
             "projects/components/src/lib/directives/adyd-tooltip-directive.stories.ts": [
                 {
                     "name": "ConBoton",
@@ -6283,6 +6622,21 @@
                     "kind": 184
                 }
             ],
+            "projects/components/src/lib/adyd-card/adyd-card.stories.ts": [
+                {
+                    "name": "Story",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "coverageIgnore": false,
+                    "rawtype": "StoryObj<AdydCard>",
+                    "file": "projects/components/src/lib/adyd-card/adyd-card.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "",
+                    "description": "",
+                    "kind": 184
+                }
+            ],
             "projects/components/src/lib/adyd-carousel/adyd-carousel.stories.ts": [
                 {
                     "name": "Story",
@@ -6298,6 +6652,21 @@
                     "kind": 184
                 }
             ],
+            "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts": [
+                {
+                    "name": "Story",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "coverageIgnore": false,
+                    "rawtype": "StoryObj<AdydChip>",
+                    "file": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "",
+                    "description": "",
+                    "kind": 184
+                }
+            ],
             "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts": [
                 {
                     "name": "Story",
@@ -6306,21 +6675,6 @@
                     "coverageIgnore": false,
                     "rawtype": "StoryObj<AdydError404>",
                     "file": "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "rawdescription": "",
-                    "description": "",
-                    "kind": 184
-                }
-            ],
-            "projects/components/src/lib/adyd-card/adyd-card.stories.ts": [
-                {
-                    "name": "Story",
-                    "ctype": "miscellaneous",
-                    "subtype": "typealias",
-                    "coverageIgnore": false,
-                    "rawtype": "StoryObj<AdydCard>",
-                    "file": "projects/components/src/lib/adyd-card/adyd-card.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "",
@@ -6638,6 +6992,65 @@
                 "status": "low"
             },
             {
+                "filePath": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "chipBase",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "Default",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "MarcadorAlterno",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "meta",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
+                "type": "type alias",
+                "linktype": "miscellaneous",
+                "linksubtype": "typealias",
+                "name": "Story",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-chip/adyd-chip.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "AdydChip",
+                "coveragePercent": 0,
+                "coverageCount": "0/6",
+                "status": "low"
+            },
+            {
                 "filePath": "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts",
                 "type": "variable",
                 "linktype": "miscellaneous",
@@ -6909,7 +7322,7 @@
                 "linktype": "component",
                 "name": "AdydNavTab",
                 "coveragePercent": 0,
-                "coverageCount": "0/4",
+                "coverageCount": "0/5",
                 "status": "low"
             },
             {
@@ -7314,15 +7727,6 @@
                 "status": "low"
             },
             {
-                "filePath": "projects/components/src/lib/model/AdydFormConfig.ts",
-                "type": "interface",
-                "linktype": "interface",
-                "name": "AdydFormConfig",
-                "coveragePercent": 0,
-                "coverageCount": "0/3",
-                "status": "low"
-            },
-            {
                 "filePath": "projects/components/src/lib/model/AdydFormField.ts",
                 "type": "directive",
                 "linktype": "directive",
@@ -7330,6 +7734,15 @@
                 "coveragePercent": 83,
                 "coverageCount": "5/6",
                 "status": "very-good"
+            },
+            {
+                "filePath": "projects/components/src/lib/model/adyd-chip-item.ts",
+                "type": "interface",
+                "linktype": "interface",
+                "name": "AdydChipItem",
+                "coveragePercent": 0,
+                "coverageCount": "0/5",
+                "status": "low"
             },
             {
                 "filePath": "projects/components/src/lib/model/card-item.ts",
