@@ -798,7 +798,31 @@
     "injectables": [],
     "guards": [],
     "interceptors": [],
-    "classes": [],
+    "classes": [
+        {
+            "name": "RaceAndRaceCampaign",
+            "id": "class-RaceAndRaceCampaign-c5f63ee0ef2eeb72a02c9d139119f6b91ab69cc1f3f625763bfe1d59ef11aa51f7ea91dea2042a5e13d0b5024b6a6f846e4420c5c89c22595495f283d8449f6d",
+            "file": "projects/components/src/lib/adyd-two-list-chips/adyd-two-list-chips.ts",
+            "coverageIgnore": false,
+            "deprecated": false,
+            "deprecationMessage": "",
+            "type": "class",
+            "sourceCode": "import {Component, effect, input, signal} from '@angular/core';\nimport {AdydChipItem} from \"../model/adyd-chip-item\";\n\nclass RaceAndRaceCampaign {\n}\n\n@Component({\n  imports: [],\n  selector: 'lib-adyd-two-list-chips',\n  styleUrl: './adyd-two-list-chips.css',\n  templateUrl: './adyd-two-list-chips.html',\n})\nexport class AdydTwoListChips {\n  public allChips = signal<AdydChipItem[]>([]);\n  public raceChips = signal<AdydChipItem[]>([]);\n  public raceData = input.required<RaceAndRaceCampaign|null>();\n  private allItemsBck?: RaceModel[];\n\n  constructor() {\n    effect(() => {\n      const data = this.raceData();\n      if (data !== null) {\n        this.allItemsBck = data.all;\n        this.raceItemsBck = data.raceByCampaignId;\n        const filteredAll = this.diff(data.all, data.raceByCampaignId.races)\n        this.allChips.set(this.toChip(filteredAll, false));\n        this.raceChips.set(this.toChip(data.raceByCampaignId.races, true))\n      }\n    });\n  }\n\n  private diff(all: RaceModel[], races: RaceModel[]) : RaceModel[] {\n    const raceIdsSet = new Set(races.map(r => r.id));\n    return all.filter(race => !raceIdsSet.has(race.id));\n  }\n\n  private toChip(raceList: RaceModel[], direction: boolean) : AdydChipItem[] {\n    const adydChips: AdydChipItem[] = [];\n    raceList.forEach(race => {\n      const adydChip : AdydChipItem = {\n        direction: direction, id: race.id, label: race.name, lastModificationDate: race.lastUpdate\n      }\n      adydChips.push(adydChip);\n    });\n    return adydChips;\n  }\n\n\n  protected alterList($event: AdydChipItem) {\n    if ($event.direction) {\n      this.raceChips.update((current) => [...current, $event] );\n      this.allChips.update((current) => current.filter(race => race.id !== $event.id) );\n    } else {\n      this.allChips.update((current) => [...current, $event]);\n      this.raceChips.update((current) => current.filter(race => race.id !== $event.id));\n    }\n\n  }\n\n\n}\n",
+            "displayName": "RaceAndRaceCampaign",
+            "inputsClass": [],
+            "outputsClass": [],
+            "properties": [],
+            "methods": [],
+            "indexSignatures": [],
+            "extends": [],
+            "hostBindings": [],
+            "hostListeners": [],
+            "relationships": {
+                "incoming": [],
+                "outgoing": []
+            }
+        }
+    ],
     "directives": [
         {
             "name": "AdminDirective",
@@ -3569,6 +3593,285 @@
             "templateData": "<div class=\"adnd-spinner\"\n     [class.adnd-spinner-sm]=\"size() === 'sm'\"\n     [class.adnd-spinner-lg]=\"size() === 'lg'\"\n     role=\"status\">\n\n    @if (variant() === 'd20') {\n        <svg viewBox=\"0 0 64 64\" aria-hidden=\"true\">\n            <use class=\"d20-runes\"\n                 href=\"assets/gilmith/icons/icon.svg#adnd-d20-runes\"\n                 width=\"64\" height=\"64\"/>\n            <use class=\"d20-frame\"\n                 href=\"assets/gilmith/icons/icon.svg#adnd-d20-frame\"\n                 width=\"64\" height=\"64\"/>\n        </svg>\n    } @else {\n        <svg viewBox=\"0 0 64 64\" aria-hidden=\"true\">\n            <use class=\"astrolabe-outer\"\n                 href=\"assets/gilmith/icons/icon.svg#adnd-astrolabe-outer\"\n                 width=\"64\" height=\"64\"/>\n            <use class=\"astrolabe-inner\"\n                 href=\"assets/gilmith/icons/icon.svg#adnd-astrolabe-inner\"\n                 width=\"64\" height=\"64\"/>\n            <use class=\"astrolabe-core\"\n                 href=\"assets/gilmith/icons/icon.svg#adnd-astrolabe-core\"\n                 width=\"64\" height=\"64\"/>\n        </svg>\n    }\n\n    <span class=\"visually-hidden\">Cargando…</span>\n</div>\n"
         },
         {
+            "name": "AdydTwoListChips",
+            "id": "component-AdydTwoListChips-c5f63ee0ef2eeb72a02c9d139119f6b91ab69cc1f3f625763bfe1d59ef11aa51f7ea91dea2042a5e13d0b5024b6a6f846e4420c5c89c22595495f283d8449f6d",
+            "file": "projects/components/src/lib/adyd-two-list-chips/adyd-two-list-chips.ts",
+            "changeDetection": "ChangeDetectionStrategy.OnPush",
+            "encapsulation": [],
+            "entryComponents": [],
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "lib-adyd-two-list-chips",
+            "styleUrls": [
+                "./adyd-two-list-chips.css"
+            ],
+            "styles": [],
+            "templateUrl": [
+                "./adyd-two-list-chips.html"
+            ],
+            "templateVariables": [],
+            "viewProviders": [],
+            "hostDirectives": [],
+            "inputsClass": [
+                {
+                    "name": "raceData",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "RaceAndRaceCampaign|null",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 16,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        125
+                    ],
+                    "required": true
+                }
+            ],
+            "outputsClass": [],
+            "propertiesClass": [
+                {
+                    "name": "allChips",
+                    "coverageIgnore": false,
+                    "defaultValue": "signal<AdydChipItem[]>([])",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 14,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        125
+                    ]
+                },
+                {
+                    "name": "allItemsBck",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "RaceModel[]",
+                    "indexKey": "",
+                    "optional": true,
+                    "description": "",
+                    "line": 17,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        123
+                    ]
+                },
+                {
+                    "name": "raceChips",
+                    "coverageIgnore": false,
+                    "defaultValue": "signal<AdydChipItem[]>([])",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 15,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        125
+                    ]
+                }
+            ],
+            "methodsClass": [
+                {
+                    "name": "alterList",
+                    "coverageIgnore": false,
+                    "args": [
+                        {
+                            "name": "$event",
+                            "type": "AdydChipItem",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": ""
+                        }
+                    ],
+                    "optional": false,
+                    "returnType": "void",
+                    "typeParameters": [],
+                    "line": 49,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "modifierKind": [
+                        124
+                    ],
+                    "jsdoctags": [
+                        {
+                            "name": "$event",
+                            "type": "AdydChipItem",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": "",
+                            "tagName": {
+                                "text": "param"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "diff",
+                    "coverageIgnore": false,
+                    "args": [
+                        {
+                            "name": "all",
+                            "type": "RaceModel[]",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": ""
+                        },
+                        {
+                            "name": "races",
+                            "type": "RaceModel[]",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": ""
+                        }
+                    ],
+                    "optional": false,
+                    "returnType": "RaceModel[]",
+                    "typeParameters": [],
+                    "line": 32,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "modifierKind": [
+                        123
+                    ],
+                    "jsdoctags": [
+                        {
+                            "name": "all",
+                            "type": "RaceModel[]",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": "",
+                            "tagName": {
+                                "text": "param"
+                            }
+                        },
+                        {
+                            "name": "races",
+                            "type": "RaceModel[]",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": "",
+                            "tagName": {
+                                "text": "param"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "toChip",
+                    "coverageIgnore": false,
+                    "args": [
+                        {
+                            "name": "raceList",
+                            "type": "RaceModel[]",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": ""
+                        },
+                        {
+                            "name": "direction",
+                            "type": "boolean",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": ""
+                        }
+                    ],
+                    "optional": false,
+                    "returnType": "AdydChipItem[]",
+                    "typeParameters": [],
+                    "line": 37,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "modifierKind": [
+                        123
+                    ],
+                    "jsdoctags": [
+                        {
+                            "name": "raceList",
+                            "type": "RaceModel[]",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": "",
+                            "tagName": {
+                                "text": "param"
+                            }
+                        },
+                        {
+                            "name": "direction",
+                            "type": "boolean",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": "",
+                            "tagName": {
+                                "text": "param"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "coverageIgnore": false,
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [],
+            "hostListeners": [],
+            "standalone": true,
+            "imports": [],
+            "description": "",
+            "rawdescription": "\n",
+            "type": "component",
+            "sourceCode": "import {Component, effect, input, signal} from '@angular/core';\nimport {AdydChipItem} from \"../model/adyd-chip-item\";\n\nclass RaceAndRaceCampaign {\n}\n\n@Component({\n  imports: [],\n  selector: 'lib-adyd-two-list-chips',\n  styleUrl: './adyd-two-list-chips.css',\n  templateUrl: './adyd-two-list-chips.html',\n})\nexport class AdydTwoListChips {\n  public allChips = signal<AdydChipItem[]>([]);\n  public raceChips = signal<AdydChipItem[]>([]);\n  public raceData = input.required<RaceAndRaceCampaign|null>();\n  private allItemsBck?: RaceModel[];\n\n  constructor() {\n    effect(() => {\n      const data = this.raceData();\n      if (data !== null) {\n        this.allItemsBck = data.all;\n        this.raceItemsBck = data.raceByCampaignId;\n        const filteredAll = this.diff(data.all, data.raceByCampaignId.races)\n        this.allChips.set(this.toChip(filteredAll, false));\n        this.raceChips.set(this.toChip(data.raceByCampaignId.races, true))\n      }\n    });\n  }\n\n  private diff(all: RaceModel[], races: RaceModel[]) : RaceModel[] {\n    const raceIdsSet = new Set(races.map(r => r.id));\n    return all.filter(race => !raceIdsSet.has(race.id));\n  }\n\n  private toChip(raceList: RaceModel[], direction: boolean) : AdydChipItem[] {\n    const adydChips: AdydChipItem[] = [];\n    raceList.forEach(race => {\n      const adydChip : AdydChipItem = {\n        direction: direction, id: race.id, label: race.name, lastModificationDate: race.lastUpdate\n      }\n      adydChips.push(adydChip);\n    });\n    return adydChips;\n  }\n\n\n  protected alterList($event: AdydChipItem) {\n    if ($event.direction) {\n      this.raceChips.update((current) => [...current, $event] );\n      this.allChips.update((current) => current.filter(race => race.id !== $event.id) );\n    } else {\n      this.allChips.update((current) => [...current, $event]);\n      this.raceChips.update((current) => current.filter(race => race.id !== $event.id));\n    }\n\n  }\n\n\n}\n",
+            "styleUrl": "./adyd-two-list-chips.css",
+            "assetsDirs": [],
+            "styleUrlsData": [
+                {
+                    "data": "",
+                    "styleUrl": "./adyd-two-list-chips.css"
+                }
+            ],
+            "stylesData": "",
+            "constructorObj": {
+                "name": "constructor",
+                "description": "",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "args": [],
+                "line": 17,
+                "rawdescription": "\n"
+            },
+            "extends": [],
+            "relationships": {
+                "incoming": [],
+                "outgoing": []
+            },
+            "templateData": "<div class=\"container\">\n    <div class=\"row\">\n        <div class=\"col-6\">\n            <h1>Available Races</h1>\n            @for (allRaceItem of this.allChips(); track $index;){\n                <adyd-chip [adydChipItemInputSignal]=\"allRaceItem\" (outputSignal)=\"alterList($event)\" )></adyd-chip>\n            }\n        </div>\n        <div class=\"col-6\">\n            <h1>Races for campaign {{raceData()?.raceByCampaignId?.campaignName}}</h1>\n            @for (allRaceItem of raceChips(); track $index;){\n                <adyd-chip [adydChipItemInputSignal]=\"allRaceItem\" (outputSignal)=\"alterList($event)\"></adyd-chip>\n            }\n        </div>\n    </div>\n</div>\n<div class=\"row justify-content-between align-items-center mt-4\">\n    <div class=\"col-6 text-center\">\n        <button type=\"button\" title=\"edit\" class=\"adnd-btn-parchment\">Reset</button>\n    </div>\n    <div class=\"col-6 text-center\">\n        <button type=\"submit\" title=\"save\" class=\"adnd-btn-gold\">Save</button>\n    </div>\n</div>"
+        },
+        {
             "name": "ButtonComponent",
             "id": "component-ButtonComponent-ea6108b801acb5621db5973fe309e7a002e2c83dc56ecbb0c1844d5bc6b4ab8b0f11bc2c57f7b92563acc4607e36e2de7eb45f570e6a880d5f2bf32a64026fcb",
             "file": "projects/components/src/stories/button.component.ts",
@@ -4688,7 +4991,7 @@
                 "name": "createMockAuth",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts",
+                "file": "projects/components/src/lib/adyd-navbar/adyd-navbar.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
@@ -4699,7 +5002,7 @@
                 "name": "createMockAuth",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-navbar/adyd-navbar.stories.ts",
+                "file": "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
@@ -5051,17 +5354,6 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts",
-                "coverageIgnore": false,
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Meta<AdydMenu>",
-                "defaultValue": "{\n  title: 'Moléculas/AdydMenu',\n  component: AdydMenu,\n  tags: ['autodocs'],\n  argTypes: {\n    menuName: { control: 'text', description: 'Nombre del menú' },\n    menuElements: { control: 'object', description: 'Lista de elementos del menú' },\n    logout: { control: 'boolean', description: 'Mostrar opción de logout' },\n  },\n  decorators: [\n    moduleMetadata({\n      imports: [AdydMenu],\n      providers: [\n        { provide: AUTH_SERVICE, useValue: createMockAuth('player') },\n      ],\n    }),\n  ],\n}"
-            },
-            {
-                "name": "meta",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
                 "file": "projects/components/src/lib/adyd-nav-tab/adyd-nav-tab.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
@@ -5090,6 +5382,17 @@
                 "deprecationMessage": "",
                 "type": "Meta<AdydSpinner>",
                 "defaultValue": "{\n  title: 'Moléculas/AdydSpinner',\n  component: AdydSpinner,\n  tags: ['autodocs'],\n}"
+            },
+            {
+                "name": "meta",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Meta<AdydMenu>",
+                "defaultValue": "{\n  title: 'Moléculas/AdydMenu',\n  component: AdydMenu,\n  tags: ['autodocs'],\n  argTypes: {\n    menuName: { control: 'text', description: 'Nombre del menú' },\n    menuElements: { control: 'object', description: 'Lista de elementos del menú' },\n    logout: { control: 'boolean', description: 'Mostrar opción de logout' },\n  },\n  decorators: [\n    moduleMetadata({\n      imports: [AdydMenu],\n      providers: [\n        { provide: AUTH_SERVICE, useValue: createMockAuth('player') },\n      ],\n    }),\n  ],\n}"
             },
             {
                 "name": "meta",
@@ -5521,19 +5824,6 @@
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
                 "coverageIgnore": false,
-                "rawtype": "StoryObj<AdydMenu>",
-                "file": "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts",
-                "deprecated": false,
-                "deprecationMessage": "",
-                "rawdescription": "",
-                "description": "",
-                "kind": 184
-            },
-            {
-                "name": "Story",
-                "ctype": "miscellaneous",
-                "subtype": "typealias",
-                "coverageIgnore": false,
                 "rawtype": "StoryObj<AdydNavTab>",
                 "file": "projects/components/src/lib/adyd-nav-tab/adyd-nav-tab.stories.ts",
                 "deprecated": false,
@@ -5562,6 +5852,19 @@
                 "coverageIgnore": false,
                 "rawtype": "StoryObj<AdydSpinner>",
                 "file": "projects/components/src/lib/adyd-spinner/adyd-spinner.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "rawdescription": "",
+                "description": "",
+                "kind": 184
+            },
+            {
+                "name": "Story",
+                "ctype": "miscellaneous",
+                "subtype": "typealias",
+                "coverageIgnore": false,
+                "rawtype": "StoryObj<AdydMenu>",
+                "file": "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "rawdescription": "",
@@ -6712,21 +7015,6 @@
                     "kind": 184
                 }
             ],
-            "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts": [
-                {
-                    "name": "Story",
-                    "ctype": "miscellaneous",
-                    "subtype": "typealias",
-                    "coverageIgnore": false,
-                    "rawtype": "StoryObj<AdydMenu>",
-                    "file": "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "rawdescription": "",
-                    "description": "",
-                    "kind": 184
-                }
-            ],
             "projects/components/src/lib/adyd-nav-tab/adyd-nav-tab.stories.ts": [
                 {
                     "name": "Story",
@@ -6765,6 +7053,21 @@
                     "coverageIgnore": false,
                     "rawtype": "StoryObj<AdydSpinner>",
                     "file": "projects/components/src/lib/adyd-spinner/adyd-spinner.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "",
+                    "description": "",
+                    "kind": 184
+                }
+            ],
+            "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts": [
+                {
+                    "name": "Story",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "coverageIgnore": false,
+                    "rawtype": "StoryObj<AdydMenu>",
+                    "file": "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "",
@@ -7481,6 +7784,24 @@
                 "coveragePercent": 66,
                 "coverageCount": "2/3",
                 "status": "good"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-two-list-chips/adyd-two-list-chips.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "AdydTwoListChips",
+                "coveragePercent": 0,
+                "coverageCount": "0/9",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-two-list-chips/adyd-two-list-chips.ts",
+                "type": "class",
+                "linktype": "classe",
+                "name": "RaceAndRaceCampaign",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
             },
             {
                 "filePath": "projects/components/src/lib/components.ts",
