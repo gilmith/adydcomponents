@@ -7,4 +7,4 @@ export interface AuthService {
     getUser(): string;
 }
 
-export const AUTH_SERVICE = new InjectionToken<AuthService>('AUTH_SERVICE');
+export const AUTH_SERVICE: InjectionToken<AuthService> = new InjectionToken('AUTH_SERVICE');

@@ -1,0 +1,19 @@
+/* Bootstrap dibuja un borde alrededor de cada item del list-group.
+   Aquí los items del panel deben verse sin recuadro; el resto del estilo
+   (tipografía, hover, estados) lo aporta la librería/tema global. */
+.list-group-item {
+    border: 0;
+}
+
+/* El host debe comportarse como un bloque para que se ocupe del espacio
+   disponible. h-100 de Bootstrap solo resuelve si algún ancestro tiene una
+   altura definida; como mínimo garantizamos el alto del viewport así la
+   lista queda centrada a mitad de pantalla incluso sin cadena de alturas
+   (p. ej. en el canvas de Storybook). */
+:host {
+    display: block;
+}
+
+.container {
+    min-height: 100vh;
+}

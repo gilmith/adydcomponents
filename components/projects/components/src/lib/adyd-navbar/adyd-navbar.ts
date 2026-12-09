@@ -1,11 +1,14 @@
-import {Component, Inject, input, signal} from '@angular/core';
+import {Component, inject, Inject, input, signal} from '@angular/core';
 import {AdydMenu} from "../adyd-menu/adyd-menu";
 import {MenuItem} from "../model/menu-item";
 import {AUTH_SERVICE, AuthService} from "../services/auth-service";
+import {AdydSidePanel} from "../adyd-side-panel/adyd-side-panel";
+import {AdydLi} from "../model/adyd-li";
 
 @Component({
     imports: [
-        AdydMenu
+        AdydMenu,
+        AdydSidePanel
     ],
   selector: 'adyd-navbar',
   styleUrl: './adyd-navbar.css',
@@ -15,10 +18,9 @@ export class AdydNavbar {
     public  menuElements = input<MenuItem[]>([]);
     public  menuName = signal<string>("User");
     public  logout = input<boolean>(false);
-
-
+    public listItems = input<AdydLi[]>([]);
+    private readonly authService = inject(AUTH_SERVICE);
     constructor(
-        @Inject(AUTH_SERVICE) private authService: AuthService
     ) {
        this.menuName.set(this.authService.getUser())
     }

@@ -42,3 +42,9 @@ jobs:
         run: npm publish --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          
+      - name: Configure Verdaccio (for local development)
+        working-directory: ./components
+        run: |
+          cat dist/components/package.json | jq '.config = { registry: "http://localhost:4873" }' > dist/components/package.json.tmp
+          mv dist/components/package.json.tmp dist/components/package.json
