@@ -1,6 +1,6 @@
 {
   "name": "components-workspace",
-  "version": "0.0.97",
+  "version": "0.1.0",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
