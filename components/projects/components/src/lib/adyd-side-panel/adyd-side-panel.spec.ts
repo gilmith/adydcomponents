@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { AdydTwoListChips } from './adyd-two-list-chips';
+import { AdydSidePanel } from './adyd-side-panel';
 
-describe('AdydTwoListChips', () => {
-  let component: AdydTwoListChips;
-  let fixture: ComponentFixture<AdydTwoListChips>;
+describe('AdydSidePanel', () => {
+  let component: AdydSidePanel;
+  let fixture: ComponentFixture<AdydSidePanel>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AdydTwoListChips],
+      imports: [AdydSidePanel],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(AdydTwoListChips);
+    fixture = TestBed.createComponent(AdydSidePanel);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

@@ -70,6 +70,74 @@
             }
         },
         {
+            "name": "AdydLi",
+            "id": "interface-AdydLi-4589c29b7d2133e5fc4718afa164b114caf81c46252658bf60edeb461d1aea71ee0312d49efa256fdf3d89c89dc286b8d2ed319c9b5c9b300bceaf2940648225",
+            "file": "projects/components/src/lib/model/adyd-li.ts",
+            "deprecated": false,
+            "deprecationMessage": "",
+            "type": "interface",
+            "sourceCode": "export interface AdydLi {\n    label: string;\n    description?: string;\n    lastUpdate?: Date;\n    link?: string;\n}\n",
+            "displayName": "AdydLi",
+            "properties": [
+                {
+                    "name": "description",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": true,
+                    "description": "",
+                    "line": 3,
+                    "rawdescription": "\n"
+                },
+                {
+                    "name": "label",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 2,
+                    "rawdescription": "\n"
+                },
+                {
+                    "name": "lastUpdate",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Date",
+                    "indexKey": "",
+                    "optional": true,
+                    "description": "",
+                    "line": 4,
+                    "rawdescription": "\n"
+                },
+                {
+                    "name": "link",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": true,
+                    "description": "",
+                    "line": 5,
+                    "rawdescription": "\n"
+                }
+            ],
+            "indexSignatures": [],
+            "kind": 172,
+            "methods": [],
+            "extends": [],
+            "relationships": {
+                "incoming": [],
+                "outgoing": []
+            }
+        },
+        {
             "name": "AdydLink",
             "id": "interface-AdydLink-e0b890efdb385a32fcf6d17c0ea3cd1d4cdeb6930568849cf5a9c192e434cf0974af99c8db0734373d3eaa518583ba0440c88a4f8b3f1527ed453569bf8f7333",
             "file": "projects/components/src/lib/services/adyd-link.ts",
@@ -240,12 +308,12 @@
         },
         {
             "name": "AuthService",
-            "id": "interface-AuthService-accdfb5326ab9f15e43152d5cd7b84fadc6fab200b072bb88f8f48ed5d55a60512593d7c1e6a54887a92d06acd997970430690cb174aa2770a62f17b790145a3",
+            "id": "interface-AuthService-6044de71960ffa55afd321b6f6d8d15329339d10491a651b2e689fc3e3d32d4338a00d7ced8543dd1b61034e98ac8e3a6548dbe8a8ca1980c5087aff2b09c20e",
             "file": "projects/components/src/lib/services/auth-service.ts",
             "deprecated": false,
             "deprecationMessage": "",
             "type": "interface",
-            "sourceCode": "import {InjectionToken} from \"@angular/core\";\n\nexport interface AuthService {\n\n    hasPermission(permission: string[]): boolean;\n    logout(): void;\n    getUser(): string;\n}\n\nexport const AUTH_SERVICE = new InjectionToken<AuthService>('AUTH_SERVICE');\n",
+            "sourceCode": "import {InjectionToken} from \"@angular/core\";\n\nexport interface AuthService {\n\n    hasPermission(permission: string[]): boolean;\n    logout(): void;\n    getUser(): string;\n}\n\nexport const AUTH_SERVICE: InjectionToken<AuthService> = new InjectionToken('AUTH_SERVICE');\n",
             "displayName": "AuthService",
             "properties": [],
             "indexSignatures": [],
@@ -798,31 +866,7 @@
     "injectables": [],
     "guards": [],
     "interceptors": [],
-    "classes": [
-        {
-            "name": "RaceAndRaceCampaign",
-            "id": "class-RaceAndRaceCampaign-c5f63ee0ef2eeb72a02c9d139119f6b91ab69cc1f3f625763bfe1d59ef11aa51f7ea91dea2042a5e13d0b5024b6a6f846e4420c5c89c22595495f283d8449f6d",
-            "file": "projects/components/src/lib/adyd-two-list-chips/adyd-two-list-chips.ts",
-            "coverageIgnore": false,
-            "deprecated": false,
-            "deprecationMessage": "",
-            "type": "class",
-            "sourceCode": "import {Component, effect, input, signal} from '@angular/core';\nimport {AdydChipItem} from \"../model/adyd-chip-item\";\n\nclass RaceAndRaceCampaign {\n}\n\n@Component({\n  imports: [],\n  selector: 'lib-adyd-two-list-chips',\n  styleUrl: './adyd-two-list-chips.css',\n  templateUrl: './adyd-two-list-chips.html',\n})\nexport class AdydTwoListChips {\n  public allChips = signal<AdydChipItem[]>([]);\n  public raceChips = signal<AdydChipItem[]>([]);\n  public raceData = input.required<RaceAndRaceCampaign|null>();\n  private allItemsBck?: RaceModel[];\n\n  constructor() {\n    effect(() => {\n      const data = this.raceData();\n      if (data !== null) {\n        this.allItemsBck = data.all;\n        this.raceItemsBck = data.raceByCampaignId;\n        const filteredAll = this.diff(data.all, data.raceByCampaignId.races)\n        this.allChips.set(this.toChip(filteredAll, false));\n        this.raceChips.set(this.toChip(data.raceByCampaignId.races, true))\n      }\n    });\n  }\n\n  private diff(all: RaceModel[], races: RaceModel[]) : RaceModel[] {\n    const raceIdsSet = new Set(races.map(r => r.id));\n    return all.filter(race => !raceIdsSet.has(race.id));\n  }\n\n  private toChip(raceList: RaceModel[], direction: boolean) : AdydChipItem[] {\n    const adydChips: AdydChipItem[] = [];\n    raceList.forEach(race => {\n      const adydChip : AdydChipItem = {\n        direction: direction, id: race.id, label: race.name, lastModificationDate: race.lastUpdate\n      }\n      adydChips.push(adydChip);\n    });\n    return adydChips;\n  }\n\n\n  protected alterList($event: AdydChipItem) {\n    if ($event.direction) {\n      this.raceChips.update((current) => [...current, $event] );\n      this.allChips.update((current) => current.filter(race => race.id !== $event.id) );\n    } else {\n      this.allChips.update((current) => [...current, $event]);\n      this.raceChips.update((current) => current.filter(race => race.id !== $event.id));\n    }\n\n  }\n\n\n}\n",
-            "displayName": "RaceAndRaceCampaign",
-            "inputsClass": [],
-            "outputsClass": [],
-            "properties": [],
-            "methods": [],
-            "indexSignatures": [],
-            "extends": [],
-            "hostBindings": [],
-            "hostListeners": [],
-            "relationships": {
-                "incoming": [],
-                "outgoing": []
-            }
-        }
-    ],
+    "classes": [],
     "directives": [
         {
             "name": "AdminDirective",
@@ -3206,7 +3250,7 @@
         },
         {
             "name": "AdydNavbar",
-            "id": "component-AdydNavbar-554160e99a591643b7e981cbcd7c35907371974d7f011fe0635a14f35ca109c0e86e664ec5626e9070ca5b02db620c776a44f1b639a86e026453b0aad8a04038",
+            "id": "component-AdydNavbar-d00089c840238ed1dc858447e860827f16c22c4cf78ee833bff7d36c4e159df619ea18cdd42b7b5b30499d8cc21cb7a8f5409e60bd334a19e0a7574c3aa8c00f",
             "file": "projects/components/src/lib/adyd-navbar/adyd-navbar.ts",
             "changeDetection": "ChangeDetectionStrategy.OnPush",
             "encapsulation": [],
@@ -3227,6 +3271,23 @@
             "hostDirectives": [],
             "inputsClass": [
                 {
+                    "name": "listItems",
+                    "coverageIgnore": false,
+                    "defaultValue": "[]",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "AdydLi[]",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 21,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        125
+                    ],
+                    "required": false
+                },
+                {
                     "name": "logout",
                     "coverageIgnore": false,
                     "defaultValue": "false",
@@ -3236,7 +3297,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 17,
+                    "line": 20,
                     "rawdescription": "\n",
                     "modifierKind": [
                         125
@@ -3253,7 +3314,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 15,
+                    "line": 18,
                     "rawdescription": "\n",
                     "modifierKind": [
                         125
@@ -3264,6 +3325,23 @@
             "outputsClass": [],
             "propertiesClass": [
                 {
+                    "name": "authService",
+                    "coverageIgnore": false,
+                    "defaultValue": "inject(AUTH_SERVICE)",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 22,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        123,
+                        148
+                    ]
+                },
+                {
                     "name": "menuName",
                     "coverageIgnore": false,
                     "defaultValue": "signal<string>(\"User\")",
@@ -3273,7 +3351,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 16,
+                    "line": 19,
                     "rawdescription": "\n",
                     "modifierKind": [
                         125
@@ -3290,12 +3368,15 @@
             "imports": [
                 {
                     "name": "AdydMenu"
+                },
+                {
+                    "name": "AdydSidePanel"
                 }
             ],
             "description": "",
             "rawdescription": "\n",
             "type": "component",
-            "sourceCode": "import {Component, Inject, input, signal} from '@angular/core';\nimport {AdydMenu} from \"../adyd-menu/adyd-menu\";\nimport {MenuItem} from \"../model/menu-item\";\nimport {AUTH_SERVICE, AuthService} from \"../services/auth-service\";\n\n@Component({\n    imports: [\n        AdydMenu\n    ],\n  selector: 'adyd-navbar',\n  styleUrl: './adyd-navbar.css',\n  templateUrl: './adyd-navbar.html',\n})\nexport class AdydNavbar {\n    public  menuElements = input<MenuItem[]>([]);\n    public  menuName = signal<string>(\"User\");\n    public  logout = input<boolean>(false);\n\n\n    constructor(\n        @Inject(AUTH_SERVICE) private authService: AuthService\n    ) {\n       this.menuName.set(this.authService.getUser())\n    }\n\n\n}\n",
+            "sourceCode": "import {Component, inject, Inject, input, signal} from '@angular/core';\nimport {AdydMenu} from \"../adyd-menu/adyd-menu\";\nimport {MenuItem} from \"../model/menu-item\";\nimport {AUTH_SERVICE, AuthService} from \"../services/auth-service\";\nimport {AdydSidePanel} from \"../adyd-side-panel/adyd-side-panel\";\nimport {AdydLi} from \"../model/adyd-li\";\n\n@Component({\n    imports: [\n        AdydMenu,\n        AdydSidePanel\n    ],\n  selector: 'adyd-navbar',\n  styleUrl: './adyd-navbar.css',\n  templateUrl: './adyd-navbar.html',\n})\nexport class AdydNavbar {\n    public  menuElements = input<MenuItem[]>([]);\n    public  menuName = signal<string>(\"User\");\n    public  logout = input<boolean>(false);\n    public listItems = input<AdydLi[]>([]);\n    private readonly authService = inject(AUTH_SERVICE);\n    constructor(\n    ) {\n       this.menuName.set(this.authService.getUser())\n    }\n\n\n}\n",
             "styleUrl": "./adyd-navbar.css",
             "assetsDirs": [],
             "styleUrlsData": [
@@ -3310,31 +3391,9 @@
                 "description": "",
                 "deprecated": false,
                 "deprecationMessage": "",
-                "args": [
-                    {
-                        "name": "authService",
-                        "type": "AuthService",
-                        "optional": false,
-                        "dotDotDotToken": false,
-                        "deprecated": false,
-                        "deprecationMessage": ""
-                    }
-                ],
-                "line": 17,
-                "rawdescription": "\n",
-                "jsdoctags": [
-                    {
-                        "name": "authService",
-                        "type": "AuthService",
-                        "optional": false,
-                        "dotDotDotToken": false,
-                        "deprecated": false,
-                        "deprecationMessage": "",
-                        "tagName": {
-                            "text": "param"
-                        }
-                    }
-                ]
+                "args": [],
+                "line": 22,
+                "rawdescription": "\n"
             },
             "extends": [],
             "relationships": {
@@ -3343,10 +3402,14 @@
                     {
                         "name": "AdydMenu",
                         "type": "component"
+                    },
+                    {
+                        "name": "AdydSidePanel",
+                        "type": "component"
                     }
                 ]
             },
-            "templateData": "<nav class=\"navbar\">\n    <div class=\"container-fluid\">\n        <button type=\"button\" class=\"btn-solid theme-primary\" commandfor=\"invokerDrawer\" command=\"show-modal\">\n            <i class=\"bi bi-list\"></i>\n        </button>\n        <a class=\"navbar-brand\" href=\"#\">Advanced Dungeons and Dragons</a>\n        <ul class=\"navbar-nav\">\n            <li class=\"nav-item\">\n                <adyd-menu\n                        [menuElements]=\"menuElements()\"\n                        [menuName]=\"menuName()\"\n                        [logout]=\"true\"\n                        align=\"end\"/>\n            </li>\n        </ul>\n    </div>\n</nav>\n\n\n<dialog class=\"drawer drawer-start\" tabindex=\"-1\" id=\"invokerDrawer\" aria-labelledby=\"invokerDrawerLabel\">\n    <div class=\"drawer-header\">\n        <h5 class=\"drawer-title\" id=\"invokerDrawerLabel\">Invoker Commands</h5>\n        <button type=\"button\" class=\"btn-close\" commandfor=\"invokerDrawer\" command=\"close\" aria-label=\"Close\"></button>\n    </div>\n    <div class=\"drawer-body\">\n        <p>This drawer opens with <code>command=\"show-modal\"</code> and closes with <code>command=\"close\"</code>. No Bootstrap JavaScript is involved.</p>\n    </div>\n</dialog>"
+            "templateData": "<nav class=\"navbar\">\n    <div class=\"container-fluid\">\n        @if(this.listItems().length >0){\n            <button type=\"button\" class=\"btn-solid theme-primary\" commandfor=\"invokerDrawer\" command=\"show-modal\">\n                <adyd-side-panel [listItems]=\"this.listItems()\"></adyd-side-panel>\n            </button>\n        }\n        <a class=\"navbar-brand\" href=\"#\">Advanced Dungeons and Dragons</a>\n        <ul class=\"navbar-nav\">\n            <li class=\"nav-item\">\n                <adyd-menu\n                        [menuElements]=\"menuElements()\"\n                        [menuName]=\"menuName()\"\n                        [logout]=\"true\"\n                        align=\"end\"/>\n            </li>\n        </ul>\n    </div>\n</nav>\n\n\n<dialog class=\"drawer drawer-start\" tabindex=\"-1\" id=\"invokerDrawer\" aria-labelledby=\"invokerDrawerLabel\">\n    <div class=\"drawer-header\">\n        <h5 class=\"drawer-title\" id=\"invokerDrawerLabel\">Invoker Commands</h5>\n        <button type=\"button\" class=\"btn-close\" commandfor=\"invokerDrawer\" command=\"close\" aria-label=\"Close\"></button>\n    </div>\n    <div class=\"drawer-body\">\n        <p>This drawer opens with <code>command=\"show-modal\"</code> and closes with <code>command=\"close\"</code>. No Bootstrap JavaScript is involved.</p>\n    </div>\n</dialog>"
         },
         {
             "name": "AdydNavTab",
@@ -3501,6 +3564,105 @@
             "templateData": "<div class=\"container\">\n<div class=\"adnd-navbar\" role=\"tablist\">\n    @for(tab of tabs(); track $index; let idx = $index){\n    <button type=\"button\"\n            class=\"nav-link adnd-nav-tab\"\n            role=\"tab\"\n            [class.active]=\"activeTab() === idx\"\n            [attr.aria-selected]=\"activeTab() === idx\"\n            (click)=\"selectTab(idx)\">\n        <span class=\"adnd-tab-seal\" aria-hidden=\"true\"></span>\n        {{ tab.title() }}\n    </button>\n    }\n</div>\n\n<div class=\"tab-content adnd-tab-panel\">\n    @if (tabs()[activeTab()]; as tab) {\n    <div class=\"tab-pane active\" role=\"tabpanel\">\n        <ng-container [ngTemplateOutlet]=\"tab.template\" />\n    </div>\n    }\n</div>\n</div>"
         },
         {
+            "name": "AdydSidePanel",
+            "id": "component-AdydSidePanel-21ef469651a7be102567bdd6d87f753872a8ccf09962bcb527800993ebd18293dbad2de18fb2f400e8948f191e575a38fa41fede4c4a3064f23162a85aa44fcc",
+            "file": "projects/components/src/lib/adyd-side-panel/adyd-side-panel.ts",
+            "changeDetection": "ChangeDetectionStrategy.OnPush",
+            "encapsulation": [],
+            "entryComponents": [],
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "adyd-side-panel",
+            "styleUrls": [
+                "./adyd-side-panel.css"
+            ],
+            "styles": [],
+            "templateUrl": [
+                "./adyd-side-panel.html"
+            ],
+            "templateVariables": [],
+            "viewProviders": [],
+            "hostDirectives": [],
+            "inputsClass": [
+                {
+                    "name": "listItems",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "AdydLi[]",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 16,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        125
+                    ],
+                    "required": true
+                }
+            ],
+            "outputsClass": [],
+            "propertiesClass": [],
+            "methodsClass": [],
+            "coverageIgnore": false,
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [],
+            "hostListeners": [],
+            "standalone": true,
+            "imports": [
+                {
+                    "name": "RouterLinkActive"
+                },
+                {
+                    "name": "RouterLink"
+                }
+            ],
+            "description": "",
+            "rawdescription": "\n",
+            "type": "component",
+            "sourceCode": "import {Component, computed, input} from '@angular/core';\nimport {AdydLi} from \"../model/adyd-li\";\nimport {RouterLink, RouterLinkActive} from \"@angular/router\";\n\n@Component({\n  imports: [\n    RouterLinkActive,\n    RouterLink\n  ],\n  selector: 'adyd-side-panel',\n  styleUrl: './adyd-side-panel.css',\n  templateUrl: './adyd-side-panel.html',\n})\nexport class AdydSidePanel {\n\n  public listItems = input.required<AdydLi[]>()\n\n  constructor() {\n  }\n\n}\n",
+            "styleUrl": "./adyd-side-panel.css",
+            "assetsDirs": [],
+            "styleUrlsData": [
+                {
+                    "data": "",
+                    "styleUrl": "./adyd-side-panel.css"
+                }
+            ],
+            "stylesData": "",
+            "constructorObj": {
+                "name": "constructor",
+                "description": "",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "args": [],
+                "line": 16,
+                "rawdescription": "\n"
+            },
+            "extends": [],
+            "relationships": {
+                "incoming": [
+                    {
+                        "name": "AdydNavbar",
+                        "type": "component"
+                    }
+                ],
+                "outgoing": [
+                    {
+                        "name": "RouterLinkActive",
+                        "type": "module"
+                    },
+                    {
+                        "name": "RouterLink",
+                        "type": "module"
+                    }
+                ]
+            },
+            "templateData": "<div class=\"container h-100 d-flex flex-column justify-content-center align-items-center\">\n    <ul class=\"list-group text-center w-auto\">\n        @for (item of this.listItems(); track $index) {\n            <li [routerLink]=\"item.link\" routerLinkActive=\"active\"\n                class=\"list-group-item list-group-item-action mb-2\">\n                {{ item.label }}\n            </li>\n        }\n    </ul>\n</div>"
+        },
+        {
             "name": "AdydSpinner",
             "id": "component-AdydSpinner-2d133d26fc0e510f45aad6fc51690120d662b55ac8165e5055bde1e30b66b8c7c638c210a2e701c873b9f889d2dc8dd988127a38a0332b8ce0e273152d1090fa",
             "file": "projects/components/src/lib/adyd-spinner/adyd-spinner.ts",
@@ -3591,285 +3753,6 @@
                 "outgoing": []
             },
             "templateData": "<div class=\"adnd-spinner\"\n     [class.adnd-spinner-sm]=\"size() === 'sm'\"\n     [class.adnd-spinner-lg]=\"size() === 'lg'\"\n     role=\"status\">\n\n    @if (variant() === 'd20') {\n        <svg viewBox=\"0 0 64 64\" aria-hidden=\"true\">\n            <use class=\"d20-runes\"\n                 href=\"assets/gilmith/icons/icon.svg#adnd-d20-runes\"\n                 width=\"64\" height=\"64\"/>\n            <use class=\"d20-frame\"\n                 href=\"assets/gilmith/icons/icon.svg#adnd-d20-frame\"\n                 width=\"64\" height=\"64\"/>\n        </svg>\n    } @else {\n        <svg viewBox=\"0 0 64 64\" aria-hidden=\"true\">\n            <use class=\"astrolabe-outer\"\n                 href=\"assets/gilmith/icons/icon.svg#adnd-astrolabe-outer\"\n                 width=\"64\" height=\"64\"/>\n            <use class=\"astrolabe-inner\"\n                 href=\"assets/gilmith/icons/icon.svg#adnd-astrolabe-inner\"\n                 width=\"64\" height=\"64\"/>\n            <use class=\"astrolabe-core\"\n                 href=\"assets/gilmith/icons/icon.svg#adnd-astrolabe-core\"\n                 width=\"64\" height=\"64\"/>\n        </svg>\n    }\n\n    <span class=\"visually-hidden\">Cargando…</span>\n</div>\n"
-        },
-        {
-            "name": "AdydTwoListChips",
-            "id": "component-AdydTwoListChips-c5f63ee0ef2eeb72a02c9d139119f6b91ab69cc1f3f625763bfe1d59ef11aa51f7ea91dea2042a5e13d0b5024b6a6f846e4420c5c89c22595495f283d8449f6d",
-            "file": "projects/components/src/lib/adyd-two-list-chips/adyd-two-list-chips.ts",
-            "changeDetection": "ChangeDetectionStrategy.OnPush",
-            "encapsulation": [],
-            "entryComponents": [],
-            "inputs": [],
-            "outputs": [],
-            "providers": [],
-            "selector": "lib-adyd-two-list-chips",
-            "styleUrls": [
-                "./adyd-two-list-chips.css"
-            ],
-            "styles": [],
-            "templateUrl": [
-                "./adyd-two-list-chips.html"
-            ],
-            "templateVariables": [],
-            "viewProviders": [],
-            "hostDirectives": [],
-            "inputsClass": [
-                {
-                    "name": "raceData",
-                    "coverageIgnore": false,
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "RaceAndRaceCampaign|null",
-                    "indexKey": "",
-                    "optional": false,
-                    "description": "",
-                    "line": 16,
-                    "rawdescription": "\n",
-                    "modifierKind": [
-                        125
-                    ],
-                    "required": true
-                }
-            ],
-            "outputsClass": [],
-            "propertiesClass": [
-                {
-                    "name": "allChips",
-                    "coverageIgnore": false,
-                    "defaultValue": "signal<AdydChipItem[]>([])",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "unknown",
-                    "indexKey": "",
-                    "optional": false,
-                    "description": "",
-                    "line": 14,
-                    "rawdescription": "\n",
-                    "modifierKind": [
-                        125
-                    ]
-                },
-                {
-                    "name": "allItemsBck",
-                    "coverageIgnore": false,
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "RaceModel[]",
-                    "indexKey": "",
-                    "optional": true,
-                    "description": "",
-                    "line": 17,
-                    "rawdescription": "\n",
-                    "modifierKind": [
-                        123
-                    ]
-                },
-                {
-                    "name": "raceChips",
-                    "coverageIgnore": false,
-                    "defaultValue": "signal<AdydChipItem[]>([])",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "unknown",
-                    "indexKey": "",
-                    "optional": false,
-                    "description": "",
-                    "line": 15,
-                    "rawdescription": "\n",
-                    "modifierKind": [
-                        125
-                    ]
-                }
-            ],
-            "methodsClass": [
-                {
-                    "name": "alterList",
-                    "coverageIgnore": false,
-                    "args": [
-                        {
-                            "name": "$event",
-                            "type": "AdydChipItem",
-                            "optional": false,
-                            "dotDotDotToken": false,
-                            "deprecated": false,
-                            "deprecationMessage": ""
-                        }
-                    ],
-                    "optional": false,
-                    "returnType": "void",
-                    "typeParameters": [],
-                    "line": 49,
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "rawdescription": "\n",
-                    "description": "",
-                    "modifierKind": [
-                        124
-                    ],
-                    "jsdoctags": [
-                        {
-                            "name": "$event",
-                            "type": "AdydChipItem",
-                            "optional": false,
-                            "dotDotDotToken": false,
-                            "deprecated": false,
-                            "deprecationMessage": "",
-                            "tagName": {
-                                "text": "param"
-                            }
-                        }
-                    ]
-                },
-                {
-                    "name": "diff",
-                    "coverageIgnore": false,
-                    "args": [
-                        {
-                            "name": "all",
-                            "type": "RaceModel[]",
-                            "optional": false,
-                            "dotDotDotToken": false,
-                            "deprecated": false,
-                            "deprecationMessage": ""
-                        },
-                        {
-                            "name": "races",
-                            "type": "RaceModel[]",
-                            "optional": false,
-                            "dotDotDotToken": false,
-                            "deprecated": false,
-                            "deprecationMessage": ""
-                        }
-                    ],
-                    "optional": false,
-                    "returnType": "RaceModel[]",
-                    "typeParameters": [],
-                    "line": 32,
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "rawdescription": "\n",
-                    "description": "",
-                    "modifierKind": [
-                        123
-                    ],
-                    "jsdoctags": [
-                        {
-                            "name": "all",
-                            "type": "RaceModel[]",
-                            "optional": false,
-                            "dotDotDotToken": false,
-                            "deprecated": false,
-                            "deprecationMessage": "",
-                            "tagName": {
-                                "text": "param"
-                            }
-                        },
-                        {
-                            "name": "races",
-                            "type": "RaceModel[]",
-                            "optional": false,
-                            "dotDotDotToken": false,
-                            "deprecated": false,
-                            "deprecationMessage": "",
-                            "tagName": {
-                                "text": "param"
-                            }
-                        }
-                    ]
-                },
-                {
-                    "name": "toChip",
-                    "coverageIgnore": false,
-                    "args": [
-                        {
-                            "name": "raceList",
-                            "type": "RaceModel[]",
-                            "optional": false,
-                            "dotDotDotToken": false,
-                            "deprecated": false,
-                            "deprecationMessage": ""
-                        },
-                        {
-                            "name": "direction",
-                            "type": "boolean",
-                            "optional": false,
-                            "dotDotDotToken": false,
-                            "deprecated": false,
-                            "deprecationMessage": ""
-                        }
-                    ],
-                    "optional": false,
-                    "returnType": "AdydChipItem[]",
-                    "typeParameters": [],
-                    "line": 37,
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "rawdescription": "\n",
-                    "description": "",
-                    "modifierKind": [
-                        123
-                    ],
-                    "jsdoctags": [
-                        {
-                            "name": "raceList",
-                            "type": "RaceModel[]",
-                            "optional": false,
-                            "dotDotDotToken": false,
-                            "deprecated": false,
-                            "deprecationMessage": "",
-                            "tagName": {
-                                "text": "param"
-                            }
-                        },
-                        {
-                            "name": "direction",
-                            "type": "boolean",
-                            "optional": false,
-                            "dotDotDotToken": false,
-                            "deprecated": false,
-                            "deprecationMessage": "",
-                            "tagName": {
-                                "text": "param"
-                            }
-                        }
-                    ]
-                }
-            ],
-            "coverageIgnore": false,
-            "deprecated": false,
-            "deprecationMessage": "",
-            "hostBindings": [],
-            "hostListeners": [],
-            "standalone": true,
-            "imports": [],
-            "description": "",
-            "rawdescription": "\n",
-            "type": "component",
-            "sourceCode": "import {Component, effect, input, signal} from '@angular/core';\nimport {AdydChipItem} from \"../model/adyd-chip-item\";\n\nclass RaceAndRaceCampaign {\n}\n\n@Component({\n  imports: [],\n  selector: 'lib-adyd-two-list-chips',\n  styleUrl: './adyd-two-list-chips.css',\n  templateUrl: './adyd-two-list-chips.html',\n})\nexport class AdydTwoListChips {\n  public allChips = signal<AdydChipItem[]>([]);\n  public raceChips = signal<AdydChipItem[]>([]);\n  public raceData = input.required<RaceAndRaceCampaign|null>();\n  private allItemsBck?: RaceModel[];\n\n  constructor() {\n    effect(() => {\n      const data = this.raceData();\n      if (data !== null) {\n        this.allItemsBck = data.all;\n        this.raceItemsBck = data.raceByCampaignId;\n        const filteredAll = this.diff(data.all, data.raceByCampaignId.races)\n        this.allChips.set(this.toChip(filteredAll, false));\n        this.raceChips.set(this.toChip(data.raceByCampaignId.races, true))\n      }\n    });\n  }\n\n  private diff(all: RaceModel[], races: RaceModel[]) : RaceModel[] {\n    const raceIdsSet = new Set(races.map(r => r.id));\n    return all.filter(race => !raceIdsSet.has(race.id));\n  }\n\n  private toChip(raceList: RaceModel[], direction: boolean) : AdydChipItem[] {\n    const adydChips: AdydChipItem[] = [];\n    raceList.forEach(race => {\n      const adydChip : AdydChipItem = {\n        direction: direction, id: race.id, label: race.name, lastModificationDate: race.lastUpdate\n      }\n      adydChips.push(adydChip);\n    });\n    return adydChips;\n  }\n\n\n  protected alterList($event: AdydChipItem) {\n    if ($event.direction) {\n      this.raceChips.update((current) => [...current, $event] );\n      this.allChips.update((current) => current.filter(race => race.id !== $event.id) );\n    } else {\n      this.allChips.update((current) => [...current, $event]);\n      this.raceChips.update((current) => current.filter(race => race.id !== $event.id));\n    }\n\n  }\n\n\n}\n",
-            "styleUrl": "./adyd-two-list-chips.css",
-            "assetsDirs": [],
-            "styleUrlsData": [
-                {
-                    "data": "",
-                    "styleUrl": "./adyd-two-list-chips.css"
-                }
-            ],
-            "stylesData": "",
-            "constructorObj": {
-                "name": "constructor",
-                "description": "",
-                "deprecated": false,
-                "deprecationMessage": "",
-                "args": [],
-                "line": 17,
-                "rawdescription": "\n"
-            },
-            "extends": [],
-            "relationships": {
-                "incoming": [],
-                "outgoing": []
-            },
-            "templateData": "<div class=\"container\">\n    <div class=\"row\">\n        <div class=\"col-6\">\n            <h1>Available Races</h1>\n            @for (allRaceItem of this.allChips(); track $index;){\n                <adyd-chip [adydChipItemInputSignal]=\"allRaceItem\" (outputSignal)=\"alterList($event)\" )></adyd-chip>\n            }\n        </div>\n        <div class=\"col-6\">\n            <h1>Races for campaign {{raceData()?.raceByCampaignId?.campaignName}}</h1>\n            @for (allRaceItem of raceChips(); track $index;){\n                <adyd-chip [adydChipItemInputSignal]=\"allRaceItem\" (outputSignal)=\"alterList($event)\"></adyd-chip>\n            }\n        </div>\n    </div>\n</div>\n<div class=\"row justify-content-between align-items-center mt-4\">\n    <div class=\"col-6 text-center\">\n        <button type=\"button\" title=\"edit\" class=\"adnd-btn-parchment\">Reset</button>\n    </div>\n    <div class=\"col-6 text-center\">\n        <button type=\"submit\" title=\"save\" class=\"adnd-btn-gold\">Save</button>\n    </div>\n</div>"
         },
         {
             "name": "ButtonComponent",
@@ -4918,8 +4801,8 @@
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
-                "type": "unknown",
-                "defaultValue": "new InjectionToken<AuthService>('AUTH_SERVICE')"
+                "type": "InjectionToken<AuthService>",
+                "defaultValue": "new InjectionToken('AUTH_SERVICE')"
             },
             {
                 "name": "Basico",
@@ -4991,7 +4874,7 @@
                 "name": "createMockAuth",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-navbar/adyd-navbar.stories.ts",
+                "file": "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
@@ -5002,7 +4885,7 @@
                 "name": "createMockAuth",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts",
+                "file": "projects/components/src/lib/adyd-navbar/adyd-navbar.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
@@ -5043,6 +4926,28 @@
                 "defaultValue": "{\n  name: 'D20 rúnico',\n  args: { variant: 'd20' },\n}"
             },
             {
+                "name": "datosBasicos",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-side-panel/adyd-side-panel.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "AdydLi[]",
+                "defaultValue": "[\n  { label: 'Campañas', link: '/campanas' },\n  { label: 'Personajes', link: '/personajes' },\n  { label: 'Bestiario', link: '/bestiario' },\n  { label: 'Hechizos', link: '/hechizos' },\n]"
+            },
+            {
+                "name": "datosVarios",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-side-panel/adyd-side-panel.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "AdydLi[]",
+                "defaultValue": "[\n  { label: 'Campañas', link: '/campanas' },\n  { label: 'Personajes', link: '/personajes' },\n  { label: 'Bestiario', link: '/bestiario' },\n  { label: 'Hechizos', link: '/hechizos' },\n  { label: 'Torneos', link: '/torneos' },\n  { label: 'Sesiones', link: '/sesiones' },\n]"
+            },
+            {
                 "name": "Default",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
@@ -5068,23 +4973,23 @@
                 "name": "Default",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
-                "coverageIgnore": false,
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Story",
-                "defaultValue": "{\n  args: {\n    adydChipItemInputSignal: { \n      id: 1, \n      label: 'Chip de ejemplo', \n      direction: true, \n      lastModificationDate: new Date() \n    },\n  },\n}"
-            },
-            {
-                "name": "Default",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
                 "file": "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Story",
                 "defaultValue": "{\n  args: {},\n}"
+            },
+            {
+                "name": "Default",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{\n  args: {\n    adydChipItemInputSignal: { \n      id: 1, \n      label: 'Chip de ejemplo', \n      direction: true, \n      lastModificationDate: new Date() \n    },\n  },\n}"
             },
             {
                 "name": "Default",
@@ -5107,6 +5012,17 @@
                 "deprecationMessage": "",
                 "type": "Story",
                 "defaultValue": "{\n  render: () => ({\n    template: `<adyd-navbar></adyd-navbar>`,\n  }),\n}"
+            },
+            {
+                "name": "Default",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-side-panel/adyd-side-panel.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{\n  args: {\n    listItems: datosBasicos,\n  },\n}"
             },
             {
                 "name": "Default",
@@ -5310,23 +5226,23 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
-                "coverageIgnore": false,
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Meta<AdydChip>",
-                "defaultValue": "{\n  title: 'Átomos/AdydChip',\n  component: AdydChip,\n  tags: ['autodocs'],\n  args: {\n    adydChipItemInputSignal: chipBase,\n    outputSignal: fn(),\n  },\n  argTypes: {\n    adydChipItemInputSignal: {\n      control: 'object',\n      description: 'Datos del chip: id, label y estado del marcador (direction).',\n    },\n    outputSignal: {\n      control: false,\n      description: 'Emite el chip con el estado del marcador invertido al pulsarlo.',\n    },\n  },\n}"
-            },
-            {
-                "name": "meta",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
                 "file": "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Meta<AdydError404>",
                 "defaultValue": "{\n  component: AdydError404,\n  title: 'Error/404',\n  tags: ['autodocs'],\n  render: (args) => ({\n    props: args,\n    template: `<adyd-error-404></adyd-error-404>`,\n  }),\n}"
+            },
+            {
+                "name": "meta",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Meta<AdydChip>",
+                "defaultValue": "{\n  title: 'Átomos/AdydChip',\n  component: AdydChip,\n  tags: ['autodocs'],\n  args: {\n    adydChipItemInputSignal: chipBase,\n    outputSignal: fn(),\n  },\n  argTypes: {\n    adydChipItemInputSignal: {\n      control: 'object',\n      description: 'Datos del chip: id, label y estado del marcador (direction).',\n    },\n    outputSignal: {\n      control: false,\n      description: 'Emite el chip con el estado del marcador invertido al pulsarlo.',\n    },\n  },\n}"
             },
             {
                 "name": "meta",
@@ -5354,6 +5270,17 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Meta<AdydMenu>",
+                "defaultValue": "{\n  title: 'Moléculas/AdydMenu',\n  component: AdydMenu,\n  tags: ['autodocs'],\n  argTypes: {\n    menuName: { control: 'text', description: 'Nombre del menú' },\n    menuElements: { control: 'object', description: 'Lista de elementos del menú' },\n    logout: { control: 'boolean', description: 'Mostrar opción de logout' },\n  },\n  decorators: [\n    moduleMetadata({\n      imports: [AdydMenu],\n      providers: [\n        { provide: AUTH_SERVICE, useValue: createMockAuth('player') },\n      ],\n    }),\n  ],\n}"
+            },
+            {
+                "name": "meta",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
                 "file": "projects/components/src/lib/adyd-nav-tab/adyd-nav-tab.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
@@ -5376,23 +5303,23 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-side-panel/adyd-side-panel.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Meta<AdydSidePanel>",
+                "defaultValue": "{\n  title: 'Atomos/AdydSidePanel',\n  component: AdydSidePanel,\n  tags: ['autodocs'],\n  argTypes: {\n    listItems: { control: 'object', description: 'Lista de elementos (AdydLi) del panel lateral' },\n  },\n  decorators: [\n    moduleMetadata({\n      imports: [AdydSidePanel],\n    }),\n  ],\n}"
+            },
+            {
+                "name": "meta",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
                 "file": "projects/components/src/lib/adyd-spinner/adyd-spinner.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Meta<AdydSpinner>",
                 "defaultValue": "{\n  title: 'Moléculas/AdydSpinner',\n  component: AdydSpinner,\n  tags: ['autodocs'],\n}"
-            },
-            {
-                "name": "meta",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts",
-                "coverageIgnore": false,
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Meta<AdydMenu>",
-                "defaultValue": "{\n  title: 'Moléculas/AdydMenu',\n  component: AdydMenu,\n  tags: ['autodocs'],\n  argTypes: {\n    menuName: { control: 'text', description: 'Nombre del menú' },\n    menuElements: { control: 'object', description: 'Lista de elementos del menú' },\n    logout: { control: 'boolean', description: 'Mostrar opción de logout' },\n  },\n  decorators: [\n    moduleMetadata({\n      imports: [AdydMenu],\n      providers: [\n        { provide: AUTH_SERVICE, useValue: createMockAuth('player') },\n      ],\n    }),\n  ],\n}"
             },
             {
                 "name": "meta",
@@ -5549,6 +5476,17 @@
                 "defaultValue": "{\n  args: {\n    itemWidth: 220,\n    controlsThreshold: 20,\n  },\n}"
             },
             {
+                "name": "SinDatos",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-side-panel/adyd-side-panel.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{\n  args: {\n    listItems: [],\n  },\n}"
+            },
+            {
                 "name": "SinLogout",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
@@ -5646,6 +5584,17 @@
                 "deprecationMessage": "",
                 "type": "Story",
                 "defaultValue": "{\n  args: {\n    menuName: 'Admin',\n    menuElements: [\n      { link: '/users', text: 'Users' },\n      { link: '/roles', text: 'Roles' },\n      { link: '/permissions', text: 'Permissions' },\n      { link: '/reports', text: 'Reports' },\n      { link: '/analytics', text: 'Analytics' },\n    ],\n    logout: true,\n  },\n}"
+            },
+            {
+                "name": "VariosItems",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-side-panel/adyd-side-panel.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{\n  args: {\n    listItems: datosVarios,\n  },\n}"
             }
         ],
         "functions": [],
@@ -5772,8 +5721,8 @@
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
                 "coverageIgnore": false,
-                "rawtype": "StoryObj<AdydChip>",
-                "file": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
+                "rawtype": "StoryObj<AdydError404>",
+                "file": "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "rawdescription": "",
@@ -5785,8 +5734,8 @@
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
                 "coverageIgnore": false,
-                "rawtype": "StoryObj<AdydError404>",
-                "file": "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts",
+                "rawtype": "StoryObj<AdydChip>",
+                "file": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "rawdescription": "",
@@ -5824,6 +5773,19 @@
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
                 "coverageIgnore": false,
+                "rawtype": "StoryObj<AdydMenu>",
+                "file": "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "rawdescription": "",
+                "description": "",
+                "kind": 184
+            },
+            {
+                "name": "Story",
+                "ctype": "miscellaneous",
+                "subtype": "typealias",
+                "coverageIgnore": false,
                 "rawtype": "StoryObj<AdydNavTab>",
                 "file": "projects/components/src/lib/adyd-nav-tab/adyd-nav-tab.stories.ts",
                 "deprecated": false,
@@ -5850,8 +5812,8 @@
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
                 "coverageIgnore": false,
-                "rawtype": "StoryObj<AdydSpinner>",
-                "file": "projects/components/src/lib/adyd-spinner/adyd-spinner.stories.ts",
+                "rawtype": "StoryObj<AdydSidePanel>",
+                "file": "projects/components/src/lib/adyd-side-panel/adyd-side-panel.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "rawdescription": "",
@@ -5863,8 +5825,8 @@
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
                 "coverageIgnore": false,
-                "rawtype": "StoryObj<AdydMenu>",
-                "file": "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts",
+                "rawtype": "StoryObj<AdydSpinner>",
+                "file": "projects/components/src/lib/adyd-spinner/adyd-spinner.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "rawdescription": "",
@@ -6287,8 +6249,8 @@
                     "coverageIgnore": false,
                     "deprecated": false,
                     "deprecationMessage": "",
-                    "type": "unknown",
-                    "defaultValue": "new InjectionToken<AuthService>('AUTH_SERVICE')"
+                    "type": "InjectionToken<AuthService>",
+                    "defaultValue": "new InjectionToken('AUTH_SERVICE')"
                 }
             ],
             "projects/components/src/lib/adyd-form/adyd-form.stories.ts": [
@@ -6598,6 +6560,74 @@
                     "deprecationMessage": "",
                     "type": "Story",
                     "defaultValue": "{\n  render: () => ({\n    template: `\n      <div>\n        <p *PlayerDirective>Zona visible para jugadores</p>\n        <h3>Panel de Jugador</h3>\n      </div>\n    `,\n    props: {},\n  }),\n  decorators: [\n    moduleMetadata({\n      providers: [\n        { provide: AUTH_SERVICE, useValue: createMockAuth('admin') },\n      ],\n    }),\n  ],\n}"
+                }
+            ],
+            "projects/components/src/lib/adyd-side-panel/adyd-side-panel.stories.ts": [
+                {
+                    "name": "datosBasicos",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/components/src/lib/adyd-side-panel/adyd-side-panel.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "AdydLi[]",
+                    "defaultValue": "[\n  { label: 'Campañas', link: '/campanas' },\n  { label: 'Personajes', link: '/personajes' },\n  { label: 'Bestiario', link: '/bestiario' },\n  { label: 'Hechizos', link: '/hechizos' },\n]"
+                },
+                {
+                    "name": "datosVarios",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/components/src/lib/adyd-side-panel/adyd-side-panel.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "AdydLi[]",
+                    "defaultValue": "[\n  { label: 'Campañas', link: '/campanas' },\n  { label: 'Personajes', link: '/personajes' },\n  { label: 'Bestiario', link: '/bestiario' },\n  { label: 'Hechizos', link: '/hechizos' },\n  { label: 'Torneos', link: '/torneos' },\n  { label: 'Sesiones', link: '/sesiones' },\n]"
+                },
+                {
+                    "name": "Default",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/components/src/lib/adyd-side-panel/adyd-side-panel.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{\n  args: {\n    listItems: datosBasicos,\n  },\n}"
+                },
+                {
+                    "name": "meta",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/components/src/lib/adyd-side-panel/adyd-side-panel.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Meta<AdydSidePanel>",
+                    "defaultValue": "{\n  title: 'Atomos/AdydSidePanel',\n  component: AdydSidePanel,\n  tags: ['autodocs'],\n  argTypes: {\n    listItems: { control: 'object', description: 'Lista de elementos (AdydLi) del panel lateral' },\n  },\n  decorators: [\n    moduleMetadata({\n      imports: [AdydSidePanel],\n    }),\n  ],\n}"
+                },
+                {
+                    "name": "SinDatos",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/components/src/lib/adyd-side-panel/adyd-side-panel.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{\n  args: {\n    listItems: [],\n  },\n}"
+                },
+                {
+                    "name": "VariosItems",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/components/src/lib/adyd-side-panel/adyd-side-panel.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{\n  args: {\n    listItems: datosVarios,\n  },\n}"
                 }
             ],
             "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts": [
@@ -6955,21 +6985,6 @@
                     "kind": 184
                 }
             ],
-            "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts": [
-                {
-                    "name": "Story",
-                    "ctype": "miscellaneous",
-                    "subtype": "typealias",
-                    "coverageIgnore": false,
-                    "rawtype": "StoryObj<AdydChip>",
-                    "file": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "rawdescription": "",
-                    "description": "",
-                    "kind": 184
-                }
-            ],
             "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts": [
                 {
                     "name": "Story",
@@ -6978,6 +6993,21 @@
                     "coverageIgnore": false,
                     "rawtype": "StoryObj<AdydError404>",
                     "file": "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "",
+                    "description": "",
+                    "kind": 184
+                }
+            ],
+            "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts": [
+                {
+                    "name": "Story",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "coverageIgnore": false,
+                    "rawtype": "StoryObj<AdydChip>",
+                    "file": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "",
@@ -7015,6 +7045,21 @@
                     "kind": 184
                 }
             ],
+            "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts": [
+                {
+                    "name": "Story",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "coverageIgnore": false,
+                    "rawtype": "StoryObj<AdydMenu>",
+                    "file": "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "",
+                    "description": "",
+                    "kind": 184
+                }
+            ],
             "projects/components/src/lib/adyd-nav-tab/adyd-nav-tab.stories.ts": [
                 {
                     "name": "Story",
@@ -7045,6 +7090,21 @@
                     "kind": 184
                 }
             ],
+            "projects/components/src/lib/adyd-side-panel/adyd-side-panel.stories.ts": [
+                {
+                    "name": "Story",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "coverageIgnore": false,
+                    "rawtype": "StoryObj<AdydSidePanel>",
+                    "file": "projects/components/src/lib/adyd-side-panel/adyd-side-panel.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "",
+                    "description": "",
+                    "kind": 184
+                }
+            ],
             "projects/components/src/lib/adyd-spinner/adyd-spinner.stories.ts": [
                 {
                     "name": "Story",
@@ -7053,21 +7113,6 @@
                     "coverageIgnore": false,
                     "rawtype": "StoryObj<AdydSpinner>",
                     "file": "projects/components/src/lib/adyd-spinner/adyd-spinner.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "rawdescription": "",
-                    "description": "",
-                    "kind": 184
-                }
-            ],
-            "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts": [
-                {
-                    "name": "Story",
-                    "ctype": "miscellaneous",
-                    "subtype": "typealias",
-                    "coverageIgnore": false,
-                    "rawtype": "StoryObj<AdydMenu>",
-                    "file": "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "",
@@ -7703,7 +7748,86 @@
                 "linktype": "component",
                 "name": "AdydNavbar",
                 "coveragePercent": 0,
-                "coverageCount": "0/5",
+                "coverageCount": "0/7",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-side-panel/adyd-side-panel.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "datosBasicos",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-side-panel/adyd-side-panel.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "datosVarios",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-side-panel/adyd-side-panel.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "Default",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-side-panel/adyd-side-panel.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "meta",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-side-panel/adyd-side-panel.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "SinDatos",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-side-panel/adyd-side-panel.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "VariosItems",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-side-panel/adyd-side-panel.stories.ts",
+                "type": "type alias",
+                "linktype": "miscellaneous",
+                "linksubtype": "typealias",
+                "name": "Story",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-side-panel/adyd-side-panel.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "AdydSidePanel",
+                "coveragePercent": 0,
+                "coverageCount": "0/3",
                 "status": "low"
             },
             {
@@ -7784,24 +7908,6 @@
                 "coveragePercent": 66,
                 "coverageCount": "2/3",
                 "status": "good"
-            },
-            {
-                "filePath": "projects/components/src/lib/adyd-two-list-chips/adyd-two-list-chips.ts",
-                "type": "component",
-                "linktype": "component",
-                "name": "AdydTwoListChips",
-                "coveragePercent": 0,
-                "coverageCount": "0/9",
-                "status": "low"
-            },
-            {
-                "filePath": "projects/components/src/lib/adyd-two-list-chips/adyd-two-list-chips.ts",
-                "type": "class",
-                "linktype": "classe",
-                "name": "RaceAndRaceCampaign",
-                "coveragePercent": 0,
-                "coverageCount": "0/1",
-                "status": "low"
             },
             {
                 "filePath": "projects/components/src/lib/components.ts",
@@ -8061,6 +8167,15 @@
                 "type": "interface",
                 "linktype": "interface",
                 "name": "AdydChipItem",
+                "coveragePercent": 0,
+                "coverageCount": "0/5",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/components/src/lib/model/adyd-li.ts",
+                "type": "interface",
+                "linktype": "interface",
+                "name": "AdydLi",
                 "coveragePercent": 0,
                 "coverageCount": "0/5",
                 "status": "low"

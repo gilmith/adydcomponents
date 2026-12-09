@@ -1,0 +1,10 @@
+<div class="container h-100 d-flex flex-column justify-content-center align-items-center">
+    <ul class="list-group text-center w-auto">
+        @for (item of this.listItems(); track $index) {
+            <li [routerLink]="item.link" routerLinkActive="active"
+                class="list-group-item list-group-item-action mb-2">
+                {{ item.label }}
+            </li>
+        }
+    </ul>
+</div>
