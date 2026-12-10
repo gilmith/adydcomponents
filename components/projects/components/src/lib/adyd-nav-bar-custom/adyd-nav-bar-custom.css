@@ -1,0 +1,16 @@
+/* La barra se compone en una sola línea: selects (Formly) y botones
+   comparten fila y línea base. */
+:host {
+    display: block;
+}
+
+.container .row {
+    align-items: flex-end;
+}
+
+/* Formly añade margin-bottom: 1rem al wrapper de cada campo, lo que
+   descuadra verticalmente los botones respecto a los selects. */
+:host ::ng-deep formly-wrapper-form-field {
+    display: block;
+    margin-bottom: 0;
+}

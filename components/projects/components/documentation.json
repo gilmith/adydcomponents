@@ -704,6 +704,88 @@
             }
         },
         {
+            "name": "NavBarButton",
+            "id": "interface-NavBarButton-401d938dbba165ee819a88452db4e49a3781d4412ecc2cc0606aa989e72b3709509815cca17a46ebb615b7d3c51fd38af113ab99caaf1463381b2592d5ce9b44",
+            "file": "projects/components/src/lib/model/nav-bar-button.ts",
+            "deprecated": false,
+            "deprecationMessage": "",
+            "type": "interface",
+            "sourceCode": "export interface NavBarButton {\n    /** Identificador de la acción: el padre la usa para distinguir el botón pulsado. */\n    action: string;\n    /** Texto visible del botón. */\n    label: string;\n    /** Variante Bootstrap: primary, secondary, danger, ... */\n    variant?: string;\n    /** Clase(s) del icono, p. ej. `bi bi-check-lg`. */\n    icon?: string;\n    /** Estado deshabilitado. */\n    disabled?: boolean;\n}\n",
+            "displayName": "NavBarButton",
+            "properties": [
+                {
+                    "name": "action",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "<p>Identificador de la acción: el padre la usa para distinguir el botón pulsado.</p>\n",
+                    "line": 4,
+                    "rawdescription": "\nIdentificador de la acción: el padre la usa para distinguir el botón pulsado."
+                },
+                {
+                    "name": "disabled",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "boolean",
+                    "indexKey": "",
+                    "optional": true,
+                    "description": "<p>Estado deshabilitado.</p>\n",
+                    "line": 12,
+                    "rawdescription": "\nEstado deshabilitado."
+                },
+                {
+                    "name": "icon",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": true,
+                    "description": "<p>Clase(s) del icono, p. ej. <code>bi bi-check-lg</code>.</p>\n",
+                    "line": 10,
+                    "rawdescription": "\nClase(s) del icono, p. ej. `bi bi-check-lg`."
+                },
+                {
+                    "name": "label",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "<p>Texto visible del botón.</p>\n",
+                    "line": 6,
+                    "rawdescription": "\nTexto visible del botón."
+                },
+                {
+                    "name": "variant",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": true,
+                    "description": "<p>Variante Bootstrap: primary, secondary, danger, ...</p>\n",
+                    "line": 8,
+                    "rawdescription": "\nVariante Bootstrap: primary, secondary, danger, ..."
+                }
+            ],
+            "indexSignatures": [],
+            "kind": 172,
+            "description": "<p>Botón de la barra de navegación custom (no es un campo Formly).</p>\n",
+            "rawdescription": "\nBotón de la barra de navegación custom (no es un campo Formly).",
+            "methods": [],
+            "extends": [],
+            "relationships": {
+                "incoming": [],
+                "outgoing": []
+            }
+        },
+        {
             "name": "NavigablePayLoad",
             "id": "interface-NavigablePayLoad-e0b890efdb385a32fcf6d17c0ea3cd1d4cdeb6930568849cf5a9c192e434cf0974af99c8db0734373d3eaa518583ba0440c88a4f8b3f1527ed453569bf8f7333",
             "file": "projects/components/src/lib/services/adyd-link.ts",
@@ -3409,7 +3491,199 @@
                     }
                 ]
             },
-            "templateData": "<nav class=\"navbar\">\n    <div class=\"container-fluid\">\n        @if(this.listItems().length >0){\n            <button type=\"button\" class=\"btn-solid theme-primary\" commandfor=\"invokerDrawer\" command=\"show-modal\">\n                <adyd-side-panel [listItems]=\"this.listItems()\"></adyd-side-panel>\n            </button>\n        }\n        <a class=\"navbar-brand\" href=\"#\">Advanced Dungeons and Dragons</a>\n        <ul class=\"navbar-nav\">\n            <li class=\"nav-item\">\n                <adyd-menu\n                        [menuElements]=\"menuElements()\"\n                        [menuName]=\"menuName()\"\n                        [logout]=\"true\"\n                        align=\"end\"/>\n            </li>\n        </ul>\n    </div>\n</nav>\n\n\n<dialog class=\"drawer drawer-start\" tabindex=\"-1\" id=\"invokerDrawer\" aria-labelledby=\"invokerDrawerLabel\">\n    <div class=\"drawer-header\">\n        <h5 class=\"drawer-title\" id=\"invokerDrawerLabel\">Invoker Commands</h5>\n        <button type=\"button\" class=\"btn-close\" commandfor=\"invokerDrawer\" command=\"close\" aria-label=\"Close\"></button>\n    </div>\n    <div class=\"drawer-body\">\n        <p>This drawer opens with <code>command=\"show-modal\"</code> and closes with <code>command=\"close\"</code>. No Bootstrap JavaScript is involved.</p>\n    </div>\n</dialog>"
+            "templateData": "<nav class=\"navbar\">\n    <div class=\"container-fluid\">\n        <button type=\"button\" class=\"btn-solid theme-primary\" commandfor=\"invokerDrawer\" command=\"show-modal\">\n            <i class=\"bi bi-list\"></i>\n        </button>\n        <a class=\"navbar-brand\" href=\"#\">Advanced Dungeons and Dragons</a>\n        <ul class=\"navbar-nav\">\n            <li class=\"nav-item\">\n                <adyd-menu\n                        [menuElements]=\"menuElements()\"\n                        [menuName]=\"menuName()\"\n                        [logout]=\"true\"\n                        align=\"end\"/>\n            </li>\n        </ul>\n    </div>\n</nav>\n\n\n<dialog class=\"drawer drawer-start\" tabindex=\"-1\" id=\"invokerDrawer\" aria-labelledby=\"invokerDrawerLabel\">\n    <div class=\"drawer-header\">\n        <h5 class=\"drawer-title\" id=\"invokerDrawerLabel\">Invoker Commands</h5>\n        <button type=\"button\" class=\"btn-close\" commandfor=\"invokerDrawer\" command=\"close\" aria-label=\"Close\"></button>\n    </div>\n    <div class=\"drawer-body\">\n        <adyd-side-panel [listItems]=\"this.listItems()\"></adyd-side-panel>\n    </div>\n</dialog>"
+        },
+        {
+            "name": "AdydNavBarCustom",
+            "id": "component-AdydNavBarCustom-25e78165c262e74d95f20a86f5fe3d14cce3af2857a1b1c40144f8f7305bf5ff8828a3b65dafd4525fe3207a3e48b2b103aaeaf50e4d2e6783685c347e814958",
+            "file": "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.ts",
+            "changeDetection": "ChangeDetectionStrategy.OnPush",
+            "encapsulation": [],
+            "entryComponents": [],
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "adyd-nav-bar-custom",
+            "styleUrls": [
+                "./adyd-nav-bar-custom.css"
+            ],
+            "styles": [],
+            "templateUrl": [
+                "./adyd-nav-bar-custom.html"
+            ],
+            "templateVariables": [],
+            "viewProviders": [],
+            "hostDirectives": [],
+            "inputsClass": [
+                {
+                    "name": "buttonArray",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "NavBarButton[]",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "<p>Botones nativos de la barra (no son campos Formly).</p>\n",
+                    "line": 20,
+                    "rawdescription": "\nBotones nativos de la barra (no son campos Formly).",
+                    "modifierKind": [
+                        125
+                    ],
+                    "required": false
+                },
+                {
+                    "name": "selectArray",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "FormlyFieldConfig[]",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "<p>Selects Formly de la barra.</p>\n",
+                    "line": 16,
+                    "rawdescription": "\nSelects Formly de la barra.",
+                    "modifierKind": [
+                        125
+                    ],
+                    "required": false
+                },
+                {
+                    "name": "selectModel",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "T",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "<p>Modelo que comparten los selects.</p>\n",
+                    "line": 18,
+                    "rawdescription": "\nModelo que comparten los selects.",
+                    "modifierKind": [
+                        125
+                    ],
+                    "required": false
+                }
+            ],
+            "outputsClass": [
+                {
+                    "name": "buttonClick",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "NavBarButton",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "<p>Emite el botón pulsado completo; distingue por <code>action</code>.</p>\n",
+                    "line": 22,
+                    "rawdescription": "\nEmite el botón pulsado completo; distingue por `action`.",
+                    "modifierKind": [
+                        125
+                    ],
+                    "required": false
+                },
+                {
+                    "name": "selectChange",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "{ key: FormlyFieldConfig['key']; value: unknown }",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "<p>Emite qué select cambió (<code>key</code>) y su nuevo valor.</p>\n",
+                    "line": 24,
+                    "rawdescription": "\nEmite qué select cambió (`key`) y su nuevo valor.",
+                    "modifierKind": [
+                        125
+                    ],
+                    "required": false
+                }
+            ],
+            "propertiesClass": [],
+            "methodsClass": [
+                {
+                    "name": "onSelectFieldChange",
+                    "coverageIgnore": false,
+                    "args": [
+                        {
+                            "name": "event",
+                            "type": "FormlyValueChangeEvent",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": ""
+                        }
+                    ],
+                    "optional": false,
+                    "returnType": "void",
+                    "typeParameters": [],
+                    "line": 29,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\nReemite solo los cambios de valor reales (no el evento de construcción).",
+                    "description": "<p>Reemite solo los cambios de valor reales (no el evento de construcción).</p>\n",
+                    "modifierKind": [
+                        124
+                    ],
+                    "jsdoctags": [
+                        {
+                            "name": "event",
+                            "type": "FormlyValueChangeEvent",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": "",
+                            "tagName": {
+                                "text": "param"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "coverageIgnore": false,
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [],
+            "hostListeners": [],
+            "standalone": true,
+            "imports": [
+                {
+                    "name": "FormlyModule",
+                    "type": "module"
+                }
+            ],
+            "description": "",
+            "rawdescription": "\n",
+            "type": "component",
+            "sourceCode": "import {Component, input, output} from '@angular/core';\nimport {FormlyFieldConfig, FormlyModule, FormlyValueChangeEvent} from \"@ngx-formly/core\";\nimport {NavBarButton} from \"../model/nav-bar-button\";\n\n@Component({\n  imports: [\n    FormlyModule\n  ],\n  selector: 'adyd-nav-bar-custom',\n  styleUrl: './adyd-nav-bar-custom.css',\n  templateUrl: './adyd-nav-bar-custom.html',\n})\nexport class AdydNavBarCustom<T extends Record<string, any> = Record<string, any>>  {\n\n  /** Selects Formly de la barra. */\n  public selectArray = input<FormlyFieldConfig[]>();\n  /** Modelo que comparten los selects. */\n  public selectModel = input<T>();\n  /** Botones nativos de la barra (no son campos Formly). */\n  public buttonArray = input<NavBarButton[]>();\n  /** Emite el botón pulsado completo; distingue por `action`. */\n  public buttonClick = output<NavBarButton>();\n  /** Emite qué select cambió (`key`) y su nuevo valor. */\n  public selectChange = output<{ key: FormlyFieldConfig['key']; value: unknown }>();\n\n  constructor() {}\n\n  /** Reemite solo los cambios de valor reales (no el evento de construcción). */\n  protected onSelectFieldChange(event: FormlyValueChangeEvent): void {\n    if (event.type !== 'valueChanges') {\n      return;\n    }\n    this.selectChange.emit({key: event.field.key, value: event.value});\n  }\n\n\n}\n",
+            "styleUrl": "./adyd-nav-bar-custom.css",
+            "assetsDirs": [],
+            "styleUrlsData": [
+                {
+                    "data": "/* La barra se compone en una sola línea: selects (Formly) y botones\n   comparten fila y línea base. */\n:host {\n    display: block;\n}\n\n.container .row {\n    align-items: flex-end;\n}\n\n/* Formly añade margin-bottom: 1rem al wrapper de cada campo, lo que\n   descuadra verticalmente los botones respecto a los selects. */\n:host ::ng-deep formly-wrapper-form-field {\n    display: block;\n    margin-bottom: 0;\n}\n",
+                    "styleUrl": "./adyd-nav-bar-custom.css"
+                }
+            ],
+            "stylesData": "",
+            "constructorObj": {
+                "name": "constructor",
+                "description": "",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "args": [],
+                "line": 24,
+                "rawdescription": "\n"
+            },
+            "extends": [],
+            "relationships": {
+                "incoming": [],
+                "outgoing": [
+                    {
+                        "name": "FormlyModule",
+                        "type": "module"
+                    }
+                ]
+            },
+            "templateData": "<div class=\"container\">\n    <div class=\"row\">\n        @for (select of selectArray(); track $index) {\n            <div class=\"col-auto\">\n                <formly-form\n                        [fields]=\"[select]\"\n                        [model]=\"selectModel()\"\n                        (fieldChange)=\"onSelectFieldChange($event)\">\n                </formly-form>\n            </div>\n        }\n        @for (button of buttonArray(); track $index) {\n            <div class=\"col-auto\">\n                <button\n                        type=\"button\"\n                        [class]=\"'btn btn-' + (button.variant ?? 'primary')\"\n                        [disabled]=\"button.disabled ?? false\"\n                        (click)=\"buttonClick.emit(button)\">\n                    @if (button.icon) {\n                        <i [class]=\"button.icon + ' me-1'\"></i>\n                    }\n                    {{ button.label }}\n                </button>\n            </div>\n        }\n    </div>\n</div>\n"
         },
         {
             "name": "AdydNavTab",
@@ -3627,7 +3901,7 @@
             "assetsDirs": [],
             "styleUrlsData": [
                 {
-                    "data": "",
+                    "data": "/* Bootstrap dibuja un borde alrededor de cada item del list-group.\n   Aquí los items del panel deben verse sin recuadro; el resto del estilo\n   (tipografía, hover, estados) lo aporta la librería/tema global. */\n.list-group-item {\n    border: 0;\n}\n\n/* El host debe comportarse como un bloque para que se ocupe del espacio\n   disponible. h-100 de Bootstrap solo resuelve si algún ancestro tiene una\n   altura definida; como mínimo garantizamos el alto del viewport así la\n   lista queda centrada a mitad de pantalla incluso sin cadena de alturas\n   (p. ej. en el canvas de Storybook). */\n:host {\n    display: block;\n}\n\n.container {\n    min-height: 100vh;\n}",
                     "styleUrl": "./adyd-side-panel.css"
                 }
             ],
@@ -4816,6 +5090,28 @@
                 "defaultValue": "{}"
             },
             {
+                "name": "Basico",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{}"
+            },
+            {
+                "name": "buttons",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "NavBarButton[]",
+                "defaultValue": "[\n  { action: 'save', label: 'Guardar', variant: 'primary', icon: 'bi bi-check-lg' },\n  { action: 'cancel', label: 'Cancelar', variant: 'secondary', icon: 'bi bi-x-lg' },\n]"
+            },
+            {
                 "name": "cards",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
@@ -4973,23 +5269,23 @@
                 "name": "Default",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts",
-                "coverageIgnore": false,
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Story",
-                "defaultValue": "{\n  args: {},\n}"
-            },
-            {
-                "name": "Default",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
                 "file": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Story",
                 "defaultValue": "{\n  args: {\n    adydChipItemInputSignal: { \n      id: 1, \n      label: 'Chip de ejemplo', \n      direction: true, \n      lastModificationDate: new Date() \n    },\n  },\n}"
+            },
+            {
+                "name": "Default",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{\n  args: {},\n}"
             },
             {
                 "name": "Default",
@@ -5226,23 +5522,23 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts",
-                "coverageIgnore": false,
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Meta<AdydError404>",
-                "defaultValue": "{\n  component: AdydError404,\n  title: 'Error/404',\n  tags: ['autodocs'],\n  render: (args) => ({\n    props: args,\n    template: `<adyd-error-404></adyd-error-404>`,\n  }),\n}"
-            },
-            {
-                "name": "meta",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
                 "file": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Meta<AdydChip>",
                 "defaultValue": "{\n  title: 'Átomos/AdydChip',\n  component: AdydChip,\n  tags: ['autodocs'],\n  args: {\n    adydChipItemInputSignal: chipBase,\n    outputSignal: fn(),\n  },\n  argTypes: {\n    adydChipItemInputSignal: {\n      control: 'object',\n      description: 'Datos del chip: id, label y estado del marcador (direction).',\n    },\n    outputSignal: {\n      control: false,\n      description: 'Emite el chip con el estado del marcador invertido al pulsarlo.',\n    },\n  },\n}"
+            },
+            {
+                "name": "meta",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Meta<AdydError404>",
+                "defaultValue": "{\n  component: AdydError404,\n  title: 'Error/404',\n  tags: ['autodocs'],\n  render: (args) => ({\n    props: args,\n    template: `<adyd-error-404></adyd-error-404>`,\n  }),\n}"
             },
             {
                 "name": "meta",
@@ -5259,23 +5555,34 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-img-editable/adyd-img-editable.stories.ts",
-                "coverageIgnore": false,
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Meta<AdydImgEditable>",
-                "defaultValue": "{\n  title: 'Átomos/AdydImgEditable',\n  component: AdydImgEditable,\n  tags: ['autodocs'],\n  args: {\n    imageUrl: 'https://placehold.co/600x400',\n    title: 'Imagen de ejemplo',\n  },\n  argTypes: {\n    showButtons: {\n      control: 'boolean',\n      description: 'Muestra el botón de edición sobre la imagen',\n    },\n    imageUrl: {\n      control: 'text',\n      description: 'URL de la imagen que se muestra',\n    },\n    title: {\n      control: 'text',\n      description: 'Texto alternativo de la imagen',\n    },\n    fieldName: {\n      control: 'text',\n      description: 'Nombre del campo con el que se enviará el fichero',\n    },\n  },\n}"
-            },
-            {
-                "name": "meta",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
                 "file": "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Meta<AdydMenu>",
                 "defaultValue": "{\n  title: 'Moléculas/AdydMenu',\n  component: AdydMenu,\n  tags: ['autodocs'],\n  argTypes: {\n    menuName: { control: 'text', description: 'Nombre del menú' },\n    menuElements: { control: 'object', description: 'Lista de elementos del menú' },\n    logout: { control: 'boolean', description: 'Mostrar opción de logout' },\n  },\n  decorators: [\n    moduleMetadata({\n      imports: [AdydMenu],\n      providers: [\n        { provide: AUTH_SERVICE, useValue: createMockAuth('player') },\n      ],\n    }),\n  ],\n}"
+            },
+            {
+                "name": "meta",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Meta<AdydNavBarCustom>",
+                "defaultValue": "{\n  title: 'Moléculas/AdydNavBarCustom',\n  component: AdydNavBarCustom,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      imports: [FormlyModule.forRoot(), FormlyBootstrapModule],\n    }),\n  ],\n  args: { selectArray: selectFields, selectModel: {}, buttonArray: buttons },\n}"
+            },
+            {
+                "name": "meta",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-img-editable/adyd-img-editable.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Meta<AdydImgEditable>",
+                "defaultValue": "{\n  title: 'Átomos/AdydImgEditable',\n  component: AdydImgEditable,\n  tags: ['autodocs'],\n  args: {\n    imageUrl: 'https://placehold.co/600x400',\n    title: 'Imagen de ejemplo',\n  },\n  argTypes: {\n    showButtons: {\n      control: 'boolean',\n      description: 'Muestra el botón de edición sobre la imagen',\n    },\n    imageUrl: {\n      control: 'text',\n      description: 'URL de la imagen que se muestra',\n    },\n    title: {\n      control: 'text',\n      description: 'Texto alternativo de la imagen',\n    },\n    fieldName: {\n      control: 'text',\n      description: 'Nombre del campo con el que se enviará el fichero',\n    },\n  },\n}"
             },
             {
                 "name": "meta",
@@ -5465,6 +5772,17 @@
                 "defaultValue": "{\n  args: {\n    label: 'Button',\n  },\n}"
             },
             {
+                "name": "selectFields",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "FormlyFieldConfig[]",
+                "defaultValue": "[\n  { key: 'rol', type: 'select', props: { label: 'Rol', options: [{ label: 'Guerrero' }, { label: 'Mago' }] } },\n  { key: 'resistencia', type: 'select', props: { label: 'Resistencia', options: [{ label: 'Fuego' }, { label: 'Hielo' }] } },\n]"
+            },
+            {
                 "name": "SinControles",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
@@ -5573,6 +5891,17 @@
                 "deprecationMessage": "",
                 "type": "Story",
                 "defaultValue": "{\n  args: {\n    menuName: 'Nav',\n    menuElements: [{ link: '/', text: 'Home' }],\n    logout: false,\n  },\n}"
+            },
+            {
+                "name": "Vacio",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{ args: { selectArray: [], buttonArray: [] } }"
             },
             {
                 "name": "VariosItems",
@@ -5721,8 +6050,8 @@
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
                 "coverageIgnore": false,
-                "rawtype": "StoryObj<AdydError404>",
-                "file": "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts",
+                "rawtype": "StoryObj<AdydChip>",
+                "file": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "rawdescription": "",
@@ -5734,8 +6063,8 @@
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
                 "coverageIgnore": false,
-                "rawtype": "StoryObj<AdydChip>",
-                "file": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
+                "rawtype": "StoryObj<AdydError404>",
+                "file": "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "rawdescription": "",
@@ -5760,8 +6089,8 @@
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
                 "coverageIgnore": false,
-                "rawtype": "StoryObj<AdydImgEditable>",
-                "file": "projects/components/src/lib/adyd-img-editable/adyd-img-editable.stories.ts",
+                "rawtype": "StoryObj<AdydMenu>",
+                "file": "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "rawdescription": "",
@@ -5773,8 +6102,21 @@
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
                 "coverageIgnore": false,
-                "rawtype": "StoryObj<AdydMenu>",
-                "file": "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts",
+                "rawtype": "StoryObj<AdydNavBarCustom>",
+                "file": "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "rawdescription": "",
+                "description": "",
+                "kind": 184
+            },
+            {
+                "name": "Story",
+                "ctype": "miscellaneous",
+                "subtype": "typealias",
+                "coverageIgnore": false,
+                "rawtype": "StoryObj<AdydImgEditable>",
+                "file": "projects/components/src/lib/adyd-img-editable/adyd-img-editable.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "rawdescription": "",
@@ -6297,6 +6639,63 @@
                     "deprecationMessage": "",
                     "type": "Meta<AdydForm>",
                     "defaultValue": "{\n  title: 'Moléculas/AdydForm',\n  component: AdydForm,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      imports: [\n        CommonModule,\n        ReactiveFormsModule,\n        FormlyModule.forRoot(),\n        FormlyBootstrapModule,\n        AdydImgEditable,\n      ],\n    }),\n  ],\n  args: {\n    formlyFields: formData,\n    editableModel: initialModel,\n  },\n  render: (args) => {\n    const props = {\n      ...args,\n      formGroup: new FormGroup({}),\n      savedModel: null as Record<string, unknown> | null,\n      save(this: {\n        formGroup: FormGroup;\n        savedModel: Record<string, unknown> | null;\n      }): void {\n        this.savedModel = { ...this.formGroup.value };\n      },\n    };\n\n    return {\n      props,\n      template: `\n        <form [formGroup]=\"formGroup\" (ngSubmit)=\"save()\">\n          <adyd-form\n            [formGroupInputSignal]=\"formGroup\"\n            [formlyFields]=\"formlyFields\"\n            [editableModel]=\"editableModel\">\n            <adyd-img-editable\n              fieldName=\"imagen\"\n              imageUrl=\"https://placehold.co/600x400\"\n              [showButtons]=\"true\"\n              title=\"Imagen\">\n            </adyd-img-editable>\n          </adyd-form>\n\n          <button type=\"submit\" class=\"btn btn-primary mt-3\">\n            Guardar\n          </button>\n\n          <pre class=\"mt-3\">Modelo actual: {{ formGroup.value | json }}</pre>\n          <pre class=\"mt-3\">Guardado: {{ savedModel | json }}</pre>\n        </form>\n      `,\n    };\n  },\n}"
+                }
+            ],
+            "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts": [
+                {
+                    "name": "Basico",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{}"
+                },
+                {
+                    "name": "buttons",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "NavBarButton[]",
+                    "defaultValue": "[\n  { action: 'save', label: 'Guardar', variant: 'primary', icon: 'bi bi-check-lg' },\n  { action: 'cancel', label: 'Cancelar', variant: 'secondary', icon: 'bi bi-x-lg' },\n]"
+                },
+                {
+                    "name": "meta",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Meta<AdydNavBarCustom>",
+                    "defaultValue": "{\n  title: 'Moléculas/AdydNavBarCustom',\n  component: AdydNavBarCustom,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      imports: [FormlyModule.forRoot(), FormlyBootstrapModule],\n    }),\n  ],\n  args: { selectArray: selectFields, selectModel: {}, buttonArray: buttons },\n}"
+                },
+                {
+                    "name": "selectFields",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "FormlyFieldConfig[]",
+                    "defaultValue": "[\n  { key: 'rol', type: 'select', props: { label: 'Rol', options: [{ label: 'Guerrero' }, { label: 'Mago' }] } },\n  { key: 'resistencia', type: 'select', props: { label: 'Resistencia', options: [{ label: 'Fuego' }, { label: 'Hielo' }] } },\n]"
+                },
+                {
+                    "name": "Vacio",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{ args: { selectArray: [], buttonArray: [] } }"
                 }
             ],
             "projects/components/src/lib/adyd-carousel/adyd-carousel.stories.ts": [
@@ -6985,21 +7384,6 @@
                     "kind": 184
                 }
             ],
-            "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts": [
-                {
-                    "name": "Story",
-                    "ctype": "miscellaneous",
-                    "subtype": "typealias",
-                    "coverageIgnore": false,
-                    "rawtype": "StoryObj<AdydError404>",
-                    "file": "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "rawdescription": "",
-                    "description": "",
-                    "kind": 184
-                }
-            ],
             "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts": [
                 {
                     "name": "Story",
@@ -7008,6 +7392,21 @@
                     "coverageIgnore": false,
                     "rawtype": "StoryObj<AdydChip>",
                     "file": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "",
+                    "description": "",
+                    "kind": 184
+                }
+            ],
+            "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts": [
+                {
+                    "name": "Story",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "coverageIgnore": false,
+                    "rawtype": "StoryObj<AdydError404>",
+                    "file": "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "",
@@ -7030,21 +7429,6 @@
                     "kind": 184
                 }
             ],
-            "projects/components/src/lib/adyd-img-editable/adyd-img-editable.stories.ts": [
-                {
-                    "name": "Story",
-                    "ctype": "miscellaneous",
-                    "subtype": "typealias",
-                    "coverageIgnore": false,
-                    "rawtype": "StoryObj<AdydImgEditable>",
-                    "file": "projects/components/src/lib/adyd-img-editable/adyd-img-editable.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "rawdescription": "",
-                    "description": "",
-                    "kind": 184
-                }
-            ],
             "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts": [
                 {
                     "name": "Story",
@@ -7053,6 +7437,36 @@
                     "coverageIgnore": false,
                     "rawtype": "StoryObj<AdydMenu>",
                     "file": "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "",
+                    "description": "",
+                    "kind": 184
+                }
+            ],
+            "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts": [
+                {
+                    "name": "Story",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "coverageIgnore": false,
+                    "rawtype": "StoryObj<AdydNavBarCustom>",
+                    "file": "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "",
+                    "description": "",
+                    "kind": 184
+                }
+            ],
+            "projects/components/src/lib/adyd-img-editable/adyd-img-editable.stories.ts": [
+                {
+                    "name": "Story",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "coverageIgnore": false,
+                    "rawtype": "StoryObj<AdydImgEditable>",
+                    "file": "projects/components/src/lib/adyd-img-editable/adyd-img-editable.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "",
@@ -7188,7 +7602,7 @@
         "children": []
     },
     "coverage": {
-        "count": 3,
+        "count": 4,
         "status": "low",
         "files": [
             {
@@ -7633,6 +8047,75 @@
                 "coveragePercent": 10,
                 "coverageCount": "1/10",
                 "status": "low"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "Basico",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "buttons",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "meta",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "selectFields",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "Vacio",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts",
+                "type": "type alias",
+                "linktype": "miscellaneous",
+                "linksubtype": "typealias",
+                "name": "Story",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "AdydNavBarCustom",
+                "coveragePercent": 75,
+                "coverageCount": "6/8",
+                "status": "good"
             },
             {
                 "filePath": "projects/components/src/lib/adyd-nav-tab/adyd-nav-tab.stories.ts",
@@ -8206,6 +8689,15 @@
                 "coveragePercent": 0,
                 "coverageCount": "0/3",
                 "status": "low"
+            },
+            {
+                "filePath": "projects/components/src/lib/model/nav-bar-button.ts",
+                "type": "interface",
+                "linktype": "interface",
+                "name": "NavBarButton",
+                "coveragePercent": 100,
+                "coverageCount": "6/6",
+                "status": "very-good"
             },
             {
                 "filePath": "projects/components/src/lib/services/adyd-link.ts",

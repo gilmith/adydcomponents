@@ -1,0 +1,27 @@
+<div class="container">
+    <div class="row">
+        @for (select of selectArray(); track $index) {
+            <div class="col-auto">
+                <formly-form
+                        [fields]="[select]"
+                        [model]="selectModel()"
+                        >
+                </formly-form>
+            </div>
+        }
+        @for (button of buttonArray(); track $index) {
+            <div class="col-auto">
+                <button
+                        type="button"
+                        [class]="'btn btn-' + (button.variant ?? 'primary')"
+                        [disabled]="button.disabled ?? false"
+                        (click)="buttonClick.emit(button.action)">
+                    @if (button.icon) {
+                        <i [class]="button.icon + ' me-1'"></i>
+                    }
+                    {{ button.label }}
+                </button>
+            </div>
+        }
+    </div>
+</div>
