@@ -1,0 +1,270 @@
+/* ==========================================================================
+   AD&D 2e — Sistema de Notificaciones Toast (Pergamino y Marcos Clásicos)
+   ========================================================================== */
+
+:root {
+    --adnd-toast-bg-start: #f6eedb;
+    --adnd-toast-bg-end: #eadbc0;
+    --adnd-toast-ink: #2b1d0e;
+    --adnd-toast-ink-muted: #3a2714;
+    --adnd-toast-border-gold: #8c6d3f;
+    --adnd-toast-ok: #2f5d3a;
+    --adnd-toast-info: #244c7a;
+    --adnd-toast-error: #7d1d1d;
+    --adnd-toast-radius: 3px;
+    --adnd-toast-font: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+}
+
+/* Contenedor flotante y variantes de posición */
+.adnd-toast-container {
+    position: fixed;
+    top: 1.25rem;
+    right: 1.25rem;
+    z-index: 1090;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 380px;
+    width: calc(100vw - 2.5rem);
+    pointer-events: none;
+}
+
+.adnd-toast-container--top-right {
+    top: 1.25rem;
+    right: 1.25rem;
+    bottom: auto;
+    left: auto;
+}
+
+.adnd-toast-container--top-left {
+    top: 1.25rem;
+    left: 1.25rem;
+    bottom: auto;
+    right: auto;
+}
+
+.adnd-toast-container--bottom-right {
+    bottom: 1.25rem;
+    right: 1.25rem;
+    top: auto;
+    left: auto;
+}
+
+.adnd-toast-container--bottom-left {
+    bottom: 1.25rem;
+    left: 1.25rem;
+    top: auto;
+    right: auto;
+}
+
+/* Base del Toast (Pergamino con marco dorado envejecido) */
+.adnd-toast {
+    pointer-events: auto;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.9rem 1.1rem;
+    background: linear-gradient(145deg, var(--adnd-toast-bg-start) 0%, var(--adnd-toast-bg-end) 100%);
+    color: var(--adnd-toast-ink);
+    font-family: var(--adnd-toast-font);
+    font-size: 0.95rem;
+    line-height: 1.4;
+    border: 2px solid var(--adnd-toast-border-gold);
+    border-radius: var(--adnd-toast-radius);
+    box-shadow:
+            0 6px 18px rgba(20, 12, 5, 0.45),
+            inset 0 0 0 1px rgba(255, 248, 231, 0.75),
+            inset 0 0 14px rgba(140, 109, 63, 0.18);
+    animation: adndToastSlideIn 0.25s ease-out;
+}
+
+/* Filete interior ornamental */
+.adnd-toast::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border: 1px solid rgba(140, 109, 63, 0.45);
+    border-radius: calc(max(0px, var(--adnd-toast-radius) - 1px));
+    pointer-events: none;
+}
+
+.adnd-toast__icon {
+    flex-shrink: 0;
+    width: 1.55rem;
+    height: 1.55rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    border-radius: 2px;
+    margin-top: 0.1rem;
+    color: var(--adnd-toast-border-gold);
+    background-color: rgba(140, 109, 63, 0.12);
+    border: 1px solid currentColor;
+}
+
+.adnd-toast__body {
+    flex: 1;
+    min-width: 0;
+}
+
+.adnd-toast__title {
+    display: block;
+    font-weight: 700;
+    font-size: 0.92rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+    color: var(--adnd-toast-ink);
+}
+
+.adnd-toast__message {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--adnd-toast-ink-muted);
+}
+
+.adnd-toast__close {
+    flex-shrink: 0;
+    background: transparent;
+    border: none;
+    color: #5c4326;
+    font-family: Georgia, serif;
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0.1rem 0.25rem;
+    opacity: 0.75;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.adnd-toast__close:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+/* ==========================================================================
+   Variante: OK / Éxito (Verde Bosque / Esmeralda Antiguo)
+   ========================================================================== */
+.adnd-toast--ok,
+.adnd-toast--success {
+    border-color: var(--adnd-toast-ok);
+    background: linear-gradient(145deg, rgb(238, 242, 239) 0%, rgb(220, 227, 222) 100%);
+    box-shadow:
+            0 6px 18px rgba(18, 36, 22, 0.4),
+            inset 0 0 0 1px rgba(255, 255, 255, 0.7),
+            inset 0 0 14px rgba(47, 93, 58, 0.16);
+}
+
+.adnd-toast--ok::before,
+.adnd-toast--success::before {
+    border-color: rgba(47, 93, 58, 0.4);
+}
+
+.adnd-toast--ok .adnd-toast__icon,
+.adnd-toast--success .adnd-toast__icon {
+    color: var(--adnd-toast-ok);
+    background-color: rgba(47, 93, 58, 0.12);
+}
+
+.adnd-toast--ok .adnd-toast__title,
+.adnd-toast--success .adnd-toast__title,
+.adnd-toast--ok .adnd-toast__progress,
+.adnd-toast--success .adnd-toast__progress {
+    color: var(--adnd-toast-ok);
+}
+
+/* ==========================================================================
+   Variante: INFO (Azul Cobalto / Tinta Arcana)
+   ========================================================================== */
+.adnd-toast--info {
+    border-color: var(--adnd-toast-info);
+    background: linear-gradient(145deg, rgb(237, 241, 244) 0%, rgb(218, 225, 232) 100%);
+    box-shadow:
+            0 6px 18px rgba(15, 31, 52, 0.4),
+            inset 0 0 0 1px rgba(255, 255, 255, 0.75),
+            inset 0 0 14px rgba(36, 76, 122, 0.16);
+}
+
+.adnd-toast--info::before {
+    border-color: rgba(36, 76, 122, 0.4);
+}
+
+.adnd-toast--info .adnd-toast__icon {
+    color: var(--adnd-toast-info);
+    background-color: rgba(36, 76, 122, 0.12);
+}
+
+.adnd-toast--info .adnd-toast__title,
+.adnd-toast--info .adnd-toast__progress {
+    color: var(--adnd-toast-info);
+}
+
+/* ==========================================================================
+   Variante: ERROR (Carmesí / Lacre de Sangre)
+   ========================================================================== */
+.adnd-toast--error,
+.adnd-toast--danger {
+    border-color: var(--adnd-toast-error);
+    background: linear-gradient(145deg, rgb(245, 237, 237) 0%, rgb(233, 217, 217) 100%);
+    box-shadow:
+            0 6px 18px rgba(48, 10, 10, 0.45),
+            inset 0 0 0 1px rgba(255, 245, 243, 0.75),
+            inset 0 0 14px rgba(125, 29, 29, 0.18);
+}
+
+.adnd-toast--error::before,
+.adnd-toast--danger::before {
+    border-color: rgba(125, 29, 29, 0.42);
+}
+
+.adnd-toast--error .adnd-toast__icon,
+.adnd-toast--danger .adnd-toast__icon {
+    color: var(--adnd-toast-error);
+    background-color: rgba(125, 29, 29, 0.12);
+}
+
+.adnd-toast--error .adnd-toast__title,
+.adnd-toast--danger .adnd-toast__title,
+.adnd-toast--error .adnd-toast__progress,
+.adnd-toast--danger .adnd-toast__progress {
+    color: var(--adnd-toast-error);
+}
+
+/* ==========================================================================
+   Barra de progreso opcional de autocierre
+   ========================================================================== */
+.adnd-toast__progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    background-color: currentColor;
+    color: var(--adnd-toast-border-gold);
+    opacity: 0.45;
+    transform-origin: left center;
+}
+
+@keyframes adndToastSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes adndToastShrink {
+    from {
+        transform: scaleX(1);
+    }
+    to {
+        transform: scaleX(0);
+    }
+}
