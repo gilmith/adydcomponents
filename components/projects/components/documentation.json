@@ -308,17 +308,30 @@
         },
         {
             "name": "AuthService",
-            "id": "interface-AuthService-6044de71960ffa55afd321b6f6d8d15329339d10491a651b2e689fc3e3d32d4338a00d7ced8543dd1b61034e98ac8e3a6548dbe8a8ca1980c5087aff2b09c20e",
+            "id": "interface-AuthService-5b8121282897bfaf69f6d0ff93398c5309794132f4d94efa16434650077034a9af0f15e907abd124452978521d24b953c15ab8b5194a6f6fdbe2ba90242a9b72",
             "file": "projects/components/src/lib/services/auth-service.ts",
             "deprecated": false,
             "deprecationMessage": "",
             "type": "interface",
-            "sourceCode": "import {InjectionToken} from \"@angular/core\";\n\nexport interface AuthService {\n\n    hasPermission(permission: string[]): boolean;\n    logout(): void;\n    getUser(): string;\n}\n\nexport const AUTH_SERVICE: InjectionToken<AuthService> = new InjectionToken('AUTH_SERVICE');\n",
+            "sourceCode": "import {InjectionToken} from \"@angular/core\";\n\nexport interface AuthService {\n\n    hasPermission(permission: string[]): boolean;\n    logout(): void;\n    getUser(): string;\n    getRole(): string;\n}\n\nexport const AUTH_SERVICE: InjectionToken<AuthService> = new InjectionToken('AUTH_SERVICE');\n",
             "displayName": "AuthService",
             "properties": [],
             "indexSignatures": [],
             "kind": 174,
             "methods": [
+                {
+                    "name": "getRole",
+                    "coverageIgnore": false,
+                    "args": [],
+                    "optional": false,
+                    "returnType": "string",
+                    "typeParameters": [],
+                    "line": 8,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": ""
+                },
                 {
                     "name": "getUser",
                     "coverageIgnore": false,
@@ -3332,7 +3345,7 @@
         },
         {
             "name": "AdydNavbar",
-            "id": "component-AdydNavbar-d00089c840238ed1dc858447e860827f16c22c4cf78ee833bff7d36c4e159df619ea18cdd42b7b5b30499d8cc21cb7a8f5409e60bd334a19e0a7574c3aa8c00f",
+            "id": "component-AdydNavbar-337a9bc39c127c1948b693abb4ce4717ff00e66b998b4b7bb623d6cf7469d0eafac6f31585d1af9376c1dd5a083a457461ab679947adc6dfb583fba782fc90b7",
             "file": "projects/components/src/lib/adyd-navbar/adyd-navbar.ts",
             "changeDetection": "ChangeDetectionStrategy.OnPush",
             "encapsulation": [],
@@ -3438,6 +3451,22 @@
                     "modifierKind": [
                         125
                     ]
+                },
+                {
+                    "name": "role",
+                    "coverageIgnore": false,
+                    "defaultValue": "signal<string>(\"User\")",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 23,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        123
+                    ]
                 }
             ],
             "methodsClass": [],
@@ -3458,7 +3487,7 @@
             "description": "",
             "rawdescription": "\n",
             "type": "component",
-            "sourceCode": "import {Component, inject, Inject, input, signal} from '@angular/core';\nimport {AdydMenu} from \"../adyd-menu/adyd-menu\";\nimport {MenuItem} from \"../model/menu-item\";\nimport {AUTH_SERVICE, AuthService} from \"../services/auth-service\";\nimport {AdydSidePanel} from \"../adyd-side-panel/adyd-side-panel\";\nimport {AdydLi} from \"../model/adyd-li\";\n\n@Component({\n    imports: [\n        AdydMenu,\n        AdydSidePanel\n    ],\n  selector: 'adyd-navbar',\n  styleUrl: './adyd-navbar.css',\n  templateUrl: './adyd-navbar.html',\n})\nexport class AdydNavbar {\n    public  menuElements = input<MenuItem[]>([]);\n    public  menuName = signal<string>(\"User\");\n    public  logout = input<boolean>(false);\n    public listItems = input<AdydLi[]>([]);\n    private readonly authService = inject(AUTH_SERVICE);\n    constructor(\n    ) {\n       this.menuName.set(this.authService.getUser())\n    }\n\n\n}\n",
+            "sourceCode": "import {Component, inject, Inject, input, signal} from '@angular/core';\nimport {AdydMenu} from \"../adyd-menu/adyd-menu\";\nimport {MenuItem} from \"../model/menu-item\";\nimport {AUTH_SERVICE, AuthService} from \"../services/auth-service\";\nimport {AdydSidePanel} from \"../adyd-side-panel/adyd-side-panel\";\nimport {AdydLi} from \"../model/adyd-li\";\n\n@Component({\n    imports: [\n        AdydMenu,\n        AdydSidePanel\n    ],\n  selector: 'adyd-navbar',\n  styleUrl: './adyd-navbar.css',\n  templateUrl: './adyd-navbar.html',\n})\nexport class AdydNavbar {\n    public  menuElements = input<MenuItem[]>([]);\n    public  menuName = signal<string>(\"User\");\n    public  logout = input<boolean>(false);\n    public listItems = input<AdydLi[]>([]);\n    private readonly authService = inject(AUTH_SERVICE);\n    private role = signal<string>(\"User\");\n    constructor(\n    ) {\n       this.menuName.set(this.authService.getUser());\n       this.role.set(this.authService.getRole());\n    }\n\n\n}\n",
             "styleUrl": "./adyd-navbar.css",
             "assetsDirs": [],
             "styleUrlsData": [
@@ -3474,7 +3503,7 @@
                 "deprecated": false,
                 "deprecationMessage": "",
                 "args": [],
-                "line": 22,
+                "line": 23,
                 "rawdescription": "\n"
             },
             "extends": [],
@@ -3491,11 +3520,11 @@
                     }
                 ]
             },
-            "templateData": "<nav class=\"navbar\">\n    <div class=\"container-fluid\">\n        <button type=\"button\" class=\"btn-solid theme-primary\" commandfor=\"invokerDrawer\" command=\"show-modal\">\n            <i class=\"bi bi-list\"></i>\n        </button>\n        <a class=\"navbar-brand\" href=\"#\">Advanced Dungeons and Dragons</a>\n        <ul class=\"navbar-nav\">\n            <li class=\"nav-item\">\n                <adyd-menu\n                        [menuElements]=\"menuElements()\"\n                        [menuName]=\"menuName()\"\n                        [logout]=\"true\"\n                        align=\"end\"/>\n            </li>\n        </ul>\n    </div>\n</nav>\n\n\n<dialog class=\"drawer drawer-start\" tabindex=\"-1\" id=\"invokerDrawer\" aria-labelledby=\"invokerDrawerLabel\">\n    <div class=\"drawer-header\">\n        <h5 class=\"drawer-title\" id=\"invokerDrawerLabel\">Invoker Commands</h5>\n        <button type=\"button\" class=\"btn-close\" commandfor=\"invokerDrawer\" command=\"close\" aria-label=\"Close\"></button>\n    </div>\n    <div class=\"drawer-body\">\n        <adyd-side-panel [listItems]=\"this.listItems()\"></adyd-side-panel>\n    </div>\n</dialog>"
+            "templateData": "<nav class=\"navbar\">\n    <div class=\"container-fluid\">\n        <button type=\"button\" class=\"btn-solid theme-primary\" commandfor=\"invokerDrawer\"\n                data-bs-toggle=\"drawer\"\n                data-bs-target=\"#invokerDrawer\"\n                command=\"show-modal\">\n            <i class=\"bi bi-list\"></i>\n        </button>\n        <a class=\"navbar-brand\" href=\"#\">Advanced Dungeons and Dragons</a>\n        <ul class=\"navbar-nav\">\n            <li class=\"nav-item\">\n                <adyd-menu\n                        [menuElements]=\"menuElements()\"\n                        [menuName]=\"menuName()\"\n                        [logout]=\"true\"\n                        align=\"end\"/>\n            </li>\n        </ul>\n    </div>\n</nav>\n\n\n<dialog class=\"drawer drawer-start\" data-bs-scroll=\"true\" tabindex=\"-1\" id=\"invokerDrawer\" aria-labelledby=\"invokerDrawerLabel\">\n    <div class=\"drawer-header\">\n        <h5 class=\"drawer-title\" id=\"invokerDrawerLabel\">AD&D {{this.role}} main menu</h5>\n        <button type=\"button\" class=\"btn-close\" commandfor=\"invokerDrawer\" command=\"close\" aria-label=\"Close\"></button>\n    </div>\n    <div class=\"drawer-body\">\n        <adyd-side-panel [listItems]=\"this.listItems()\"></adyd-side-panel>\n    </div>\n</dialog>"
         },
         {
             "name": "AdydNavBarCustom",
-            "id": "component-AdydNavBarCustom-25e78165c262e74d95f20a86f5fe3d14cce3af2857a1b1c40144f8f7305bf5ff8828a3b65dafd4525fe3207a3e48b2b103aaeaf50e4d2e6783685c347e814958",
+            "id": "component-AdydNavBarCustom-95fcd95c7d712b2b992d077e1e02ee170317760714bde8268869abc0ae486eec94f87fa92f7e675ababb8112e6e42f60820b6be24b6acc47d367ad7af604cadf",
             "file": "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.ts",
             "changeDetection": "ChangeDetectionStrategy.OnPush",
             "encapsulation": [],
@@ -3599,46 +3628,7 @@
                 }
             ],
             "propertiesClass": [],
-            "methodsClass": [
-                {
-                    "name": "onSelectFieldChange",
-                    "coverageIgnore": false,
-                    "args": [
-                        {
-                            "name": "event",
-                            "type": "FormlyValueChangeEvent",
-                            "optional": false,
-                            "dotDotDotToken": false,
-                            "deprecated": false,
-                            "deprecationMessage": ""
-                        }
-                    ],
-                    "optional": false,
-                    "returnType": "void",
-                    "typeParameters": [],
-                    "line": 29,
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "rawdescription": "\nReemite solo los cambios de valor reales (no el evento de construcción).",
-                    "description": "<p>Reemite solo los cambios de valor reales (no el evento de construcción).</p>\n",
-                    "modifierKind": [
-                        124
-                    ],
-                    "jsdoctags": [
-                        {
-                            "name": "event",
-                            "type": "FormlyValueChangeEvent",
-                            "optional": false,
-                            "dotDotDotToken": false,
-                            "deprecated": false,
-                            "deprecationMessage": "",
-                            "tagName": {
-                                "text": "param"
-                            }
-                        }
-                    ]
-                }
-            ],
+            "methodsClass": [],
             "coverageIgnore": false,
             "deprecated": false,
             "deprecationMessage": "",
@@ -3654,7 +3644,7 @@
             "description": "",
             "rawdescription": "\n",
             "type": "component",
-            "sourceCode": "import {Component, input, output} from '@angular/core';\nimport {FormlyFieldConfig, FormlyModule, FormlyValueChangeEvent} from \"@ngx-formly/core\";\nimport {NavBarButton} from \"../model/nav-bar-button\";\n\n@Component({\n  imports: [\n    FormlyModule\n  ],\n  selector: 'adyd-nav-bar-custom',\n  styleUrl: './adyd-nav-bar-custom.css',\n  templateUrl: './adyd-nav-bar-custom.html',\n})\nexport class AdydNavBarCustom<T extends Record<string, any> = Record<string, any>>  {\n\n  /** Selects Formly de la barra. */\n  public selectArray = input<FormlyFieldConfig[]>();\n  /** Modelo que comparten los selects. */\n  public selectModel = input<T>();\n  /** Botones nativos de la barra (no son campos Formly). */\n  public buttonArray = input<NavBarButton[]>();\n  /** Emite el botón pulsado completo; distingue por `action`. */\n  public buttonClick = output<NavBarButton>();\n  /** Emite qué select cambió (`key`) y su nuevo valor. */\n  public selectChange = output<{ key: FormlyFieldConfig['key']; value: unknown }>();\n\n  constructor() {}\n\n  /** Reemite solo los cambios de valor reales (no el evento de construcción). */\n  protected onSelectFieldChange(event: FormlyValueChangeEvent): void {\n    if (event.type !== 'valueChanges') {\n      return;\n    }\n    this.selectChange.emit({key: event.field.key, value: event.value});\n  }\n\n\n}\n",
+            "sourceCode": "import {Component, input, output} from '@angular/core';\nimport {FormlyFieldConfig, FormlyModule, FormlyValueChangeEvent} from \"@ngx-formly/core\";\nimport {NavBarButton} from \"../model/nav-bar-button\";\n\n@Component({\n  imports: [\n    FormlyModule\n  ],\n  selector: 'adyd-nav-bar-custom',\n  styleUrl: './adyd-nav-bar-custom.css',\n  templateUrl: './adyd-nav-bar-custom.html',\n})\nexport class AdydNavBarCustom<T extends Record<string, any> = Record<string, any>>  {\n\n  /** Selects Formly de la barra. */\n  public selectArray = input<FormlyFieldConfig[]>();\n  /** Modelo que comparten los selects. */\n  public selectModel = input<T>();\n  /** Botones nativos de la barra (no son campos Formly). */\n  public buttonArray = input<NavBarButton[]>();\n  /** Emite el botón pulsado completo; distingue por `action`. */\n  public buttonClick = output<NavBarButton>();\n  /** Emite qué select cambió (`key`) y su nuevo valor. */\n  public selectChange = output<{ key: FormlyFieldConfig['key']; value: unknown }>();\n\n  constructor() {}\n\n\n\n}\n",
             "styleUrl": "./adyd-nav-bar-custom.css",
             "assetsDirs": [],
             "styleUrlsData": [
@@ -3683,7 +3673,7 @@
                     }
                 ]
             },
-            "templateData": "<div class=\"container\">\n    <div class=\"row\">\n        @for (select of selectArray(); track $index) {\n            <div class=\"col-auto\">\n                <formly-form\n                        [fields]=\"[select]\"\n                        [model]=\"selectModel()\"\n                        (fieldChange)=\"onSelectFieldChange($event)\">\n                </formly-form>\n            </div>\n        }\n        @for (button of buttonArray(); track $index) {\n            <div class=\"col-auto\">\n                <button\n                        type=\"button\"\n                        [class]=\"'btn btn-' + (button.variant ?? 'primary')\"\n                        [disabled]=\"button.disabled ?? false\"\n                        (click)=\"buttonClick.emit(button)\">\n                    @if (button.icon) {\n                        <i [class]=\"button.icon + ' me-1'\"></i>\n                    }\n                    {{ button.label }}\n                </button>\n            </div>\n        }\n    </div>\n</div>\n"
+            "templateData": "<div class=\"container\">\n    <div class=\"row\">\n        @for (select of selectArray(); track $index) {\n            <div class=\"col-auto\">\n                <formly-form\n                        [fields]=\"[select]\"\n                        [model]=\"selectModel()\"\n                        >\n                </formly-form>\n            </div>\n        }\n        @for (button of buttonArray(); track $index) {\n            <div class=\"col-auto\">\n                <button\n                        type=\"button\"\n                        [class]=\"'btn btn-' + (button.variant ?? 'primary')\"\n                        [disabled]=\"button.disabled ?? false\"\n                        (click)=\"buttonClick.emit(button)\">\n                    @if (button.icon) {\n                        <i [class]=\"button.icon + ' me-1'\"></i>\n                    }\n                    {{ button.label }}\n                </button>\n            </div>\n        }\n    </div>\n</div>\n"
         },
         {
             "name": "AdydNavTab",
@@ -5175,7 +5165,7 @@
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "unknown",
-                "defaultValue": "(role: string): AuthService => ({\n  hasPermission: (permissions: string[]) => permissions.includes(role),\n  logout: () => console.log('logout called'),\n  getUser: () => 'Test User',\n})"
+                "defaultValue": "(role: string): AuthService => ({\n  hasPermission: (permissions: string[]) => permissions.includes(role),\n  logout: () => console.log('logout called'),\n  getUser: () => 'Test User',\n  getRole: () => 'Test Role',\n})"
             },
             {
                 "name": "createMockAuth",
@@ -5186,7 +5176,7 @@
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "unknown",
-                "defaultValue": "(role: string): AuthService => ({\n  hasPermission: (permissions: string[]) => permissions.includes(role),\n  logout: () => console.log('logout called'),\n  getUser: () => 'Test User',\n})"
+                "defaultValue": "(role: string): AuthService => ({\n  hasPermission: (permissions: string[]) => permissions.includes(role),\n  logout: () => console.log('logout called'),\n  getUser: () => 'Test User',\n  getRole: () => 'Test Role',\n})"
             },
             {
                 "name": "createMockAuth",
@@ -5197,7 +5187,7 @@
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "unknown",
-                "defaultValue": "(role: string): AuthService => ({\n  hasPermission: (permissions: string[]) => permissions.includes(role),\n  logout: () => console.log('logout called'),\n  getUser: () => 'Test User',\n})"
+                "defaultValue": "(role: string): AuthService => ({\n  hasPermission: (permissions: string[]) => permissions.includes(role),\n  logout: () => console.log('logout called'),\n  getUser: () => 'Test User',\n  getRole: () => 'role'\n})"
             },
             {
                 "name": "createMockAuth",
@@ -5208,7 +5198,7 @@
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "unknown",
-                "defaultValue": "(role: string): AuthService => ({\n  hasPermission: (permissions: string[]) => permissions.includes(role),\n  logout: () => console.log('logout called'),\n  getUser: () => 'Test User',\n})"
+                "defaultValue": "(role: string): AuthService => ({\n  hasPermission: (permissions: string[]) => permissions.includes(role),\n  logout: () => console.log('logout called'),\n  getUser: () => 'Test User',\n  getRole: () => 'Test Role',\n})"
             },
             {
                 "name": "D20",
@@ -5555,6 +5545,17 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-img-editable/adyd-img-editable.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Meta<AdydImgEditable>",
+                "defaultValue": "{\n  title: 'Átomos/AdydImgEditable',\n  component: AdydImgEditable,\n  tags: ['autodocs'],\n  args: {\n    imageUrl: 'https://placehold.co/600x400',\n    title: 'Imagen de ejemplo',\n  },\n  argTypes: {\n    showButtons: {\n      control: 'boolean',\n      description: 'Muestra el botón de edición sobre la imagen',\n    },\n    imageUrl: {\n      control: 'text',\n      description: 'URL de la imagen que se muestra',\n    },\n    title: {\n      control: 'text',\n      description: 'Texto alternativo de la imagen',\n    },\n    fieldName: {\n      control: 'text',\n      description: 'Nombre del campo con el que se enviará el fichero',\n    },\n  },\n}"
+            },
+            {
+                "name": "meta",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
                 "file": "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
@@ -5572,17 +5573,6 @@
                 "deprecationMessage": "",
                 "type": "Meta<AdydNavBarCustom>",
                 "defaultValue": "{\n  title: 'Moléculas/AdydNavBarCustom',\n  component: AdydNavBarCustom,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      imports: [FormlyModule.forRoot(), FormlyBootstrapModule],\n    }),\n  ],\n  args: { selectArray: selectFields, selectModel: {}, buttonArray: buttons },\n}"
-            },
-            {
-                "name": "meta",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-img-editable/adyd-img-editable.stories.ts",
-                "coverageIgnore": false,
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Meta<AdydImgEditable>",
-                "defaultValue": "{\n  title: 'Átomos/AdydImgEditable',\n  component: AdydImgEditable,\n  tags: ['autodocs'],\n  args: {\n    imageUrl: 'https://placehold.co/600x400',\n    title: 'Imagen de ejemplo',\n  },\n  argTypes: {\n    showButtons: {\n      control: 'boolean',\n      description: 'Muestra el botón de edición sobre la imagen',\n    },\n    imageUrl: {\n      control: 'text',\n      description: 'URL de la imagen que se muestra',\n    },\n    title: {\n      control: 'text',\n      description: 'Texto alternativo de la imagen',\n    },\n    fieldName: {\n      control: 'text',\n      description: 'Nombre del campo con el que se enviará el fichero',\n    },\n  },\n}"
             },
             {
                 "name": "meta",
@@ -6089,6 +6079,19 @@
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
                 "coverageIgnore": false,
+                "rawtype": "StoryObj<AdydImgEditable>",
+                "file": "projects/components/src/lib/adyd-img-editable/adyd-img-editable.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "rawdescription": "",
+                "description": "",
+                "kind": 184
+            },
+            {
+                "name": "Story",
+                "ctype": "miscellaneous",
+                "subtype": "typealias",
+                "coverageIgnore": false,
                 "rawtype": "StoryObj<AdydMenu>",
                 "file": "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts",
                 "deprecated": false,
@@ -6104,19 +6107,6 @@
                 "coverageIgnore": false,
                 "rawtype": "StoryObj<AdydNavBarCustom>",
                 "file": "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts",
-                "deprecated": false,
-                "deprecationMessage": "",
-                "rawdescription": "",
-                "description": "",
-                "kind": 184
-            },
-            {
-                "name": "Story",
-                "ctype": "miscellaneous",
-                "subtype": "typealias",
-                "coverageIgnore": false,
-                "rawtype": "StoryObj<AdydImgEditable>",
-                "file": "projects/components/src/lib/adyd-img-editable/adyd-img-editable.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "rawdescription": "",
@@ -6270,7 +6260,7 @@
                     "deprecated": false,
                     "deprecationMessage": "",
                     "type": "unknown",
-                    "defaultValue": "(role: string): AuthService => ({\n  hasPermission: (permissions: string[]) => permissions.includes(role),\n  logout: () => console.log('logout called'),\n  getUser: () => 'Test User',\n})"
+                    "defaultValue": "(role: string): AuthService => ({\n  hasPermission: (permissions: string[]) => permissions.includes(role),\n  logout: () => console.log('logout called'),\n  getUser: () => 'Test User',\n  getRole: () => 'Test Role',\n})"
                 },
                 {
                     "name": "Default",
@@ -6327,7 +6317,7 @@
                     "deprecated": false,
                     "deprecationMessage": "",
                     "type": "unknown",
-                    "defaultValue": "(role: string): AuthService => ({\n  hasPermission: (permissions: string[]) => permissions.includes(role),\n  logout: () => console.log('logout called'),\n  getUser: () => 'Test User',\n})"
+                    "defaultValue": "(role: string): AuthService => ({\n  hasPermission: (permissions: string[]) => permissions.includes(role),\n  logout: () => console.log('logout called'),\n  getUser: () => 'Test User',\n  getRole: () => 'role'\n})"
                 },
                 {
                     "name": "meta",
@@ -6857,7 +6847,7 @@
                     "deprecated": false,
                     "deprecationMessage": "",
                     "type": "unknown",
-                    "defaultValue": "(role: string): AuthService => ({\n  hasPermission: (permissions: string[]) => permissions.includes(role),\n  logout: () => console.log('logout called'),\n  getUser: () => 'Test User',\n})"
+                    "defaultValue": "(role: string): AuthService => ({\n  hasPermission: (permissions: string[]) => permissions.includes(role),\n  logout: () => console.log('logout called'),\n  getUser: () => 'Test User',\n  getRole: () => 'Test Role',\n})"
                 },
                 {
                     "name": "menuItems",
@@ -6925,7 +6915,7 @@
                     "deprecated": false,
                     "deprecationMessage": "",
                     "type": "unknown",
-                    "defaultValue": "(role: string): AuthService => ({\n  hasPermission: (permissions: string[]) => permissions.includes(role),\n  logout: () => console.log('logout called'),\n  getUser: () => 'Test User',\n})"
+                    "defaultValue": "(role: string): AuthService => ({\n  hasPermission: (permissions: string[]) => permissions.includes(role),\n  logout: () => console.log('logout called'),\n  getUser: () => 'Test User',\n  getRole: () => 'Test Role',\n})"
                 },
                 {
                     "name": "meta",
@@ -7429,6 +7419,21 @@
                     "kind": 184
                 }
             ],
+            "projects/components/src/lib/adyd-img-editable/adyd-img-editable.stories.ts": [
+                {
+                    "name": "Story",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "coverageIgnore": false,
+                    "rawtype": "StoryObj<AdydImgEditable>",
+                    "file": "projects/components/src/lib/adyd-img-editable/adyd-img-editable.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "",
+                    "description": "",
+                    "kind": 184
+                }
+            ],
             "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts": [
                 {
                     "name": "Story",
@@ -7452,21 +7457,6 @@
                     "coverageIgnore": false,
                     "rawtype": "StoryObj<AdydNavBarCustom>",
                     "file": "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "rawdescription": "",
-                    "description": "",
-                    "kind": 184
-                }
-            ],
-            "projects/components/src/lib/adyd-img-editable/adyd-img-editable.stories.ts": [
-                {
-                    "name": "Story",
-                    "ctype": "miscellaneous",
-                    "subtype": "typealias",
-                    "coverageIgnore": false,
-                    "rawtype": "StoryObj<AdydImgEditable>",
-                    "file": "projects/components/src/lib/adyd-img-editable/adyd-img-editable.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "",
@@ -8113,8 +8103,8 @@
                 "type": "component",
                 "linktype": "component",
                 "name": "AdydNavBarCustom",
-                "coveragePercent": 75,
-                "coverageCount": "6/8",
+                "coveragePercent": 71,
+                "coverageCount": "5/7",
                 "status": "good"
             },
             {
@@ -8231,7 +8221,7 @@
                 "linktype": "component",
                 "name": "AdydNavbar",
                 "coveragePercent": 0,
-                "coverageCount": "0/7",
+                "coverageCount": "0/8",
                 "status": "low"
             },
             {
@@ -8752,7 +8742,7 @@
                 "linktype": "interface",
                 "name": "AuthService",
                 "coveragePercent": 0,
-                "coverageCount": "0/4",
+                "coverageCount": "0/5",
                 "status": "low"
             },
             {

@@ -6,6 +6,7 @@ const createMockAuth = (role: string): AuthService => ({
   hasPermission: (permissions: string[]) => permissions.includes(role),
   logout: () => console.log('logout called'),
   getUser: () => 'Test User',
+  getRole: () => 'Test Role',
 });
 
 const meta: Meta = {
