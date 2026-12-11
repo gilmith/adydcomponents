@@ -944,3 +944,26 @@ textarea {
 .adyd-carousel__track > adyd-card {
     margin-top: 14px;
 }
+
+/* Formly: label encima del select.
+   La clase se añade en el JSON de Formly con className: 'adnd-select-top'
+   (se aplica al host <formly-field>). La plantilla por defecto de
+   @ngx-formly/bootstrap ya pinta el label antes del control; estas reglas
+   fijan el apilado vertical y los anchos también con plantillas propias.
+   Nota: en CSS global no hay encapsulación, ::ng-deep sería un selector
+   inválido y el navegador descartaría la regla. */
+.adnd-select-top formly-wrapper-form-field > div {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+}
+
+.adnd-select-top .form-label {
+    width: 100%;
+    margin-bottom: 0;
+}
+
+.adnd-select-top select {
+    width: 100%;
+}

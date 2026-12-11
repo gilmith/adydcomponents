@@ -1,0 +1,12 @@
+<div class="adnd-toast-container adnd-toast-container--bottom-right">
+    @if (!this.hidden()) {
+        <!-- La clase 'show' es obligatoria en Bootstrap 6: sin ella .toast es display:none + opacity:0 -->
+        <div class="toast adnd-toast show" [ngClass]="this.getType()" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="adnd-toast__body">
+                <span class="adnd-toast__title">{{this.title()}}</span>
+                <p class="adnd-toast__message">{{this.message()}}</p>
+            </div>
+            <button type="button" class="adnd-toast__close" aria-label="Cerrar" data-bs-dismiss="toast" (click)="this.onClose()">×</button>
+        </div>
+    }
+</div>
