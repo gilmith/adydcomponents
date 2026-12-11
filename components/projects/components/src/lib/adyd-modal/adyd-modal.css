@@ -1,0 +1,143 @@
+.adyd-dialog {
+    width: min(92vw, 44rem);
+    max-height: 85vh;
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    color: var(--adyd-ink-primary);
+    background: linear-gradient(180deg, var(--adyd-bg-parchment) 0%, var(--adyd-bg-parchment-dark) 100%);
+    border: 2px solid var(--adyd-border-outer);
+    border-radius: 6px;
+    box-shadow:
+            inset 0 0 0 2px var(--adyd-border-inner),
+            inset 0 0 24px rgba(74, 46, 16, 0.22),
+            0 18px 45px rgba(0, 0, 0, 0.72);
+    font-family: Georgia, 'Times New Roman', serif;
+}
+
+.adyd-dialog:not([open]) {
+    display: none;
+}
+
+.adyd-dialog::backdrop {
+    background: rgba(14, 9, 5, 0.75);
+    backdrop-filter: blur(2px);
+}
+
+.adyd-dialog__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 1.25rem;
+    background: linear-gradient(90deg, #1f140d 0%, var(--adyd-bg-header) 50%, #1f140d 100%);
+    border-bottom: 2px solid var(--adyd-border-inner);
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    color: var(--adyd-ink-on-dark);
+}
+
+.adyd-dialog__title {
+    margin: 0;
+    font-size: 1.12rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+.adyd-dialog__body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 1.25rem;
+    line-height: 1.5;
+}
+
+.adyd-dialog__body::-webkit-scrollbar,
+.adyd-log::-webkit-scrollbar {
+    width: 8px;
+}
+
+.adyd-dialog__body::-webkit-scrollbar-track {
+    background: rgba(122, 84, 36, 0.12);
+}
+
+.adyd-dialog__body::-webkit-scrollbar-thumb {
+    background: var(--adyd-border-outer);
+    border-radius: 4px;
+    border: 1px solid var(--adyd-border-inner);
+}
+
+.adyd-dialog__footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.8rem 1.25rem;
+    background: rgba(122, 84, 36, 0.12);
+    border-top: 1px solid rgba(122, 84, 36, 0.35);
+}
+
+.adyd-dialog__btn {
+    padding: 0.48rem 1.15rem;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--adyd-ink-on-dark);
+    background: linear-gradient(180deg, #4b3221 0%, #2c1c12 100%);
+    border: 1px solid var(--adyd-border-inner);
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+}
+
+.adyd-dialog__btn:hover {
+    background: linear-gradient(180deg, #5e3f29 0%, #382417 100%);
+    border-color: var(--adyd-accent-gold-hover);
+}
+
+.adyd-dialog__btn:active {
+    transform: translateY(1px);
+}
+
+.adyd-dialog__btn:focus-visible {
+    outline: 2px solid var(--adyd-accent-gold-hover);
+    outline-offset: 2px;
+}
+
+/* Botón de cierre (✕) del modal */
+.adyd-dialog__close {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    margin: 0;
+    padding: 0;
+    color: #ffffff;
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.adyd-dialog__close::before {
+    content: '\2715';
+    font-size: 1rem;
+    line-height: 1;
+}
+
+.adyd-dialog__close:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.adyd-dialog__close:focus-visible {
+    outline: 2px solid var(--adyd-accent-gold-hover);
+    outline-offset: 2px;
+}

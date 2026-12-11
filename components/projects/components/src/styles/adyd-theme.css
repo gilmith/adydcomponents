@@ -9,6 +9,16 @@
 :root {
     --adnd-font: 'Cinzel', Georgia, serif;
     --adnd-font-body: 'Crimson Text', Georgia, serif;
+    --adyd-bg-parchment: #f4ebd2;
+    --adyd-bg-parchment-dark: #e6d5ad;
+    --adyd-bg-header: #2b1d14;
+    --adyd-ink-primary: #24170e;
+    --adyd-ink-muted: #5c4632;
+    --adyd-ink-on-dark: #f7eed6;
+    --adyd-border-outer: #7a5424;
+    --adyd-border-inner: #c59b48;
+    --adyd-accent-gold: #b88933;
+    --adyd-accent-gold-hover: #cfa046;
 }
 
 /* Bootstrap 6 consume esta variable en body, formularios, botones, etc.

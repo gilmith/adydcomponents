@@ -1,0 +1,9 @@
+<dialog #dialogEl class="adyd-dialog" [id]="dialogId()" [attr.aria-labelledby]="titleId()" (click)="onBackdropClick($event)">
+    <div class="adyd-dialog__header">
+        <h1 class="adyd-dialog__title" [id]="titleId()">{{ title() }}</h1>
+        <button type="button" class="adyd-dialog__close" aria-label="Cerrar" (click)="close()"></button>
+    </div>
+    <div class="adyd-dialog__body">
+        <ng-container #bodyHost />
+    </div>
+</dialog>
