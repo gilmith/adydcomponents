@@ -15,6 +15,7 @@ export * from './lib/adyd-nav-tab/adyd-tab';
 export * from './lib/adyd-navbar/adyd-navbar';
 export * from './lib/adyd-spinner/adyd-spinner';
 export * from './lib/adyd-side-panel/adyd-side-panel';
+export * from './lib/adyd-nav-bar-custom/adyd-nav-bar-custom';
 export * from './lib/components';
 
 // Directives
@@ -31,6 +32,7 @@ export * from './lib/model/item-select';
 export * from './lib/model/menu-item';
 export * from './lib/model/adyd-chip-item';
 export * from './lib/model/adyd-li';
+export * from './lib/model/nav-bar-button';
 
 // Services
 export * from './lib/services/api-applications';

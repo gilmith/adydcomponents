@@ -20,9 +20,11 @@ export class AdydNavbar {
     public  logout = input<boolean>(false);
     public listItems = input<AdydLi[]>([]);
     private readonly authService = inject(AUTH_SERVICE);
+    private role = signal<string>("User");
     constructor(
     ) {
-       this.menuName.set(this.authService.getUser())
+       this.menuName.set(this.authService.getUser());
+       this.role.set(this.authService.getRole());
     }
 
 
