@@ -787,6 +787,24 @@ textarea {
     color: var(--accent-crimson);
 }
 
+/* --- SIDE PANEL (adyd-side-panel): item activo con clases propias del tema,
+   sin la clase genérica 'active' de Bootstrap (.list-group-item.active). --- */
+li.list-group-item.adyd-side-panel__item--active {
+    position: relative;
+    background: color-mix(in srgb, var(--accent-crimson) 10%, var(--bg-surface-alt));
+    color: var(--accent-crimson);
+}
+
+li.list-group-item.adyd-side-panel__item--active::before {
+    content: '◆';
+    position: absolute;
+    top: 50%;
+    left: 1rem;
+    transform: translateY(-50%);
+    font-size: 0.6rem;
+    color: var(--accent-crimson);
+}
+
 /* --- ANIMACIONES DE SPINNERS --- */
 @keyframes adndSpinClockwise {
     0% { transform: rotate(0deg); }

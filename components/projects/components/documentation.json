@@ -3344,6 +3344,299 @@
             "templateData": "<div class=\"adnd-dropdown\" [class.open]=\"isOpen()\">\n    <!-- Botón que alterna la señal local isOpen -->\n    <button class=\"adnd-dropdown-toggle\"\n            type=\"button\"\n            (click)=\"toggleMenu()\"\n            [attr.aria-expanded]=\"isOpen()\"\n            aria-haspopup=\"menu\">\n        <i class=\"bi bi-person-fill\" aria-hidden=\"true\"></i>\n        <span>{{ menuName() }}</span>\n        <i class=\"bi bi-chevron-down\" aria-hidden=\"true\"></i>\n    </button>\n\n    <!-- Menú flotante: la clase .open controla su visibilidad -->\n    <div class=\"adnd-dropdown-menu\"\n         [class.adnd-dropdown-menu-end]=\"align() === 'end'\"\n         role=\"menu\">\n        @for (item of menuElements(); track $index) {\n            <a class=\"adnd-dropdown-item\"\n               role=\"menuitem\"\n               [routerLink]=\"item.link\"\n               (click)=\"close()\">{{ item.text }}</a>\n        }\n        @if (logout()) {\n            <hr class=\"menu-divider my-1\">\n            <button type=\"button\"\n                    class=\"adnd-dropdown-item adnd-dropdown-item--danger\"\n                    role=\"menuitem\"\n                    (click)=\"handleLogout()\">Logout</button>\n        }\n    </div>\n</div>"
         },
         {
+            "name": "AdydModal",
+            "id": "component-AdydModal-2eea8255e98304496d7ed4ea31e027bf9c371d132cf36df46502990b30b8e0134420c871775eedfcbb0621a344df5e9e6970941d829177f0dc37bafec73c3bb7",
+            "file": "projects/components/src/lib/adyd-modal/adyd-modal.ts",
+            "changeDetection": "ChangeDetectionStrategy.OnPush",
+            "encapsulation": [],
+            "entryComponents": [],
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "lib-adyd-modal",
+            "styleUrls": [
+                "./adyd-modal.css"
+            ],
+            "styles": [],
+            "templateUrl": [
+                "./adyd-modal.html"
+            ],
+            "templateVariables": [],
+            "viewProviders": [],
+            "hostDirectives": [],
+            "inputsClass": [
+                {
+                    "name": "dialogId",
+                    "coverageIgnore": false,
+                    "defaultValue": "'adydDialog'",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 20,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        125,
+                        148
+                    ],
+                    "required": false
+                },
+                {
+                    "name": "title",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 19,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        125,
+                        148
+                    ],
+                    "required": true
+                }
+            ],
+            "outputsClass": [
+                {
+                    "name": "closed",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "void",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 21,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        125,
+                        148
+                    ],
+                    "required": false
+                }
+            ],
+            "propertiesClass": [
+                {
+                    "name": "bodyHost",
+                    "coverageIgnore": false,
+                    "defaultValue": "viewChild('bodyHost', {read: ViewContainerRef})",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 24,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        123,
+                        148
+                    ]
+                },
+                {
+                    "name": "contentRef",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "ComponentRef<unknown>",
+                    "indexKey": "",
+                    "optional": true,
+                    "description": "",
+                    "line": 26,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        123
+                    ]
+                },
+                {
+                    "name": "dialogRef",
+                    "coverageIgnore": false,
+                    "defaultValue": "viewChild<ElementRef<HTMLDialogElement>>('dialogEl')",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 23,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        123,
+                        148
+                    ]
+                },
+                {
+                    "name": "titleId",
+                    "coverageIgnore": false,
+                    "defaultValue": "() => {...}",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 28,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        124,
+                        148
+                    ]
+                }
+            ],
+            "methodsClass": [
+                {
+                    "name": "close",
+                    "coverageIgnore": false,
+                    "args": [],
+                    "optional": false,
+                    "returnType": "void",
+                    "typeParameters": [],
+                    "line": 53,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "modifierKind": [
+                        125
+                    ]
+                },
+                {
+                    "name": "onBackdropClick",
+                    "coverageIgnore": false,
+                    "args": [
+                        {
+                            "name": "event",
+                            "type": "MouseEvent",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": ""
+                        }
+                    ],
+                    "optional": false,
+                    "returnType": "void",
+                    "typeParameters": [],
+                    "line": 60,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "modifierKind": [
+                        124
+                    ],
+                    "jsdoctags": [
+                        {
+                            "name": "event",
+                            "type": "MouseEvent",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": "",
+                            "tagName": {
+                                "text": "param"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "openWithComponent",
+                    "coverageIgnore": false,
+                    "args": [
+                        {
+                            "name": "component",
+                            "type": "Type<T>",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": ""
+                        },
+                        {
+                            "name": "inputs",
+                            "type": "Record<string, unknown>",
+                            "optional": true,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": ""
+                        }
+                    ],
+                    "optional": false,
+                    "returnType": "ComponentRef | undefined",
+                    "typeParameters": [
+                        "T"
+                    ],
+                    "line": 30,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "modifierKind": [
+                        125
+                    ],
+                    "jsdoctags": [
+                        {
+                            "name": "component",
+                            "type": "Type<T>",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": "",
+                            "tagName": {
+                                "text": "param"
+                            }
+                        },
+                        {
+                            "name": "inputs",
+                            "type": "Record<string, unknown>",
+                            "optional": true,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": "",
+                            "tagName": {
+                                "text": "param"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "coverageIgnore": false,
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [],
+            "hostListeners": [],
+            "standalone": true,
+            "imports": [],
+            "description": "",
+            "rawdescription": "\n",
+            "type": "component",
+            "sourceCode": "import {\n    Component,\n    ComponentRef,\n    ElementRef,\n    input,\n    inputBinding,\n    output, Type,\n    viewChild,\n    ViewContainerRef\n} from '@angular/core';\n\n@Component({\n    imports: [],\n    selector: 'lib-adyd-modal',\n    styleUrl: './adyd-modal.css',\n    templateUrl: './adyd-modal.html',\n})\nexport class AdydModal {\n    public readonly title = input.required<string>();\n    public readonly dialogId = input<string>('adydDialog');\n    public readonly closed = output<void>();\n\n    private readonly dialogRef = viewChild<ElementRef<HTMLDialogElement>>('dialogEl');\n    private readonly bodyHost = viewChild('bodyHost', {read: ViewContainerRef});\n\n    private contentRef?: ComponentRef<unknown>;\n\n    protected readonly titleId = () => `${this.dialogId()}Label`;\n\n    public openWithComponent<T extends object>(\n        component: Type<T>,\n        inputs?: Record<string, unknown>\n    ): ComponentRef<T> | undefined {\n        const host = this.bodyHost();\n        if (!host) {\n            return undefined;\n        }\n\n        host.clear();\n\n        const bindings = Object.entries(inputs ?? {}).map(([key, value]) =>\n            inputBinding(key, () => value)\n        );\n\n        const ref = host.createComponent(component, {bindings});\n        this.contentRef = ref;\n\n        this.dialogRef()?.nativeElement.showModal();\n        return ref;\n\n    }\n\n    public close(): void {\n        this.dialogRef()?.nativeElement.close();\n        this.contentRef?.destroy();\n        this.contentRef = undefined;\n        this.closed.emit();\n    }\n\n    protected onBackdropClick(event: MouseEvent): void {\n        const dialog = this.dialogRef()?.nativeElement;\n        if (dialog && event.target === dialog) {\n            this.close();\n        }\n    }\n}\n",
+            "styleUrl": "./adyd-modal.css",
+            "assetsDirs": [],
+            "styleUrlsData": [
+                {
+                    "data": ".adyd-dialog {\n    width: min(92vw, 44rem);\n    max-height: 85vh;\n    margin: auto;\n    padding: 0;\n    overflow: hidden;\n    display: flex;\n    flex-direction: column;\n    color: var(--adyd-ink-primary);\n    background: linear-gradient(180deg, var(--adyd-bg-parchment) 0%, var(--adyd-bg-parchment-dark) 100%);\n    border: 2px solid var(--adyd-border-outer);\n    border-radius: 6px;\n    box-shadow:\n            inset 0 0 0 2px var(--adyd-border-inner),\n            inset 0 0 24px rgba(74, 46, 16, 0.22),\n            0 18px 45px rgba(0, 0, 0, 0.72);\n    font-family: Georgia, 'Times New Roman', serif;\n}\n\n.adyd-dialog:not([open]) {\n    display: none;\n}\n\n.adyd-dialog::backdrop {\n    background: rgba(14, 9, 5, 0.75);\n    backdrop-filter: blur(2px);\n}\n\n.adyd-dialog__header {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 1rem;\n    padding: 0.85rem 1.25rem;\n    background: linear-gradient(90deg, #1f140d 0%, var(--adyd-bg-header) 50%, #1f140d 100%);\n    border-bottom: 2px solid var(--adyd-border-inner);\n    color: var(--adyd-ink-on-dark);\n}\n\n.adyd-dialog__title {\n    margin: 0;\n    font-size: 1.12rem;\n    font-weight: 700;\n    letter-spacing: 0.06em;\n    text-transform: uppercase;\n    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);\n}\n\n.adyd-dialog__body {\n    flex: 1 1 auto;\n    overflow-y: auto;\n    padding: 1.25rem;\n    line-height: 1.5;\n}\n\n.adyd-dialog__body::-webkit-scrollbar,\n.adyd-log::-webkit-scrollbar {\n    width: 8px;\n}\n\n.adyd-dialog__body::-webkit-scrollbar-track {\n    background: rgba(122, 84, 36, 0.12);\n}\n\n.adyd-dialog__body::-webkit-scrollbar-thumb {\n    background: var(--adyd-border-outer);\n    border-radius: 4px;\n    border: 1px solid var(--adyd-border-inner);\n}\n\n.adyd-dialog__footer {\n    display: flex;\n    justify-content: flex-end;\n    align-items: center;\n    gap: 0.75rem;\n    padding: 0.8rem 1.25rem;\n    background: rgba(122, 84, 36, 0.12);\n    border-top: 1px solid rgba(122, 84, 36, 0.35);\n}\n\n.adyd-dialog__btn {\n    padding: 0.48rem 1.15rem;\n    font-family: 'Cinzel', Georgia, serif;\n    font-size: 0.85rem;\n    font-weight: 700;\n    letter-spacing: 0.05em;\n    text-transform: uppercase;\n    color: var(--adyd-ink-on-dark);\n    background: linear-gradient(180deg, #4b3221 0%, #2c1c12 100%);\n    border: 1px solid var(--adyd-border-inner);\n    border-radius: 4px;\n    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);\n    cursor: pointer;\n    transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease;\n}\n\n.adyd-dialog__btn:hover {\n    background: linear-gradient(180deg, #5e3f29 0%, #382417 100%);\n    border-color: var(--adyd-accent-gold-hover);\n}\n\n.adyd-dialog__btn:active {\n    transform: translateY(1px);\n}\n\n.adyd-dialog__btn:focus-visible {\n    outline: 2px solid var(--adyd-accent-gold-hover);\n    outline-offset: 2px;\n}",
+                    "styleUrl": "./adyd-modal.css"
+                }
+            ],
+            "stylesData": "",
+            "extends": [],
+            "relationships": {
+                "incoming": [
+                    {
+                        "name": "ModalStoryHost",
+                        "type": "component",
+                        "description": "Host de historia que abre el modal con contenido mínimo (un h1)."
+                    }
+                ],
+                "outgoing": []
+            },
+            "templateData": "<dialog #dialogEl class=\"dialog\" [id]=\"dialogId()\" [attr.aria-labelledby]=\"titleId()\" (click)=\"onBackdropClick($event)\">\n    <div class=\"adyd-dialog__header\">\n        <h1 class=\"adyd-dialog__title\" [id]=\"titleId()\">{{ title() }}</h1>\n        <button type=\"button\" class=\"btn-close\" commandfor=\"invokerDialog\" command=\"close\" aria-label=\"Close\" (click)=\"close()\"></button>\n    </div>\n    <div class=\"dialog-body\">\n        <ng-container #bodyHost />\n    </div>\n</dialog>"
+        },
+        {
             "name": "AdydNavbar",
             "id": "component-AdydNavbar-337a9bc39c127c1948b693abb4ce4717ff00e66b998b4b7bb623d6cf7469d0eafac6f31585d1af9376c1dd5a083a457461ab679947adc6dfb583fba782fc90b7",
             "file": "projects/components/src/lib/adyd-navbar/adyd-navbar.ts",
@@ -3520,7 +3813,7 @@
                     }
                 ]
             },
-            "templateData": "<nav class=\"navbar\">\n    <div class=\"container-fluid\">\n        <button type=\"button\" class=\"btn-solid theme-primary\" commandfor=\"invokerDrawer\"\n                data-bs-toggle=\"drawer\"\n                data-bs-target=\"#invokerDrawer\"\n                command=\"show-modal\">\n            <i class=\"bi bi-list\"></i>\n        </button>\n        <a class=\"navbar-brand\" href=\"#\">Advanced Dungeons and Dragons</a>\n        <ul class=\"navbar-nav\">\n            <li class=\"nav-item\">\n                <adyd-menu\n                        [menuElements]=\"menuElements()\"\n                        [menuName]=\"menuName()\"\n                        [logout]=\"true\"\n                        align=\"end\"/>\n            </li>\n        </ul>\n    </div>\n</nav>\n\n\n<dialog class=\"drawer drawer-start\" data-bs-scroll=\"true\" tabindex=\"-1\" id=\"invokerDrawer\" aria-labelledby=\"invokerDrawerLabel\">\n    <div class=\"drawer-header\">\n        <h5 class=\"drawer-title\" id=\"invokerDrawerLabel\">AD&D {{this.role}} main menu</h5>\n        <button type=\"button\" class=\"btn-close\" commandfor=\"invokerDrawer\" command=\"close\" aria-label=\"Close\"></button>\n    </div>\n    <div class=\"drawer-body\">\n        <adyd-side-panel [listItems]=\"this.listItems()\"></adyd-side-panel>\n    </div>\n</dialog>"
+            "templateData": "<nav class=\"navbar\">\n    <div class=\"container-fluid\">\n        <button type=\"button\" class=\"btn-solid theme-primary\" commandfor=\"invokerDrawer\"\n                data-bs-toggle=\"drawer\"\n                data-bs-target=\"#invokerDrawer\"\n                command=\"show-modal\">\n            <i class=\"bi bi-list\"></i>\n        </button>\n        <a class=\"navbar-brand\" href=\"#\">Advanced Dungeons and Dragons</a>\n        <ul class=\"navbar-nav\">\n            <li class=\"nav-item\">\n                <adyd-menu\n                        [menuElements]=\"menuElements()\"\n                        [menuName]=\"menuName()\"\n                        [logout]=\"true\"\n                        align=\"end\"/>\n            </li>\n        </ul>\n    </div>\n</nav>\n\n\n<dialog class=\"drawer drawer-start\" data-bs-scroll=\"true\" tabindex=\"-1\" id=\"invokerDrawer\" aria-labelledby=\"invokerDrawerLabel\">\n    <div class=\"drawer-header\">\n        <h5 class=\"drawer-title\" id=\"invokerDrawerLabel\">AD&D {{this.role()}} main menu</h5>\n        <button type=\"button\" class=\"btn-close\" commandfor=\"invokerDrawer\" command=\"close\" aria-label=\"Close\"></button>\n    </div>\n    <div class=\"drawer-body\">\n        <adyd-side-panel [listItems]=\"this.listItems()\"></adyd-side-panel>\n    </div>\n</dialog>"
         },
         {
             "name": "AdydNavBarCustom",
@@ -4019,6 +4312,219 @@
             "templateData": "<div class=\"adnd-spinner\"\n     [class.adnd-spinner-sm]=\"size() === 'sm'\"\n     [class.adnd-spinner-lg]=\"size() === 'lg'\"\n     role=\"status\">\n\n    @if (variant() === 'd20') {\n        <svg viewBox=\"0 0 64 64\" aria-hidden=\"true\">\n            <use class=\"d20-runes\"\n                 href=\"assets/gilmith/icons/icon.svg#adnd-d20-runes\"\n                 width=\"64\" height=\"64\"/>\n            <use class=\"d20-frame\"\n                 href=\"assets/gilmith/icons/icon.svg#adnd-d20-frame\"\n                 width=\"64\" height=\"64\"/>\n        </svg>\n    } @else {\n        <svg viewBox=\"0 0 64 64\" aria-hidden=\"true\">\n            <use class=\"astrolabe-outer\"\n                 href=\"assets/gilmith/icons/icon.svg#adnd-astrolabe-outer\"\n                 width=\"64\" height=\"64\"/>\n            <use class=\"astrolabe-inner\"\n                 href=\"assets/gilmith/icons/icon.svg#adnd-astrolabe-inner\"\n                 width=\"64\" height=\"64\"/>\n            <use class=\"astrolabe-core\"\n                 href=\"assets/gilmith/icons/icon.svg#adnd-astrolabe-core\"\n                 width=\"64\" height=\"64\"/>\n        </svg>\n    }\n\n    <span class=\"visually-hidden\">Cargando…</span>\n</div>\n"
         },
         {
+            "name": "AdydToast",
+            "id": "component-AdydToast-c9b3a717a4ed3c63b760208bb72cb5fe3c08e149bac2e66a2177a5a30419db8b87c6aab8c8a7db92286fc4f4a4fe44a9fc2f0485e0a33fc70843a2b1d26f79e1",
+            "file": "projects/components/src/lib/adyd-toast/adyd-toast.ts",
+            "changeDetection": "ChangeDetectionStrategy.OnPush",
+            "encapsulation": [],
+            "entryComponents": [],
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "adyd-toast",
+            "styleUrls": [
+                "./adyd-toast.css"
+            ],
+            "styles": [],
+            "templateUrl": [
+                "./adyd-toast.html"
+            ],
+            "templateVariables": [],
+            "viewProviders": [],
+            "hostDirectives": [],
+            "inputsClass": [
+                {
+                    "name": "message",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 14,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        125
+                    ],
+                    "required": true
+                },
+                {
+                    "name": "title",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 13,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        125
+                    ],
+                    "required": true
+                },
+                {
+                    "name": "type",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "AdydMessageType",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 15,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        125
+                    ],
+                    "required": true
+                }
+            ],
+            "outputsClass": [
+                {
+                    "name": "onClosed",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "void",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 18,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        125
+                    ],
+                    "required": false
+                }
+            ],
+            "propertiesClass": [
+                {
+                    "name": "hidden",
+                    "coverageIgnore": false,
+                    "defaultValue": "signal(false)",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 17,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        124,
+                        148
+                    ]
+                }
+            ],
+            "methodsClass": [
+                {
+                    "name": "getType",
+                    "coverageIgnore": false,
+                    "args": [],
+                    "optional": false,
+                    "returnType": "string",
+                    "typeParameters": [],
+                    "line": 33,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "modifierKind": [
+                        124
+                    ]
+                },
+                {
+                    "name": "onClose",
+                    "coverageIgnore": false,
+                    "args": [],
+                    "optional": false,
+                    "returnType": "void",
+                    "typeParameters": [],
+                    "line": 21,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\nCierre instantáneo: quita el toast del DOM sin esperar la transición de Bootstrap.",
+                    "description": "<p>Cierre instantáneo: quita el toast del DOM sin esperar la transición de Bootstrap.</p>\n",
+                    "modifierKind": [
+                        124
+                    ]
+                },
+                {
+                    "name": "onHiddenBsToast",
+                    "coverageIgnore": false,
+                    "args": [],
+                    "optional": false,
+                    "returnType": "void",
+                    "typeParameters": [],
+                    "line": 28,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\nRed de seguridad si el host cierra el toast vía API JS de Bootstrap (Toast.hide()).",
+                    "description": "<p>Red de seguridad si el host cierra el toast vía API JS de Bootstrap (Toast.hide()).</p>\n",
+                    "decorators": [
+                        {
+                            "name": "HostListener",
+                            "stringifiedArguments": "'hidden.bs.toast'"
+                        }
+                    ],
+                    "modifierKind": [
+                        171,
+                        124
+                    ]
+                }
+            ],
+            "coverageIgnore": false,
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [],
+            "hostListeners": [
+                {
+                    "coverageIgnore": false,
+                    "name": "hidden.bs.toast",
+                    "args": [],
+                    "argsDecorator": [],
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\nRed de seguridad si el host cierra el toast vía API JS de Bootstrap (Toast.hide()).",
+                    "description": "<p>Red de seguridad si el host cierra el toast vía API JS de Bootstrap (Toast.hide()).</p>\n",
+                    "line": 28
+                }
+            ],
+            "standalone": true,
+            "imports": [
+                {
+                    "name": "NgClass"
+                }
+            ],
+            "description": "",
+            "rawdescription": "\n",
+            "type": "component",
+            "sourceCode": "import {Component, HostListener, input, output, signal} from '@angular/core';\nimport {NgClass} from '@angular/common';\nimport {AdydMessageType} from '../model/adyd-message-type';\n\n@Component({\n  imports: [NgClass],\n  selector: 'adyd-toast',\n  styleUrl: './adyd-toast.css',\n  templateUrl: './adyd-toast.html',\n})\nexport class AdydToast {\n\n  public title = input.required<string>();\n  public message = input.required<string>();\n  public type = input.required<AdydMessageType>();\n\n  protected readonly hidden = signal(false);\n  public onClosed = output<void>();\n\n  /** Cierre instantáneo: quita el toast del DOM sin esperar la transición de Bootstrap. */\n  protected onClose(): void {\n    this.hidden.set(true);\n    this.onClosed.emit();\n  }\n\n  /** Red de seguridad si el host cierra el toast vía API JS de Bootstrap (Toast.hide()). */\n  @HostListener('hidden.bs.toast')\n  protected onHiddenBsToast(): void {\n    this.hidden.set(true);\n    this.onClosed.emit();\n  }\n\n  protected getType(): string {\n    const type = this.type();\n    if (type === 'success') {\n      return 'adnd-toast--success';\n    }\n    if (type === 'info') {\n      return 'adnd-toast--info';\n    }\n    return 'adnd-toast--error';\n  }\n}",
+            "styleUrl": "./adyd-toast.css",
+            "assetsDirs": [],
+            "styleUrlsData": [
+                {
+                    "data": "/* ==========================================================================\n   AD&D 2e — Sistema de Notificaciones Toast (Pergamino y Marcos Clásicos)\n   ========================================================================== */\n\n:root {\n    --adnd-toast-bg-start: #f6eedb;\n    --adnd-toast-bg-end: #eadbc0;\n    --adnd-toast-ink: #2b1d0e;\n    --adnd-toast-ink-muted: #3a2714;\n    --adnd-toast-border-gold: #8c6d3f;\n    --adnd-toast-ok: #2f5d3a;\n    --adnd-toast-info: #244c7a;\n    --adnd-toast-error: #7d1d1d;\n    --adnd-toast-radius: 3px;\n    --adnd-toast-font: \"Palatino Linotype\", \"Book Antiqua\", Palatino, Georgia, serif;\n}\n\n/* Contenedor flotante y variantes de posición */\n.adnd-toast-container {\n    position: fixed;\n    top: 1.25rem;\n    right: 1.25rem;\n    z-index: 1090;\n    display: flex;\n    flex-direction: column;\n    gap: 0.75rem;\n    max-width: 380px;\n    width: calc(100vw - 2.5rem);\n    pointer-events: none;\n}\n\n.adnd-toast-container--top-right {\n    top: 1.25rem;\n    right: 1.25rem;\n    bottom: auto;\n    left: auto;\n}\n\n.adnd-toast-container--top-left {\n    top: 1.25rem;\n    left: 1.25rem;\n    bottom: auto;\n    right: auto;\n}\n\n.adnd-toast-container--bottom-right {\n    bottom: 1.25rem;\n    right: 1.25rem;\n    top: auto;\n    left: auto;\n}\n\n.adnd-toast-container--bottom-left {\n    bottom: 1.25rem;\n    left: 1.25rem;\n    top: auto;\n    right: auto;\n}\n\n/* Base del Toast (Pergamino con marco dorado envejecido) */\n.adnd-toast {\n    pointer-events: auto;\n    position: relative;\n    overflow: hidden;\n    display: flex;\n    align-items: flex-start;\n    gap: 0.75rem;\n    padding: 0.9rem 1.1rem;\n    background: linear-gradient(145deg, var(--adnd-toast-bg-start) 0%, var(--adnd-toast-bg-end) 100%);\n    color: var(--adnd-toast-ink);\n    font-family: var(--adnd-toast-font);\n    font-size: 0.95rem;\n    line-height: 1.4;\n    border: 2px solid var(--adnd-toast-border-gold);\n    border-radius: var(--adnd-toast-radius);\n    box-shadow:\n            0 6px 18px rgba(20, 12, 5, 0.45),\n            inset 0 0 0 1px rgba(255, 248, 231, 0.75),\n            inset 0 0 14px rgba(140, 109, 63, 0.18);\n    animation: adndToastSlideIn 0.25s ease-out;\n}\n\n/* Filete interior ornamental */\n.adnd-toast::before {\n    content: \"\";\n    position: absolute;\n    inset: 3px;\n    border: 1px solid rgba(140, 109, 63, 0.45);\n    border-radius: calc(max(0px, var(--adnd-toast-radius) - 1px));\n    pointer-events: none;\n}\n\n.adnd-toast__icon {\n    flex-shrink: 0;\n    width: 1.55rem;\n    height: 1.55rem;\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    font-weight: 700;\n    font-size: 0.9rem;\n    border-radius: 2px;\n    margin-top: 0.1rem;\n    color: var(--adnd-toast-border-gold);\n    background-color: rgba(140, 109, 63, 0.12);\n    border: 1px solid currentColor;\n}\n\n.adnd-toast__body {\n    flex: 1;\n    min-width: 0;\n}\n\n.adnd-toast__title {\n    display: block;\n    font-weight: 700;\n    font-size: 0.92rem;\n    letter-spacing: 0.04em;\n    text-transform: uppercase;\n    margin-bottom: 0.2rem;\n    color: var(--adnd-toast-ink);\n}\n\n.adnd-toast__message {\n    margin: 0;\n    font-size: 0.9rem;\n    color: var(--adnd-toast-ink-muted);\n}\n\n.adnd-toast__close {\n    flex-shrink: 0;\n    background: transparent;\n    border: none;\n    color: #5c4326;\n    font-family: Georgia, serif;\n    font-size: 1.2rem;\n    line-height: 1;\n    cursor: pointer;\n    padding: 0.1rem 0.25rem;\n    opacity: 0.75;\n    transition: opacity 0.15s ease, transform 0.15s ease;\n}\n\n.adnd-toast__close:hover {\n    opacity: 1;\n    transform: scale(1.1);\n}\n\n/* ==========================================================================\n   Variante: OK / Éxito (Verde Bosque / Esmeralda Antiguo)\n   ========================================================================== */\n.adnd-toast--ok,\n.adnd-toast--success {\n    border-color: var(--adnd-toast-ok);\n    background: linear-gradient(145deg, rgb(238, 242, 239) 0%, rgb(220, 227, 222) 100%);\n    box-shadow:\n            0 6px 18px rgba(18, 36, 22, 0.4),\n            inset 0 0 0 1px rgba(255, 255, 255, 0.7),\n            inset 0 0 14px rgba(47, 93, 58, 0.16);\n}\n\n.adnd-toast--ok::before,\n.adnd-toast--success::before {\n    border-color: rgba(47, 93, 58, 0.4);\n}\n\n.adnd-toast--ok .adnd-toast__icon,\n.adnd-toast--success .adnd-toast__icon {\n    color: var(--adnd-toast-ok);\n    background-color: rgba(47, 93, 58, 0.12);\n}\n\n.adnd-toast--ok .adnd-toast__title,\n.adnd-toast--success .adnd-toast__title,\n.adnd-toast--ok .adnd-toast__progress,\n.adnd-toast--success .adnd-toast__progress {\n    color: var(--adnd-toast-ok);\n}\n\n/* ==========================================================================\n   Variante: INFO (Azul Cobalto / Tinta Arcana)\n   ========================================================================== */\n.adnd-toast--info {\n    border-color: var(--adnd-toast-info);\n    background: linear-gradient(145deg, rgb(237, 241, 244) 0%, rgb(218, 225, 232) 100%);\n    box-shadow:\n            0 6px 18px rgba(15, 31, 52, 0.4),\n            inset 0 0 0 1px rgba(255, 255, 255, 0.75),\n            inset 0 0 14px rgba(36, 76, 122, 0.16);\n}\n\n.adnd-toast--info::before {\n    border-color: rgba(36, 76, 122, 0.4);\n}\n\n.adnd-toast--info .adnd-toast__icon {\n    color: var(--adnd-toast-info);\n    background-color: rgba(36, 76, 122, 0.12);\n}\n\n.adnd-toast--info .adnd-toast__title,\n.adnd-toast--info .adnd-toast__progress {\n    color: var(--adnd-toast-info);\n}\n\n/* ==========================================================================\n   Variante: ERROR (Carmesí / Lacre de Sangre)\n   ========================================================================== */\n.adnd-toast--error,\n.adnd-toast--danger {\n    border-color: var(--adnd-toast-error);\n    background: linear-gradient(145deg, rgb(245, 237, 237) 0%, rgb(233, 217, 217) 100%);\n    box-shadow:\n            0 6px 18px rgba(48, 10, 10, 0.45),\n            inset 0 0 0 1px rgba(255, 245, 243, 0.75),\n            inset 0 0 14px rgba(125, 29, 29, 0.18);\n}\n\n.adnd-toast--error::before,\n.adnd-toast--danger::before {\n    border-color: rgba(125, 29, 29, 0.42);\n}\n\n.adnd-toast--error .adnd-toast__icon,\n.adnd-toast--danger .adnd-toast__icon {\n    color: var(--adnd-toast-error);\n    background-color: rgba(125, 29, 29, 0.12);\n}\n\n.adnd-toast--error .adnd-toast__title,\n.adnd-toast--danger .adnd-toast__title,\n.adnd-toast--error .adnd-toast__progress,\n.adnd-toast--danger .adnd-toast__progress {\n    color: var(--adnd-toast-error);\n}\n\n/* ==========================================================================\n   Barra de progreso opcional de autocierre\n   ========================================================================== */\n.adnd-toast__progress {\n    position: absolute;\n    bottom: 0;\n    left: 0;\n    height: 3px;\n    width: 100%;\n    background-color: currentColor;\n    color: var(--adnd-toast-border-gold);\n    opacity: 0.45;\n    transform-origin: left center;\n}\n\n@keyframes adndToastSlideIn {\n    from {\n        opacity: 0;\n        transform: translateY(-8px) scale(0.98);\n    }\n    to {\n        opacity: 1;\n        transform: translateY(0) scale(1);\n    }\n}\n\n@keyframes adndToastShrink {\n    from {\n        transform: scaleX(1);\n    }\n    to {\n        transform: scaleX(0);\n    }\n}",
+                    "styleUrl": "./adyd-toast.css"
+                }
+            ],
+            "stylesData": "",
+            "extends": [],
+            "relationships": {
+                "incoming": [],
+                "outgoing": [
+                    {
+                        "name": "NgClass",
+                        "type": "module"
+                    }
+                ]
+            },
+            "templateData": "<div class=\"adnd-toast-container adnd-toast-container--bottom-right\">\n    @if (!this.hidden()) {\n        <!-- La clase 'show' es obligatoria en Bootstrap 6: sin ella .toast es display:none + opacity:0 -->\n        <div class=\"toast adnd-toast show\" [ngClass]=\"this.getType()\" role=\"alert\" aria-live=\"assertive\" aria-atomic=\"true\">\n            <div class=\"adnd-toast__body\">\n                <span class=\"adnd-toast__title\">{{this.title()}}</span>\n                <p class=\"adnd-toast__message\">{{this.message()}}</p>\n            </div>\n            <button type=\"button\" class=\"adnd-toast__close\" aria-label=\"Cerrar\" data-bs-dismiss=\"toast\" (click)=\"this.onClose()\">×</button>\n        </div>\n    }\n</div>"
+        },
+        {
             "name": "ButtonComponent",
             "id": "component-ButtonComponent-ea6108b801acb5621db5973fe309e7a002e2c83dc56ecbb0c1844d5bc6b4ab8b0f11bc2c57f7b92563acc4607e36e2de7eb45f570e6a880d5f2bf32a64026fcb",
             "file": "projects/components/src/stories/button.component.ts",
@@ -4230,6 +4736,60 @@
             }
         },
         {
+            "name": "DemoTitleContent",
+            "id": "component-DemoTitleContent-697cc3daa6cd1b684ea778bd7abe985d162aa65de6ff5af479499f9bd635bce14809928726a48e3cd1bff9447d011100e2534334e4a271212955d373539060f6",
+            "file": "projects/components/src/lib/adyd-modal/adyd-modal.stories.ts",
+            "changeDetection": "ChangeDetectionStrategy.OnPush",
+            "encapsulation": [],
+            "entryComponents": [],
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "app-demo-title-content",
+            "styleUrls": [],
+            "styles": [],
+            "template": "<h1>Contenido de ejemplo</h1>",
+            "templateUrl": [],
+            "templateVariables": [],
+            "viewProviders": [],
+            "hostDirectives": [],
+            "inputsClass": [],
+            "outputsClass": [],
+            "propertiesClass": [],
+            "methodsClass": [],
+            "coverageIgnore": false,
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [],
+            "hostListeners": [],
+            "standalone": true,
+            "imports": [],
+            "description": "<p>Contenido de ejemplo del modal: solo un h1.</p>\n",
+            "rawdescription": "\nContenido de ejemplo del modal: solo un h1.",
+            "type": "component",
+            "sourceCode": "import { Component, OnInit, viewChild } from '@angular/core';\nimport { Meta, StoryObj, moduleMetadata } from '@storybook/angular';\nimport { AdydModal } from './adyd-modal';\n\n/** Contenido de ejemplo del modal: solo un h1. */\n@Component({\n  selector: 'app-demo-title-content',\n  standalone: true,\n  template: `<h1>Contenido de ejemplo</h1>`,\n})\nclass DemoTitleContent {}\n\n/** Host de historia que abre el modal con contenido mínimo (un h1). */\n@Component({\n  selector: 'app-modal-story-host',\n  standalone: true,\n  imports: [AdydModal],\n  template: `\n    <button type=\"button\" class=\"btn btn-primary\" (click)=\"open()\">Abrir modal</button>\n    <lib-adyd-modal #modal title=\"Hechizo preparado\" dialogId=\"demoDialog\" />\n  `,\n})\nclass ModalStoryHost implements OnInit {\n  protected readonly modal = viewChild<AdydModal>('modal');\n\n  ngOnInit(): void {\n    // Abre automáticamente para dejar la historia visible.\n    setTimeout(() => this.open(), 100);\n  }\n\n  protected open(): void {\n    this.modal()?.openWithComponent(DemoTitleContent, {});\n  }\n}\n\nconst meta: Meta<AdydModal> = {\n  title: 'Organismos/AdydModal',\n  component: AdydModal,\n  tags: ['autodocs'],\n  decorators: [moduleMetadata({ imports: [ModalStoryHost] })],\n};\n\nexport default meta;\ntype Story = StoryObj<AdydModal>;\n\n/** Abre el modal con un contenido de ejemplo que solo muestra un h1. */\nexport const Basico: Story = {\n  render: () => ({\n    template: `<app-modal-story-host></app-modal-story-host>`,\n  }),\n};",
+            "assetsDirs": [],
+            "styleUrlsData": "",
+            "stylesData": "",
+            "jsdoctags": [
+                {
+                    "pos": 174,
+                    "end": 224,
+                    "kind": 321,
+                    "id": 0,
+                    "flags": 16777216,
+                    "modifierFlagsCache": 0,
+                    "transformFlags": 0,
+                    "comment": "Contenido de ejemplo del modal: solo un h1."
+                }
+            ],
+            "extends": [],
+            "relationships": {
+                "incoming": [],
+                "outgoing": []
+            }
+        },
+        {
             "name": "HeaderComponent",
             "id": "component-HeaderComponent-d444c967236c860e83de019719be2a91328f65c987ef05b611325c2dd2415ec3ea051e9c269d9765b080f9351330ead4ad258df3f6567d9e51fd0b00893b3e07",
             "file": "projects/components/src/stories/header.component.ts",
@@ -4338,6 +4898,124 @@
                     {
                         "name": "ButtonComponent",
                         "type": "component"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "ModalStoryHost",
+            "id": "component-ModalStoryHost-697cc3daa6cd1b684ea778bd7abe985d162aa65de6ff5af479499f9bd635bce14809928726a48e3cd1bff9447d011100e2534334e4a271212955d373539060f6",
+            "file": "projects/components/src/lib/adyd-modal/adyd-modal.stories.ts",
+            "changeDetection": "ChangeDetectionStrategy.OnPush",
+            "encapsulation": [],
+            "entryComponents": [],
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "app-modal-story-host",
+            "styleUrls": [],
+            "styles": [],
+            "template": "<button type=\"button\" class=\"btn btn-primary\" (click)=\"open()\">Abrir modal</button>\n<lib-adyd-modal #modal title=\"Hechizo preparado\" dialogId=\"demoDialog\" />\n",
+            "templateUrl": [],
+            "templateVariables": [],
+            "viewProviders": [],
+            "hostDirectives": [],
+            "inputsClass": [],
+            "outputsClass": [],
+            "propertiesClass": [
+                {
+                    "name": "modal",
+                    "coverageIgnore": false,
+                    "defaultValue": "viewChild<AdydModal>('modal')",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 24,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        124,
+                        148
+                    ]
+                }
+            ],
+            "methodsClass": [
+                {
+                    "name": "ngOnInit",
+                    "coverageIgnore": false,
+                    "args": [],
+                    "optional": false,
+                    "returnType": "void",
+                    "typeParameters": [],
+                    "line": 26,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": ""
+                },
+                {
+                    "name": "open",
+                    "coverageIgnore": false,
+                    "args": [],
+                    "optional": false,
+                    "returnType": "void",
+                    "typeParameters": [],
+                    "line": 31,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": "",
+                    "modifierKind": [
+                        124
+                    ]
+                }
+            ],
+            "coverageIgnore": false,
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [],
+            "hostListeners": [],
+            "standalone": true,
+            "imports": [
+                {
+                    "name": "AdydModal"
+                }
+            ],
+            "description": "<p>Host de historia que abre el modal con contenido mínimo (un h1).</p>\n",
+            "rawdescription": "\nHost de historia que abre el modal con contenido mínimo (un h1).",
+            "type": "component",
+            "sourceCode": "import { Component, OnInit, viewChild } from '@angular/core';\nimport { Meta, StoryObj, moduleMetadata } from '@storybook/angular';\nimport { AdydModal } from './adyd-modal';\n\n/** Contenido de ejemplo del modal: solo un h1. */\n@Component({\n  selector: 'app-demo-title-content',\n  standalone: true,\n  template: `<h1>Contenido de ejemplo</h1>`,\n})\nclass DemoTitleContent {}\n\n/** Host de historia que abre el modal con contenido mínimo (un h1). */\n@Component({\n  selector: 'app-modal-story-host',\n  standalone: true,\n  imports: [AdydModal],\n  template: `\n    <button type=\"button\" class=\"btn btn-primary\" (click)=\"open()\">Abrir modal</button>\n    <lib-adyd-modal #modal title=\"Hechizo preparado\" dialogId=\"demoDialog\" />\n  `,\n})\nclass ModalStoryHost implements OnInit {\n  protected readonly modal = viewChild<AdydModal>('modal');\n\n  ngOnInit(): void {\n    // Abre automáticamente para dejar la historia visible.\n    setTimeout(() => this.open(), 100);\n  }\n\n  protected open(): void {\n    this.modal()?.openWithComponent(DemoTitleContent, {});\n  }\n}\n\nconst meta: Meta<AdydModal> = {\n  title: 'Organismos/AdydModal',\n  component: AdydModal,\n  tags: ['autodocs'],\n  decorators: [moduleMetadata({ imports: [ModalStoryHost] })],\n};\n\nexport default meta;\ntype Story = StoryObj<AdydModal>;\n\n/** Abre el modal con un contenido de ejemplo que solo muestra un h1. */\nexport const Basico: Story = {\n  render: () => ({\n    template: `<app-modal-story-host></app-modal-story-host>`,\n  }),\n};",
+            "assetsDirs": [],
+            "styleUrlsData": "",
+            "stylesData": "",
+            "jsdoctags": [
+                {
+                    "pos": 371,
+                    "end": 442,
+                    "kind": 321,
+                    "id": 0,
+                    "flags": 16777216,
+                    "modifierFlagsCache": 0,
+                    "transformFlags": 0,
+                    "comment": "Host de historia que abre el modal con contenido mínimo (un h1)."
+                }
+            ],
+            "extends": [],
+            "implements": [
+                "OnInit"
+            ],
+            "relationships": {
+                "incoming": [],
+                "outgoing": [
+                    {
+                        "name": "AdydModal",
+                        "type": "component"
+                    },
+                    {
+                        "name": "OnInit",
+                        "type": "interface"
                     }
                 ]
             }
@@ -5083,6 +5761,19 @@
                 "name": "Basico",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-modal/adyd-modal.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{\n  render: () => ({\n    template: `<app-modal-story-host></app-modal-story-host>`,\n  }),\n}",
+                "rawdescription": "Abre el modal con un contenido de ejemplo que solo muestra un h1.",
+                "description": "<p>Abre el modal con un contenido de ejemplo que solo muestra un h1.</p>\n"
+            },
+            {
+                "name": "Basico",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
                 "file": "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
@@ -5281,23 +5972,23 @@
                 "name": "Default",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-nav-tab/adyd-nav-tab.stories.ts",
-                "coverageIgnore": false,
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Story",
-                "defaultValue": "{\n  render: () => ({\n    template: `\n      <adyd-nav-tab>\n        <ng-template adydTab title=\"Inicio\">\n          <h3>Inicio</h3>\n          <p>Contenido de la pestaña Inicio.</p>\n        </ng-template>\n\n        <ng-template adydTab title=\"Perfil\">\n          <h3>Perfil</h3>\n          <p>Datos del usuario.</p>\n        </ng-template>\n\n        <ng-template adydTab title=\"Proyectos\">\n          <h3>Proyectos</h3>\n          <ul>\n            <li>Proyecto A</li>\n            <li>Proyecto B</li>\n          </ul>\n        </ng-template>\n\n        <ng-template adydTab title=\"Equipo\">\n          <h3>Equipo</h3>\n          <p>Miembros del equipo.</p>\n        </ng-template>\n\n        <ng-template adydTab title=\"Ajustes\">\n          <h3>Ajustes</h3>\n          <p>Configuración de la cuenta.</p>\n        </ng-template>\n      </adyd-nav-tab>\n    `,\n  }),\n}"
-            },
-            {
-                "name": "Default",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
                 "file": "projects/components/src/lib/adyd-navbar/adyd-navbar.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Story",
                 "defaultValue": "{\n  render: () => ({\n    template: `<adyd-navbar></adyd-navbar>`,\n  }),\n}"
+            },
+            {
+                "name": "Default",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-nav-tab/adyd-nav-tab.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{\n  render: () => ({\n    template: `\n      <adyd-nav-tab>\n        <ng-template adydTab title=\"Inicio\">\n          <h3>Inicio</h3>\n          <p>Contenido de la pestaña Inicio.</p>\n        </ng-template>\n\n        <ng-template adydTab title=\"Perfil\">\n          <h3>Perfil</h3>\n          <p>Datos del usuario.</p>\n        </ng-template>\n\n        <ng-template adydTab title=\"Proyectos\">\n          <h3>Proyectos</h3>\n          <ul>\n            <li>Proyecto A</li>\n            <li>Proyecto B</li>\n          </ul>\n        </ng-template>\n\n        <ng-template adydTab title=\"Equipo\">\n          <h3>Equipo</h3>\n          <p>Miembros del equipo.</p>\n        </ng-template>\n\n        <ng-template adydTab title=\"Ajustes\">\n          <h3>Ajustes</h3>\n          <p>Configuración de la cuenta.</p>\n        </ng-template>\n      </adyd-nav-tab>\n    `,\n  }),\n}"
             },
             {
                 "name": "Default",
@@ -5344,6 +6035,17 @@
                 "defaultValue": "{\n  args: {\n    showButtons: true,\n  },\n}"
             },
             {
+                "name": "Error",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-toast/adyd-toast.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{\n  name: 'Error',\n  args: {\n    title: 'Hechizo fallido',\n    message: 'No hay componentes materiales suficientes para lanzarlo.',\n    type: 'error',\n  },\n}"
+            },
+            {
                 "name": "formData",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
@@ -5364,6 +6066,17 @@
                 "deprecationMessage": "",
                 "type": "Story",
                 "defaultValue": "{\n  name: 'Grande',\n  args: { size: 'lg' },\n}"
+            },
+            {
+                "name": "Info",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-toast/adyd-toast.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{\n  name: 'Información',\n  args: {\n    title: 'Descanso concedido',\n    message: 'Un descanso largo restaura tus puntos de golpe.',\n    type: 'info',\n  },\n}"
             },
             {
                 "name": "initialModel",
@@ -5501,6 +6214,17 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Meta<AdydForm>",
+                "defaultValue": "{\n  title: 'Moléculas/AdydForm',\n  component: AdydForm,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      imports: [\n        CommonModule,\n        ReactiveFormsModule,\n        FormlyModule.forRoot(),\n        FormlyBootstrapModule,\n        AdydImgEditable,\n      ],\n    }),\n  ],\n  args: {\n    formlyFields: formData,\n    editableModel: initialModel,\n  },\n  render: (args) => {\n    const props = {\n      ...args,\n      formGroup: new FormGroup({}),\n      savedModel: null as Record<string, unknown> | null,\n      save(this: {\n        formGroup: FormGroup;\n        savedModel: Record<string, unknown> | null;\n      }): void {\n        this.savedModel = { ...this.formGroup.value };\n      },\n    };\n\n    return {\n      props,\n      template: `\n        <form [formGroup]=\"formGroup\" (ngSubmit)=\"save()\">\n          <adyd-form\n            [formGroupInputSignal]=\"formGroup\"\n            [formlyFields]=\"formlyFields\"\n            [editableModel]=\"editableModel\">\n            <adyd-img-editable\n              fieldName=\"imagen\"\n              imageUrl=\"https://placehold.co/600x400\"\n              [showButtons]=\"true\"\n              title=\"Imagen\">\n            </adyd-img-editable>\n          </adyd-form>\n\n          <button type=\"submit\" class=\"btn btn-primary mt-3\">\n            Guardar\n          </button>\n\n          <pre class=\"mt-3\">Modelo actual: {{ formGroup.value | json }}</pre>\n          <pre class=\"mt-3\">Guardado: {{ savedModel | json }}</pre>\n        </form>\n      `,\n    };\n  },\n}"
+            },
+            {
+                "name": "meta",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
                 "file": "projects/components/src/lib/adyd-carousel/adyd-carousel.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
@@ -5523,34 +6247,23 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-modal/adyd-modal.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Meta<AdydModal>",
+                "defaultValue": "{\n  title: 'Organismos/AdydModal',\n  component: AdydModal,\n  tags: ['autodocs'],\n  decorators: [moduleMetadata({ imports: [ModalStoryHost] })],\n}"
+            },
+            {
+                "name": "meta",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
                 "file": "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Meta<AdydError404>",
                 "defaultValue": "{\n  component: AdydError404,\n  title: 'Error/404',\n  tags: ['autodocs'],\n  render: (args) => ({\n    props: args,\n    template: `<adyd-error-404></adyd-error-404>`,\n  }),\n}"
-            },
-            {
-                "name": "meta",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
-                "coverageIgnore": false,
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Meta<AdydForm>",
-                "defaultValue": "{\n  title: 'Moléculas/AdydForm',\n  component: AdydForm,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      imports: [\n        CommonModule,\n        ReactiveFormsModule,\n        FormlyModule.forRoot(),\n        FormlyBootstrapModule,\n        AdydImgEditable,\n      ],\n    }),\n  ],\n  args: {\n    formlyFields: formData,\n    editableModel: initialModel,\n  },\n  render: (args) => {\n    const props = {\n      ...args,\n      formGroup: new FormGroup({}),\n      savedModel: null as Record<string, unknown> | null,\n      save(this: {\n        formGroup: FormGroup;\n        savedModel: Record<string, unknown> | null;\n      }): void {\n        this.savedModel = { ...this.formGroup.value };\n      },\n    };\n\n    return {\n      props,\n      template: `\n        <form [formGroup]=\"formGroup\" (ngSubmit)=\"save()\">\n          <adyd-form\n            [formGroupInputSignal]=\"formGroup\"\n            [formlyFields]=\"formlyFields\"\n            [editableModel]=\"editableModel\">\n            <adyd-img-editable\n              fieldName=\"imagen\"\n              imageUrl=\"https://placehold.co/600x400\"\n              [showButtons]=\"true\"\n              title=\"Imagen\">\n            </adyd-img-editable>\n          </adyd-form>\n\n          <button type=\"submit\" class=\"btn btn-primary mt-3\">\n            Guardar\n          </button>\n\n          <pre class=\"mt-3\">Modelo actual: {{ formGroup.value | json }}</pre>\n          <pre class=\"mt-3\">Guardado: {{ savedModel | json }}</pre>\n        </form>\n      `,\n    };\n  },\n}"
-            },
-            {
-                "name": "meta",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-img-editable/adyd-img-editable.stories.ts",
-                "coverageIgnore": false,
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Meta<AdydImgEditable>",
-                "defaultValue": "{\n  title: 'Átomos/AdydImgEditable',\n  component: AdydImgEditable,\n  tags: ['autodocs'],\n  args: {\n    imageUrl: 'https://placehold.co/600x400',\n    title: 'Imagen de ejemplo',\n  },\n  argTypes: {\n    showButtons: {\n      control: 'boolean',\n      description: 'Muestra el botón de edición sobre la imagen',\n    },\n    imageUrl: {\n      control: 'text',\n      description: 'URL de la imagen que se muestra',\n    },\n    title: {\n      control: 'text',\n      description: 'Texto alternativo de la imagen',\n    },\n    fieldName: {\n      control: 'text',\n      description: 'Nombre del campo con el que se enviará el fichero',\n    },\n  },\n}"
             },
             {
                 "name": "meta",
@@ -5567,6 +6280,17 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-img-editable/adyd-img-editable.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Meta<AdydImgEditable>",
+                "defaultValue": "{\n  title: 'Átomos/AdydImgEditable',\n  component: AdydImgEditable,\n  tags: ['autodocs'],\n  args: {\n    imageUrl: 'https://placehold.co/600x400',\n    title: 'Imagen de ejemplo',\n  },\n  argTypes: {\n    showButtons: {\n      control: 'boolean',\n      description: 'Muestra el botón de edición sobre la imagen',\n    },\n    imageUrl: {\n      control: 'text',\n      description: 'URL de la imagen que se muestra',\n    },\n    title: {\n      control: 'text',\n      description: 'Texto alternativo de la imagen',\n    },\n    fieldName: {\n      control: 'text',\n      description: 'Nombre del campo con el que se enviará el fichero',\n    },\n  },\n}"
+            },
+            {
+                "name": "meta",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
                 "file": "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
@@ -5578,23 +6302,23 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-nav-tab/adyd-nav-tab.stories.ts",
-                "coverageIgnore": false,
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Meta<AdydNavTab>",
-                "defaultValue": "{\n  title: 'Moléculas/AdydNavTab',\n  component: AdydNavTab,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      imports: [AdydTab],\n    }),\n  ],\n}"
-            },
-            {
-                "name": "meta",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
                 "file": "projects/components/src/lib/adyd-navbar/adyd-navbar.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Meta<AdydNavbar>",
                 "defaultValue": "{\n  title: 'Organismos/AdydNavbar',\n  component: AdydNavbar,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      providers: [\n        { provide: AUTH_SERVICE, useValue: createMockAuth('player') },\n      ],\n    }),\n  ],\n}"
+            },
+            {
+                "name": "meta",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-nav-tab/adyd-nav-tab.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Meta<AdydNavTab>",
+                "defaultValue": "{\n  title: 'Moléculas/AdydNavTab',\n  component: AdydNavTab,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      imports: [AdydTab],\n    }),\n  ],\n}"
             },
             {
                 "name": "meta",
@@ -5617,6 +6341,17 @@
                 "deprecationMessage": "",
                 "type": "Meta<AdydSpinner>",
                 "defaultValue": "{\n  title: 'Moléculas/AdydSpinner',\n  component: AdydSpinner,\n  tags: ['autodocs'],\n}"
+            },
+            {
+                "name": "meta",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-toast/adyd-toast.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Meta<AdydToast>",
+                "defaultValue": "{\n  title: 'Moléculas/AdydToast',\n  component: AdydToast,\n  tags: ['autodocs'],\n}"
             },
             {
                 "name": "meta",
@@ -5861,6 +6596,17 @@
                 "defaultValue": "{\n  args: {\n    showButtons: false,\n  },\n}"
             },
             {
+                "name": "Success",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-toast/adyd-toast.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{\n  name: 'Éxito',\n  args: {\n    title: 'Hechizo preparado',\n    message: 'Todos los requisitos necesarios fueron cumplidos.',\n    type: 'success',\n  },\n}"
+            },
+            {
                 "name": "Top",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
@@ -5918,6 +6664,19 @@
         ],
         "functions": [],
         "typealiases": [
+            {
+                "name": "AdydMessageType",
+                "ctype": "miscellaneous",
+                "subtype": "typealias",
+                "coverageIgnore": false,
+                "rawtype": "\"success\" | \"error\" | \"info\"",
+                "file": "projects/components/src/lib/model/adyd-message-type.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "rawdescription": "",
+                "description": "",
+                "kind": 193
+            },
             {
                 "name": "ButtonStyle",
                 "ctype": "miscellaneous",
@@ -6027,6 +6786,19 @@
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
                 "coverageIgnore": false,
+                "rawtype": "StoryObj<AdydForm>",
+                "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "rawdescription": "",
+                "description": "",
+                "kind": 184
+            },
+            {
+                "name": "Story",
+                "ctype": "miscellaneous",
+                "subtype": "typealias",
+                "coverageIgnore": false,
                 "rawtype": "StoryObj<AdydCarousel>",
                 "file": "projects/components/src/lib/adyd-carousel/adyd-carousel.stories.ts",
                 "deprecated": false,
@@ -6053,34 +6825,21 @@
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
                 "coverageIgnore": false,
+                "rawtype": "StoryObj<AdydModal>",
+                "file": "projects/components/src/lib/adyd-modal/adyd-modal.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "rawdescription": "",
+                "description": "",
+                "kind": 184
+            },
+            {
+                "name": "Story",
+                "ctype": "miscellaneous",
+                "subtype": "typealias",
+                "coverageIgnore": false,
                 "rawtype": "StoryObj<AdydError404>",
                 "file": "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts",
-                "deprecated": false,
-                "deprecationMessage": "",
-                "rawdescription": "",
-                "description": "",
-                "kind": 184
-            },
-            {
-                "name": "Story",
-                "ctype": "miscellaneous",
-                "subtype": "typealias",
-                "coverageIgnore": false,
-                "rawtype": "StoryObj<AdydForm>",
-                "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
-                "deprecated": false,
-                "deprecationMessage": "",
-                "rawdescription": "",
-                "description": "",
-                "kind": 184
-            },
-            {
-                "name": "Story",
-                "ctype": "miscellaneous",
-                "subtype": "typealias",
-                "coverageIgnore": false,
-                "rawtype": "StoryObj<AdydImgEditable>",
-                "file": "projects/components/src/lib/adyd-img-editable/adyd-img-editable.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "rawdescription": "",
@@ -6105,6 +6864,19 @@
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
                 "coverageIgnore": false,
+                "rawtype": "StoryObj<AdydImgEditable>",
+                "file": "projects/components/src/lib/adyd-img-editable/adyd-img-editable.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "rawdescription": "",
+                "description": "",
+                "kind": 184
+            },
+            {
+                "name": "Story",
+                "ctype": "miscellaneous",
+                "subtype": "typealias",
+                "coverageIgnore": false,
                 "rawtype": "StoryObj<AdydNavBarCustom>",
                 "file": "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts",
                 "deprecated": false,
@@ -6118,8 +6890,8 @@
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
                 "coverageIgnore": false,
-                "rawtype": "StoryObj<AdydNavTab>",
-                "file": "projects/components/src/lib/adyd-nav-tab/adyd-nav-tab.stories.ts",
+                "rawtype": "StoryObj<AdydNavbar>",
+                "file": "projects/components/src/lib/adyd-navbar/adyd-navbar.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "rawdescription": "",
@@ -6131,8 +6903,8 @@
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
                 "coverageIgnore": false,
-                "rawtype": "StoryObj<AdydNavbar>",
-                "file": "projects/components/src/lib/adyd-navbar/adyd-navbar.stories.ts",
+                "rawtype": "StoryObj<AdydNavTab>",
+                "file": "projects/components/src/lib/adyd-nav-tab/adyd-nav-tab.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "rawdescription": "",
@@ -6159,6 +6931,19 @@
                 "coverageIgnore": false,
                 "rawtype": "StoryObj<AdydSpinner>",
                 "file": "projects/components/src/lib/adyd-spinner/adyd-spinner.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "rawdescription": "",
+                "description": "",
+                "kind": 184
+            },
+            {
+                "name": "Story",
+                "ctype": "miscellaneous",
+                "subtype": "typealias",
+                "coverageIgnore": false,
+                "rawtype": "StoryObj<AdydToast>",
+                "file": "projects/components/src/lib/adyd-toast/adyd-toast.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "rawdescription": "",
@@ -6629,6 +7414,32 @@
                     "deprecationMessage": "",
                     "type": "Meta<AdydForm>",
                     "defaultValue": "{\n  title: 'Moléculas/AdydForm',\n  component: AdydForm,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      imports: [\n        CommonModule,\n        ReactiveFormsModule,\n        FormlyModule.forRoot(),\n        FormlyBootstrapModule,\n        AdydImgEditable,\n      ],\n    }),\n  ],\n  args: {\n    formlyFields: formData,\n    editableModel: initialModel,\n  },\n  render: (args) => {\n    const props = {\n      ...args,\n      formGroup: new FormGroup({}),\n      savedModel: null as Record<string, unknown> | null,\n      save(this: {\n        formGroup: FormGroup;\n        savedModel: Record<string, unknown> | null;\n      }): void {\n        this.savedModel = { ...this.formGroup.value };\n      },\n    };\n\n    return {\n      props,\n      template: `\n        <form [formGroup]=\"formGroup\" (ngSubmit)=\"save()\">\n          <adyd-form\n            [formGroupInputSignal]=\"formGroup\"\n            [formlyFields]=\"formlyFields\"\n            [editableModel]=\"editableModel\">\n            <adyd-img-editable\n              fieldName=\"imagen\"\n              imageUrl=\"https://placehold.co/600x400\"\n              [showButtons]=\"true\"\n              title=\"Imagen\">\n            </adyd-img-editable>\n          </adyd-form>\n\n          <button type=\"submit\" class=\"btn btn-primary mt-3\">\n            Guardar\n          </button>\n\n          <pre class=\"mt-3\">Modelo actual: {{ formGroup.value | json }}</pre>\n          <pre class=\"mt-3\">Guardado: {{ savedModel | json }}</pre>\n        </form>\n      `,\n    };\n  },\n}"
+                }
+            ],
+            "projects/components/src/lib/adyd-modal/adyd-modal.stories.ts": [
+                {
+                    "name": "Basico",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/components/src/lib/adyd-modal/adyd-modal.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{\n  render: () => ({\n    template: `<app-modal-story-host></app-modal-story-host>`,\n  }),\n}",
+                    "rawdescription": "Abre el modal con un contenido de ejemplo que solo muestra un h1.",
+                    "description": "<p>Abre el modal con un contenido de ejemplo que solo muestra un h1.</p>\n"
+                },
+                {
+                    "name": "meta",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/components/src/lib/adyd-modal/adyd-modal.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Meta<AdydModal>",
+                    "defaultValue": "{\n  title: 'Organismos/AdydModal',\n  component: AdydModal,\n  tags: ['autodocs'],\n  decorators: [moduleMetadata({ imports: [ModalStoryHost] })],\n}"
                 }
             ],
             "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts": [
@@ -7102,6 +7913,52 @@
                     "defaultValue": "{\n  args: {\n    showButtons: false,\n  },\n}"
                 }
             ],
+            "projects/components/src/lib/adyd-toast/adyd-toast.stories.ts": [
+                {
+                    "name": "Error",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/components/src/lib/adyd-toast/adyd-toast.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{\n  name: 'Error',\n  args: {\n    title: 'Hechizo fallido',\n    message: 'No hay componentes materiales suficientes para lanzarlo.',\n    type: 'error',\n  },\n}"
+                },
+                {
+                    "name": "Info",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/components/src/lib/adyd-toast/adyd-toast.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{\n  name: 'Información',\n  args: {\n    title: 'Descanso concedido',\n    message: 'Un descanso largo restaura tus puntos de golpe.',\n    type: 'info',\n  },\n}"
+                },
+                {
+                    "name": "meta",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/components/src/lib/adyd-toast/adyd-toast.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Meta<AdydToast>",
+                    "defaultValue": "{\n  title: 'Moléculas/AdydToast',\n  component: AdydToast,\n  tags: ['autodocs'],\n}"
+                },
+                {
+                    "name": "Success",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/components/src/lib/adyd-toast/adyd-toast.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{\n  name: 'Éxito',\n  args: {\n    title: 'Hechizo preparado',\n    message: 'Todos los requisitos necesarios fueron cumplidos.',\n    type: 'success',\n  },\n}"
+                }
+            ],
             "projects/components/src/stories/header.stories.ts": [
                 {
                     "name": "LoggedIn",
@@ -7245,6 +8102,21 @@
             ]
         },
         "groupedTypeAliases": {
+            "projects/components/src/lib/model/adyd-message-type.ts": [
+                {
+                    "name": "AdydMessageType",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "coverageIgnore": false,
+                    "rawtype": "\"success\" | \"error\" | \"info\"",
+                    "file": "projects/components/src/lib/model/adyd-message-type.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "",
+                    "description": "",
+                    "kind": 193
+                }
+            ],
             "projects/components/src/stories/styleguide/style-guide.component.ts": [
                 {
                     "name": "ButtonStyle",
@@ -7359,6 +8231,21 @@
                     "kind": 184
                 }
             ],
+            "projects/components/src/lib/adyd-form/adyd-form.stories.ts": [
+                {
+                    "name": "Story",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "coverageIgnore": false,
+                    "rawtype": "StoryObj<AdydForm>",
+                    "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "",
+                    "description": "",
+                    "kind": 184
+                }
+            ],
             "projects/components/src/lib/adyd-carousel/adyd-carousel.stories.ts": [
                 {
                     "name": "Story",
@@ -7389,6 +8276,21 @@
                     "kind": 184
                 }
             ],
+            "projects/components/src/lib/adyd-modal/adyd-modal.stories.ts": [
+                {
+                    "name": "Story",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "coverageIgnore": false,
+                    "rawtype": "StoryObj<AdydModal>",
+                    "file": "projects/components/src/lib/adyd-modal/adyd-modal.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "",
+                    "description": "",
+                    "kind": 184
+                }
+            ],
             "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts": [
                 {
                     "name": "Story",
@@ -7397,36 +8299,6 @@
                     "coverageIgnore": false,
                     "rawtype": "StoryObj<AdydError404>",
                     "file": "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "rawdescription": "",
-                    "description": "",
-                    "kind": 184
-                }
-            ],
-            "projects/components/src/lib/adyd-form/adyd-form.stories.ts": [
-                {
-                    "name": "Story",
-                    "ctype": "miscellaneous",
-                    "subtype": "typealias",
-                    "coverageIgnore": false,
-                    "rawtype": "StoryObj<AdydForm>",
-                    "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "rawdescription": "",
-                    "description": "",
-                    "kind": 184
-                }
-            ],
-            "projects/components/src/lib/adyd-img-editable/adyd-img-editable.stories.ts": [
-                {
-                    "name": "Story",
-                    "ctype": "miscellaneous",
-                    "subtype": "typealias",
-                    "coverageIgnore": false,
-                    "rawtype": "StoryObj<AdydImgEditable>",
-                    "file": "projects/components/src/lib/adyd-img-editable/adyd-img-editable.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "",
@@ -7449,6 +8321,21 @@
                     "kind": 184
                 }
             ],
+            "projects/components/src/lib/adyd-img-editable/adyd-img-editable.stories.ts": [
+                {
+                    "name": "Story",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "coverageIgnore": false,
+                    "rawtype": "StoryObj<AdydImgEditable>",
+                    "file": "projects/components/src/lib/adyd-img-editable/adyd-img-editable.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "",
+                    "description": "",
+                    "kind": 184
+                }
+            ],
             "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts": [
                 {
                     "name": "Story",
@@ -7464,21 +8351,6 @@
                     "kind": 184
                 }
             ],
-            "projects/components/src/lib/adyd-nav-tab/adyd-nav-tab.stories.ts": [
-                {
-                    "name": "Story",
-                    "ctype": "miscellaneous",
-                    "subtype": "typealias",
-                    "coverageIgnore": false,
-                    "rawtype": "StoryObj<AdydNavTab>",
-                    "file": "projects/components/src/lib/adyd-nav-tab/adyd-nav-tab.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "rawdescription": "",
-                    "description": "",
-                    "kind": 184
-                }
-            ],
             "projects/components/src/lib/adyd-navbar/adyd-navbar.stories.ts": [
                 {
                     "name": "Story",
@@ -7487,6 +8359,21 @@
                     "coverageIgnore": false,
                     "rawtype": "StoryObj<AdydNavbar>",
                     "file": "projects/components/src/lib/adyd-navbar/adyd-navbar.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "",
+                    "description": "",
+                    "kind": 184
+                }
+            ],
+            "projects/components/src/lib/adyd-nav-tab/adyd-nav-tab.stories.ts": [
+                {
+                    "name": "Story",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "coverageIgnore": false,
+                    "rawtype": "StoryObj<AdydNavTab>",
+                    "file": "projects/components/src/lib/adyd-nav-tab/adyd-nav-tab.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "",
@@ -7517,6 +8404,21 @@
                     "coverageIgnore": false,
                     "rawtype": "StoryObj<AdydSpinner>",
                     "file": "projects/components/src/lib/adyd-spinner/adyd-spinner.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "",
+                    "description": "",
+                    "kind": 184
+                }
+            ],
+            "projects/components/src/lib/adyd-toast/adyd-toast.stories.ts": [
+                {
+                    "name": "Story",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "coverageIgnore": false,
+                    "rawtype": "StoryObj<AdydToast>",
+                    "file": "projects/components/src/lib/adyd-toast/adyd-toast.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "",
@@ -7592,7 +8494,7 @@
         "children": []
     },
     "coverage": {
-        "count": 4,
+        "count": 5,
         "status": "low",
         "files": [
             {
@@ -8039,6 +8941,63 @@
                 "status": "low"
             },
             {
+                "filePath": "projects/components/src/lib/adyd-modal/adyd-modal.stories.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "DemoTitleContent",
+                "coveragePercent": 100,
+                "coverageCount": "1/1",
+                "status": "very-good"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-modal/adyd-modal.stories.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "ModalStoryHost",
+                "coveragePercent": 25,
+                "coverageCount": "1/4",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-modal/adyd-modal.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "Basico",
+                "coveragePercent": 100,
+                "coverageCount": "1/1",
+                "status": "very-good"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-modal/adyd-modal.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "meta",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-modal/adyd-modal.stories.ts",
+                "type": "type alias",
+                "linktype": "miscellaneous",
+                "linksubtype": "typealias",
+                "name": "Story",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-modal/adyd-modal.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "AdydModal",
+                "coveragePercent": 0,
+                "coverageCount": "0/11",
+                "status": "low"
+            },
+            {
                 "filePath": "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts",
                 "type": "variable",
                 "linktype": "miscellaneous",
@@ -8383,6 +9342,65 @@
                 "status": "good"
             },
             {
+                "filePath": "projects/components/src/lib/adyd-toast/adyd-toast.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "Error",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-toast/adyd-toast.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "Info",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-toast/adyd-toast.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "meta",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-toast/adyd-toast.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "Success",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-toast/adyd-toast.stories.ts",
+                "type": "type alias",
+                "linktype": "miscellaneous",
+                "linksubtype": "typealias",
+                "name": "Story",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-toast/adyd-toast.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "AdydToast",
+                "coveragePercent": 30,
+                "coverageCount": "3/10",
+                "status": "medium"
+            },
+            {
                 "filePath": "projects/components/src/lib/components.ts",
                 "type": "component",
                 "linktype": "component",
@@ -8651,6 +9669,16 @@
                 "name": "AdydLi",
                 "coveragePercent": 0,
                 "coverageCount": "0/5",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/components/src/lib/model/adyd-message-type.ts",
+                "type": "type alias",
+                "linktype": "miscellaneous",
+                "linksubtype": "typealias",
+                "name": "AdydMessageType",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
                 "status": "low"
             },
             {
