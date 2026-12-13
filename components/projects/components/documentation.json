@@ -1380,6 +1380,45 @@
             }
         },
         {
+            "name": "AdydFormSideDirective",
+            "id": "directive-AdydFormSideDirective-27bb52dc6129bc963119c5f958ff85f8ce84681b8ebeeb93477594bc1bfc242f91df49284d617c116d2c4f420cc69015306e0dbacb41acbcf4606b6da61cec28",
+            "file": "projects/components/src/lib/directives/adyd-form-side-directive.ts",
+            "type": "directive",
+            "description": "<p>Marca contenido proyectado que debe colocarse en la columna lateral de\n<code>&lt;adyd-form&gt;</code> (por ejemplo, imágenes) en lugar del flujo normal sobre el formulario.</p>\n<b>Example :</b><div><pre class=\"line-numbers\"><code class=\"language-html\">&lt;adyd-form ...&gt;\n  &lt;adyd-img-editable adydFormSide fieldName=&quot;imagen&quot; imageUrl=&quot;...&quot; /&gt;\n&lt;/adyd-form&gt;</code></pre></div><p><code>&lt;adyd-form&gt;</code> detecta el marcador con la consulta al DOM\n<code>querySelector(&#39;[adydFormSide]&#39;)</code> en su <code>ngAfterViewInit</code>, y proyecta ese\ncontenido en una columna lateral de Bootstrap. Importar esta directiva es\nopcional: el atributo funciona como puro marcado CSS.</p>\n",
+            "rawdescription": "\n\nMarca contenido proyectado que debe colocarse en la columna lateral de\n`<adyd-form>` (por ejemplo, imágenes) en lugar del flujo normal sobre el formulario.\n\n```html\n<adyd-form ...>\n  <adyd-img-editable adydFormSide fieldName=\"imagen\" imageUrl=\"...\" />\n</adyd-form>\n```\n\n`<adyd-form>` detecta el marcador con la consulta al DOM\n`querySelector('[adydFormSide]')` en su `ngAfterViewInit`, y proyecta ese\ncontenido en una columna lateral de Bootstrap. Importar esta directiva es\nopcional: el atributo funciona como puro marcado CSS.\n",
+            "sourceCode": "import {Directive} from '@angular/core';\n\n/**\n * Marca contenido proyectado que debe colocarse en la columna lateral de\n * `<adyd-form>` (por ejemplo, imágenes) en lugar del flujo normal sobre el formulario.\n *\n * ```html\n * <adyd-form ...>\n *   <adyd-img-editable adydFormSide fieldName=\"imagen\" imageUrl=\"...\" />\n * </adyd-form>\n * ```\n *\n * `<adyd-form>` detecta el marcador con la consulta al DOM\n * `querySelector('[adydFormSide]')` en su `ngAfterViewInit`, y proyecta ese\n * contenido en una columna lateral de Bootstrap. Importar esta directiva es\n * opcional: el atributo funciona como puro marcado CSS.\n */\n@Directive({\n    selector: '[adydFormSide]',\n})\nexport class AdydFormSideDirective {\n}",
+            "selector": "[adydFormSide]",
+            "providers": [],
+            "hostDirectives": [],
+            "standalone": true,
+            "inputsClass": [],
+            "outputsClass": [],
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [],
+            "hostListeners": [],
+            "propertiesClass": [],
+            "methodsClass": [],
+            "coverageIgnore": false,
+            "jsdoctags": [
+                {
+                    "pos": 42,
+                    "end": 615,
+                    "kind": 321,
+                    "id": 0,
+                    "flags": 16777216,
+                    "modifierFlagsCache": 0,
+                    "transformFlags": 0,
+                    "comment": "Marca contenido proyectado que debe colocarse en la columna lateral de\n`<adyd-form>` (por ejemplo, imágenes) en lugar del flujo normal sobre el formulario.\n\n```html\n<adyd-form ...>\n  <adyd-img-editable adydFormSide fieldName=\"imagen\" imageUrl=\"...\" />\n</adyd-form>\n```\n\n`<adyd-form>` detecta el marcador con la consulta al DOM\n`querySelector('[adydFormSide]')` en su `ngAfterViewInit`, y proyecta ese\ncontenido en una columna lateral de Bootstrap. Importar esta directiva es\nopcional: el atributo funciona como puro marcado CSS."
+                }
+            ],
+            "extends": [],
+            "relationships": {
+                "incoming": [],
+                "outgoing": []
+            }
+        },
+        {
             "name": "AdydTab",
             "id": "directive-AdydTab-b02463661eaf225cc4af9088ee8b1d2596856415fb16e1b84fcf0324ea98e379526a66e5660d87348045db27ad46946738cf5972ab6e4d1f1ed4dc90ae1fec4e",
             "file": "projects/components/src/lib/adyd-nav-tab/adyd-tab.ts",
@@ -2548,7 +2587,7 @@
         },
         {
             "name": "AdydForm",
-            "id": "component-AdydForm-d8f49fc427d69363880340ec1fe5133b6783f959ee2eea48bffd224a76f613030fe654ed97d440b33794f5179e501a09fac28fbac043c93a3c0954509174d4c4",
+            "id": "component-AdydForm-2d6fbe5d1de301333eaaceef4e6c11bceef8f10d7753c0a59d612d9aa48e9a9b25b447d2c00e7fbcc6cae772b6a267648cd5343b4a79f54e1af5637472b7fb0c",
             "file": "projects/components/src/lib/adyd-form/adyd-form.ts",
             "changeDetection": "ChangeDetectionStrategy.OnPush",
             "encapsulation": [],
@@ -2577,7 +2616,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 20,
+                    "line": 19,
                     "rawdescription": "\n",
                     "modifierKind": [
                         125
@@ -2593,7 +2632,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 18,
+                    "line": 17,
                     "rawdescription": "\n",
                     "modifierKind": [
                         125
@@ -2609,7 +2648,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 19,
+                    "line": 18,
                     "rawdescription": "\n",
                     "modifierKind": [
                         125
@@ -2620,6 +2659,57 @@
             "outputsClass": [],
             "propertiesClass": [
                 {
+                    "name": "domMarker",
+                    "coverageIgnore": false,
+                    "defaultValue": "signal(false)",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "<p>Respaldo: marcador hallado por consulta al DOM si la directiva no se instanció.</p>\n",
+                    "line": 26,
+                    "rawdescription": "\nRespaldo: marcador hallado por consulta al DOM si la directiva no se instanció.",
+                    "modifierKind": [
+                        123,
+                        148
+                    ]
+                },
+                {
+                    "name": "elementRef",
+                    "coverageIgnore": false,
+                    "defaultValue": "inject<ElementRef>(ElementRef)",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 33,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        123,
+                        148
+                    ]
+                },
+                {
+                    "name": "hasSideContent",
+                    "coverageIgnore": false,
+                    "defaultValue": "computed(() => this.sideMarker() !== undefined || this.domMarker())",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "<p><code>true</code> cuando hay contenido proyectado marcado con <code>[adydFormSide]</code>.</p>\n",
+                    "line": 29,
+                    "rawdescription": "\n`true` cuando hay contenido proyectado marcado con `[adydFormSide]`.",
+                    "modifierKind": [
+                        125,
+                        148
+                    ]
+                },
+                {
                     "name": "options",
                     "coverageIgnore": false,
                     "defaultValue": "{formState: {}}",
@@ -2628,9 +2718,9 @@
                     "type": "FormlyFormOptions",
                     "indexKey": "",
                     "optional": false,
-                    "description": "<p>Opciones de Formly. <code>formState</code> queda disponible en <code>field.options.formState</code>.</p>\n",
-                    "line": 26,
-                    "rawdescription": "\nOpciones de Formly. `formState` queda disponible en `field.options.formState`.",
+                    "description": "",
+                    "line": 31,
+                    "rawdescription": "\n",
                     "modifierKind": [
                         125,
                         148
@@ -2645,16 +2735,47 @@
                     "type": "unknown",
                     "indexKey": "",
                     "optional": false,
-                    "description": "<p>Componente proyectado que aporta valores extra al formulario.</p>\n",
+                    "description": "",
+                    "line": 21,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        125,
+                        148
+                    ]
+                },
+                {
+                    "name": "sideMarker",
+                    "coverageIgnore": false,
+                    "defaultValue": "contentChild(AdydFormSideDirective)",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
                     "line": 23,
-                    "rawdescription": "\nComponente proyectado que aporta valores extra al formulario.",
+                    "rawdescription": "\n",
                     "modifierKind": [
                         125,
                         148
                     ]
                 }
             ],
-            "methodsClass": [],
+            "methodsClass": [
+                {
+                    "name": "ngAfterViewChecked",
+                    "coverageIgnore": false,
+                    "args": [],
+                    "optional": false,
+                    "returnType": "void",
+                    "typeParameters": [],
+                    "line": 60,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\n",
+                    "description": ""
+                }
+            ],
             "coverageIgnore": false,
             "deprecated": false,
             "deprecationMessage": "",
@@ -2674,7 +2795,7 @@
             "description": "",
             "rawdescription": "\n",
             "type": "component",
-            "sourceCode": "import {Component, contentChild, effect, input} from '@angular/core';\nimport {FormControl, FormGroup, ReactiveFormsModule} from \"@angular/forms\";\nimport {FormlyFieldConfig, FormlyFormOptions, FormlyModule} from \"@ngx-formly/core\";\nimport {AdydFormField} from \"../model/AdydFormField\";\n\n\n\n@Component({\n    imports: [\n        ReactiveFormsModule,\n        FormlyModule\n    ],\n    selector: 'adyd-form',\n    styleUrl: './adyd-form.css',\n    templateUrl: './adyd-form.html',\n})\nexport class AdydForm<T extends Record<string, any> = Record<string, any>> {\n    public formGroupInputSignal = input.required<FormGroup>();\n    public formlyFields = input.required<FormlyFieldConfig[]>();\n    public editableModel = input.required<T>();\n\n    /** Componente proyectado que aporta valores extra al formulario. */\n    public readonly projectedField = contentChild(AdydFormField);\n\n    /** Opciones de Formly. `formState` queda disponible en `field.options.formState`. */\n    public readonly options: FormlyFormOptions = {formState: {}};\n\n    constructor() {\n        effect(() => {\n            const field = this.projectedField();\n            if (!field) {\n                return;\n            }\n\n            const name = field.fieldName();\n            const value = field.fieldValue();\n\n            this.options.formState = {\n                ...(this.options.formState as Record<string, unknown>),\n                [name]: value,\n            };\n\n            const group = this.formGroupInputSignal();\n            const control = group.get(name);\n            if (control) {\n                control.setValue(value, {emitEvent: false});\n            } else {\n                group.addControl(name, new FormControl(value));\n            }\n        });\n    }\n}\n",
+            "sourceCode": "import {Component, ElementRef, contentChild, effect, inject, input, signal, computed} from '@angular/core';\nimport {FormControl, FormGroup, ReactiveFormsModule} from \"@angular/forms\";\nimport {FormlyFieldConfig, FormlyFormOptions, FormlyModule} from \"@ngx-formly/core\";\nimport {AdydFormField} from \"../model/AdydFormField\";\nimport {AdydFormSideDirective} from \"../directives/adyd-form-side-directive\";\n\n@Component({\n    imports: [\n        ReactiveFormsModule,\n        FormlyModule\n    ],\n    selector: 'adyd-form',\n    styleUrl: './adyd-form.css',\n    templateUrl: './adyd-form.html',\n})\nexport class AdydForm<T extends Record<string, any> = Record<string, any>> {\n    public formGroupInputSignal = input.required<FormGroup>();\n    public formlyFields = input.required<FormlyFieldConfig[]>();\n    public editableModel = input.required<T>();\n\n    public readonly projectedField = contentChild(AdydFormField);\n\n    public readonly sideMarker = contentChild(AdydFormSideDirective);\n\n    /** Respaldo: marcador hallado por consulta al DOM si la directiva no se instanció. */\n    private readonly domMarker = signal(false);\n\n    /** `true` cuando hay contenido proyectado marcado con `[adydFormSide]`. */\n    public readonly hasSideContent = computed(() => this.sideMarker() !== undefined || this.domMarker());\n\n    public readonly options: FormlyFormOptions = {formState: {}};\n\n    private readonly elementRef = inject<ElementRef>(ElementRef);\n\n    constructor() {\n        effect(() => {\n            const field = this.projectedField();\n            if (!field) {\n                return;\n            }\n\n            const name = field.fieldName();\n            const value = field.fieldValue();\n\n            this.options.formState = {\n                ...(this.options.formState as Record<string, unknown>),\n                [name]: value,\n            };\n\n            const group = this.formGroupInputSignal();\n            const control = group.get(name);\n            if (control) {\n                control.setValue(value, {emitEvent: false});\n            } else {\n                group.addControl(name, new FormControl(value));\n            }\n        });\n    }\n\n    ngAfterViewChecked(): void {\n        if (!this.domMarker() && this.elementRef.nativeElement.querySelector('[adydFormSide]') !== null) {\n            this.domMarker.set(true);\n        }\n    }\n}",
             "styleUrl": "./adyd-form.css",
             "assetsDirs": [],
             "styleUrlsData": [
@@ -2690,7 +2811,7 @@
                 "deprecated": false,
                 "deprecationMessage": "",
                 "args": [],
-                "line": 26,
+                "line": 33,
                 "rawdescription": "\n"
             },
             "extends": [],
@@ -2707,7 +2828,7 @@
                     }
                 ]
             },
-            "templateData": "<div class=\"container\">\n        <ng-content></ng-content>\n        <formly-form\n                [form]=\"formGroupInputSignal()\"\n                [fields]=\"formlyFields()\"\n                [model]=\"editableModel()\"\n                [options]=\"options\">\n        </formly-form>\n\n</div>\n"
+            "templateData": "<div class=\"container\">\n    @if (hasSideContent()) {\n        <!-- Contenido marcado con [adydFormSide] pasa a una columna lateral -->\n        <div class=\"row g-3\">\n            <div class=\"col-md-4 col-xl-3\">\n                <ng-content select=\"[adydFormSide]\"></ng-content>\n            </div>\n            <div class=\"col-md-8 col-xl-9\">\n                <ng-content></ng-content>\n                <formly-form\n                        [form]=\"formGroupInputSignal()\"\n                        [fields]=\"formlyFields()\"\n                        [model]=\"editableModel()\"\n                        [options]=\"options\">\n                </formly-form>\n            </div>\n        </div>\n    } @else {\n        <!-- Disposición por defecto: contenido proyectado sobre el formulario -->\n        <ng-content></ng-content>\n        <formly-form\n                [form]=\"formGroupInputSignal()\"\n                [fields]=\"formlyFields()\"\n                [model]=\"editableModel()\"\n                [options]=\"options\">\n        </formly-form>\n    }\n</div>"
         },
         {
             "name": "AdydImgEditable",
@@ -3618,7 +3739,7 @@
             "assetsDirs": [],
             "styleUrlsData": [
                 {
-                    "data": ".adyd-dialog {\n    width: min(92vw, 44rem);\n    max-height: 85vh;\n    margin: auto;\n    padding: 0;\n    overflow: hidden;\n    display: flex;\n    flex-direction: column;\n    color: var(--adyd-ink-primary);\n    background: linear-gradient(180deg, var(--adyd-bg-parchment) 0%, var(--adyd-bg-parchment-dark) 100%);\n    border: 2px solid var(--adyd-border-outer);\n    border-radius: 6px;\n    box-shadow:\n            inset 0 0 0 2px var(--adyd-border-inner),\n            inset 0 0 24px rgba(74, 46, 16, 0.22),\n            0 18px 45px rgba(0, 0, 0, 0.72);\n    font-family: Georgia, 'Times New Roman', serif;\n}\n\n.adyd-dialog:not([open]) {\n    display: none;\n}\n\n.adyd-dialog::backdrop {\n    background: rgba(14, 9, 5, 0.75);\n    backdrop-filter: blur(2px);\n}\n\n.adyd-dialog__header {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 1rem;\n    padding: 0.85rem 1.25rem;\n    background: linear-gradient(90deg, #1f140d 0%, var(--adyd-bg-header) 50%, #1f140d 100%);\n    border-bottom: 2px solid var(--adyd-border-inner);\n    color: var(--adyd-ink-on-dark);\n}\n\n.adyd-dialog__title {\n    margin: 0;\n    font-size: 1.12rem;\n    font-weight: 700;\n    letter-spacing: 0.06em;\n    text-transform: uppercase;\n    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);\n}\n\n.adyd-dialog__body {\n    flex: 1 1 auto;\n    overflow-y: auto;\n    padding: 1.25rem;\n    line-height: 1.5;\n}\n\n.adyd-dialog__body::-webkit-scrollbar,\n.adyd-log::-webkit-scrollbar {\n    width: 8px;\n}\n\n.adyd-dialog__body::-webkit-scrollbar-track {\n    background: rgba(122, 84, 36, 0.12);\n}\n\n.adyd-dialog__body::-webkit-scrollbar-thumb {\n    background: var(--adyd-border-outer);\n    border-radius: 4px;\n    border: 1px solid var(--adyd-border-inner);\n}\n\n.adyd-dialog__footer {\n    display: flex;\n    justify-content: flex-end;\n    align-items: center;\n    gap: 0.75rem;\n    padding: 0.8rem 1.25rem;\n    background: rgba(122, 84, 36, 0.12);\n    border-top: 1px solid rgba(122, 84, 36, 0.35);\n}\n\n.adyd-dialog__btn {\n    padding: 0.48rem 1.15rem;\n    font-family: 'Cinzel', Georgia, serif;\n    font-size: 0.85rem;\n    font-weight: 700;\n    letter-spacing: 0.05em;\n    text-transform: uppercase;\n    color: var(--adyd-ink-on-dark);\n    background: linear-gradient(180deg, #4b3221 0%, #2c1c12 100%);\n    border: 1px solid var(--adyd-border-inner);\n    border-radius: 4px;\n    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);\n    cursor: pointer;\n    transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease;\n}\n\n.adyd-dialog__btn:hover {\n    background: linear-gradient(180deg, #5e3f29 0%, #382417 100%);\n    border-color: var(--adyd-accent-gold-hover);\n}\n\n.adyd-dialog__btn:active {\n    transform: translateY(1px);\n}\n\n.adyd-dialog__btn:focus-visible {\n    outline: 2px solid var(--adyd-accent-gold-hover);\n    outline-offset: 2px;\n}",
+                    "data": ".adyd-dialog {\n    width: min(92vw, 44rem);\n    max-height: 85vh;\n    margin: auto;\n    padding: 0;\n    overflow: hidden;\n    display: flex;\n    flex-direction: column;\n    color: var(--adyd-ink-primary);\n    background: linear-gradient(180deg, var(--adyd-bg-parchment) 0%, var(--adyd-bg-parchment-dark) 100%);\n    border: 2px solid var(--adyd-border-outer);\n    border-radius: 6px;\n    box-shadow:\n            inset 0 0 0 2px var(--adyd-border-inner),\n            inset 0 0 24px rgba(74, 46, 16, 0.22),\n            0 18px 45px rgba(0, 0, 0, 0.72);\n    font-family: Georgia, 'Times New Roman', serif;\n}\n\n.adyd-dialog:not([open]) {\n    display: none;\n}\n\n.adyd-dialog::backdrop {\n    background: rgba(14, 9, 5, 0.75);\n    backdrop-filter: blur(2px);\n}\n\n.adyd-dialog__header {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 1rem;\n    padding: 0.85rem 1.25rem;\n    background: linear-gradient(90deg, #1f140d 0%, var(--adyd-bg-header) 50%, #1f140d 100%);\n    border-bottom: 2px solid var(--adyd-border-inner);\n    border-top-left-radius: 6px;\n    border-top-right-radius: 6px;\n    color: var(--adyd-ink-on-dark);\n}\n\n.adyd-dialog__title {\n    margin: 0;\n    font-size: 1.12rem;\n    font-weight: 700;\n    letter-spacing: 0.06em;\n    text-transform: uppercase;\n    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);\n}\n\n.adyd-dialog__body {\n    flex: 1 1 auto;\n    overflow-y: auto;\n    padding: 1.25rem;\n    line-height: 1.5;\n}\n\n.adyd-dialog__body::-webkit-scrollbar,\n.adyd-log::-webkit-scrollbar {\n    width: 8px;\n}\n\n.adyd-dialog__body::-webkit-scrollbar-track {\n    background: rgba(122, 84, 36, 0.12);\n}\n\n.adyd-dialog__body::-webkit-scrollbar-thumb {\n    background: var(--adyd-border-outer);\n    border-radius: 4px;\n    border: 1px solid var(--adyd-border-inner);\n}\n\n.adyd-dialog__footer {\n    display: flex;\n    justify-content: flex-end;\n    align-items: center;\n    gap: 0.75rem;\n    padding: 0.8rem 1.25rem;\n    background: rgba(122, 84, 36, 0.12);\n    border-top: 1px solid rgba(122, 84, 36, 0.35);\n}\n\n.adyd-dialog__btn {\n    padding: 0.48rem 1.15rem;\n    font-family: 'Cinzel', Georgia, serif;\n    font-size: 0.85rem;\n    font-weight: 700;\n    letter-spacing: 0.05em;\n    text-transform: uppercase;\n    color: var(--adyd-ink-on-dark);\n    background: linear-gradient(180deg, #4b3221 0%, #2c1c12 100%);\n    border: 1px solid var(--adyd-border-inner);\n    border-radius: 4px;\n    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);\n    cursor: pointer;\n    transition: background 0.15s ease, transform 0.1s ease, border-color 0.15s ease;\n}\n\n.adyd-dialog__btn:hover {\n    background: linear-gradient(180deg, #5e3f29 0%, #382417 100%);\n    border-color: var(--adyd-accent-gold-hover);\n}\n\n.adyd-dialog__btn:active {\n    transform: translateY(1px);\n}\n\n.adyd-dialog__btn:focus-visible {\n    outline: 2px solid var(--adyd-accent-gold-hover);\n    outline-offset: 2px;\n}\n\n/* Botón de cierre (✕) del modal */\n.adyd-dialog__close {\n    display: inline-flex;\n    flex-shrink: 0;\n    align-items: center;\n    justify-content: center;\n    width: 1.6rem;\n    height: 1.6rem;\n    margin: 0;\n    padding: 0;\n    color: #ffffff;\n    background: transparent;\n    border: none;\n    border-radius: 50%;\n    cursor: pointer;\n}\n\n.adyd-dialog__close::before {\n    content: '\\2715';\n    font-size: 1rem;\n    line-height: 1;\n}\n\n.adyd-dialog__close:hover {\n    background: rgba(255, 255, 255, 0.12);\n}\n\n.adyd-dialog__close:focus-visible {\n    outline: 2px solid var(--adyd-accent-gold-hover);\n    outline-offset: 2px;\n}\n",
                     "styleUrl": "./adyd-modal.css"
                 }
             ],
@@ -3634,7 +3755,7 @@
                 ],
                 "outgoing": []
             },
-            "templateData": "<dialog #dialogEl class=\"dialog\" [id]=\"dialogId()\" [attr.aria-labelledby]=\"titleId()\" (click)=\"onBackdropClick($event)\">\n    <div class=\"adyd-dialog__header\">\n        <h1 class=\"adyd-dialog__title\" [id]=\"titleId()\">{{ title() }}</h1>\n        <button type=\"button\" class=\"btn-close\" commandfor=\"invokerDialog\" command=\"close\" aria-label=\"Close\" (click)=\"close()\"></button>\n    </div>\n    <div class=\"dialog-body\">\n        <ng-container #bodyHost />\n    </div>\n</dialog>"
+            "templateData": "<dialog #dialogEl class=\"adyd-dialog\" [id]=\"dialogId()\" [attr.aria-labelledby]=\"titleId()\" (click)=\"onBackdropClick($event)\">\n    <div class=\"adyd-dialog__header\">\n        <h1 class=\"adyd-dialog__title\" [id]=\"titleId()\">{{ title() }}</h1>\n        <button type=\"button\" class=\"adyd-dialog__close\" aria-label=\"Cerrar\" (click)=\"close()\"></button>\n    </div>\n    <div class=\"adyd-dialog__body\">\n        <ng-container #bodyHost />\n    </div>\n</dialog>\n"
         },
         {
             "name": "AdydNavbar",
@@ -4122,7 +4243,7 @@
         },
         {
             "name": "AdydSidePanel",
-            "id": "component-AdydSidePanel-21ef469651a7be102567bdd6d87f753872a8ccf09962bcb527800993ebd18293dbad2de18fb2f400e8948f191e575a38fa41fede4c4a3064f23162a85aa44fcc",
+            "id": "component-AdydSidePanel-584b6961489063499c61f39637d95c432760a54f5ab555b5c5fb26ada1adf97e18152b3c00a149a8f09e941814e799428a67a344e1c933dced15c4daaa1e3e94",
             "file": "projects/components/src/lib/adyd-side-panel/adyd-side-panel.ts",
             "changeDetection": "ChangeDetectionStrategy.OnPush",
             "encapsulation": [],
@@ -4160,7 +4281,25 @@
                 }
             ],
             "outputsClass": [],
-            "propertiesClass": [],
+            "propertiesClass": [
+                {
+                    "name": "activeClass",
+                    "coverageIgnore": false,
+                    "defaultValue": "'adyd-side-panel__item--active'",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "string",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "<p>Clase del item activo definida en el tema (adyd-theme.css). Sustituye a la\n clase genérica &#39;active&#39;, que Bootstrap pinta con sus propios colores.</p>\n",
+                    "line": 20,
+                    "rawdescription": "\nClase del item activo definida en el tema (adyd-theme.css). Sustituye a la\n clase genérica 'active', que Bootstrap pinta con sus propios colores.",
+                    "modifierKind": [
+                        124,
+                        148
+                    ]
+                }
+            ],
             "methodsClass": [],
             "coverageIgnore": false,
             "deprecated": false,
@@ -4179,7 +4318,7 @@
             "description": "",
             "rawdescription": "\n",
             "type": "component",
-            "sourceCode": "import {Component, computed, input} from '@angular/core';\nimport {AdydLi} from \"../model/adyd-li\";\nimport {RouterLink, RouterLinkActive} from \"@angular/router\";\n\n@Component({\n  imports: [\n    RouterLinkActive,\n    RouterLink\n  ],\n  selector: 'adyd-side-panel',\n  styleUrl: './adyd-side-panel.css',\n  templateUrl: './adyd-side-panel.html',\n})\nexport class AdydSidePanel {\n\n  public listItems = input.required<AdydLi[]>()\n\n  constructor() {\n  }\n\n}\n",
+            "sourceCode": "import {Component, computed, input} from '@angular/core';\nimport {AdydLi} from \"../model/adyd-li\";\nimport {RouterLink, RouterLinkActive} from \"@angular/router\";\n\n@Component({\n  imports: [\n    RouterLinkActive,\n    RouterLink\n  ],\n  selector: 'adyd-side-panel',\n  styleUrl: './adyd-side-panel.css',\n  templateUrl: './adyd-side-panel.html',\n})\nexport class AdydSidePanel {\n\n  public listItems = input.required<AdydLi[]>()\n\n  /** Clase del item activo definida en el tema (adyd-theme.css). Sustituye a la\n   *  clase genérica 'active', que Bootstrap pinta con sus propios colores. */\n  protected readonly activeClass = 'adyd-side-panel__item--active';\n\n  constructor() {\n  }\n\n}\n",
             "styleUrl": "./adyd-side-panel.css",
             "assetsDirs": [],
             "styleUrlsData": [
@@ -4195,7 +4334,7 @@
                 "deprecated": false,
                 "deprecationMessage": "",
                 "args": [],
-                "line": 16,
+                "line": 20,
                 "rawdescription": "\n"
             },
             "extends": [],
@@ -4217,7 +4356,7 @@
                     }
                 ]
             },
-            "templateData": "<div class=\"container h-100 d-flex flex-column justify-content-center align-items-center\">\n    <ul class=\"list-group text-center w-auto\">\n        @for (item of this.listItems(); track $index) {\n            <li [routerLink]=\"item.link\" routerLinkActive=\"active\"\n                class=\"list-group-item list-group-item-action mb-2\">\n                {{ item.label }}\n            </li>\n        }\n    </ul>\n</div>"
+            "templateData": "<div class=\"container h-100 d-flex flex-column justify-content-center align-items-center\">\n    <ul class=\"list-group text-center w-auto\">\n        @for (item of this.listItems(); track $index) {\n            <li [routerLink]=\"item.link\" [routerLinkActive]=\"activeClass\"\n                class=\"list-group-item list-group-item-action mb-2\">\n                {{ item.label }}\n            </li>\n        }\n    </ul>\n</div>"
         },
         {
             "name": "AdydSpinner",
@@ -5761,6 +5900,17 @@
                 "name": "Basico",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{}"
+            },
+            {
+                "name": "Basico",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
                 "file": "projects/components/src/lib/adyd-modal/adyd-modal.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
@@ -5769,17 +5919,6 @@
                 "defaultValue": "{\n  render: () => ({\n    template: `<app-modal-story-host></app-modal-story-host>`,\n  }),\n}",
                 "rawdescription": "Abre el modal con un contenido de ejemplo que solo muestra un h1.",
                 "description": "<p>Abre el modal con un contenido de ejemplo que solo muestra un h1.</p>\n"
-            },
-            {
-                "name": "Basico",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts",
-                "coverageIgnore": false,
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Story",
-                "defaultValue": "{}"
             },
             {
                 "name": "buttons",
@@ -5791,6 +5930,17 @@
                 "deprecationMessage": "",
                 "type": "NavBarButton[]",
                 "defaultValue": "[\n  { action: 'save', label: 'Guardar', variant: 'primary', icon: 'bi bi-check-lg' },\n  { action: 'cancel', label: 'Cancelar', variant: 'secondary', icon: 'bi bi-x-lg' },\n]"
+            },
+            {
+                "name": "camposProducto",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "[]",
+                "defaultValue": "[\n  {\n    key: 'nombre',\n    type: 'input',\n    props: {\n      label: 'Nombre del producto',\n      placeholder: 'Introduce el nombre',\n      required: true,\n    },\n  },\n  {\n    key: 'descripcion',\n    type: 'textarea',\n    props: {\n      label: 'Descripción',\n      rows: 3,\n    },\n  },\n]"
             },
             {
                 "name": "cards",
@@ -5851,7 +6001,7 @@
                 "name": "createMockAuth",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts",
+                "file": "projects/components/src/lib/adyd-navbar/adyd-navbar.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
@@ -5862,7 +6012,7 @@
                 "name": "createMockAuth",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-navbar/adyd-navbar.stories.ts",
+                "file": "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
@@ -5950,23 +6100,23 @@
                 "name": "Default",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
-                "coverageIgnore": false,
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Story",
-                "defaultValue": "{\n  args: {\n    adydChipItemInputSignal: { \n      id: 1, \n      label: 'Chip de ejemplo', \n      direction: true, \n      lastModificationDate: new Date() \n    },\n  },\n}"
-            },
-            {
-                "name": "Default",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
                 "file": "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Story",
                 "defaultValue": "{\n  args: {},\n}"
+            },
+            {
+                "name": "Default",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{\n  args: {\n    adydChipItemInputSignal: { \n      id: 1, \n      label: 'Chip de ejemplo', \n      direction: true, \n      lastModificationDate: new Date() \n    },\n  },\n}"
             },
             {
                 "name": "Default",
@@ -6066,6 +6216,19 @@
                 "deprecationMessage": "",
                 "type": "Story",
                 "defaultValue": "{\n  name: 'Grande',\n  args: { size: 'lg' },\n}"
+            },
+            {
+                "name": "ImagenLateral",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{\n  args: {\n    formlyFields: camposProducto,\n    editableModel: modeloProducto,\n  },\n  render: (args) => {\n    const props = {\n      ...args,\n      formGroup: new FormGroup({}),\n    };\n\n    return {\n      props,\n      template: `\n        <form [formGroup]=\"formGroup\">\n          <adyd-form\n            [formGroupInputSignal]=\"formGroup\"\n            [formlyFields]=\"formlyFields\"\n            [editableModel]=\"editableModel\">\n\n            <adyd-img-editable\n              adydFormSide\n              fieldName=\"imagen\"\n              imageUrl=\"https://placehold.co/600x400\"\n              [showButtons]=\"true\"\n              title=\"Foto del producto\">\n            </adyd-img-editable>\n\n          </adyd-form>\n\n          <p class=\"mt-3 text-muted small\">\n            Al subir un fichero desde el botón \"Editar Imagen\", el control\n            <code>formGroup.get('imagen')</code> recibe el <code>File</code>.\n          </p>\n          <pre class=\"mt-2\">Fichero en imagen: {{ formGroup.get('imagen')?.value ?? '— sin fichero —' }}</pre>\n        </form>\n      `,\n    };\n  },\n}",
+                "rawdescription": "La imagen editable se proyecta en la columna lateral de `[adydFormSide]`.",
+                "description": "<p>La imagen editable se proyecta en la columna lateral de <code>[adydFormSide]</code>.</p>\n"
             },
             {
                 "name": "Info",
@@ -6214,45 +6377,12 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
-                "coverageIgnore": false,
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Meta<AdydForm>",
-                "defaultValue": "{\n  title: 'Moléculas/AdydForm',\n  component: AdydForm,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      imports: [\n        CommonModule,\n        ReactiveFormsModule,\n        FormlyModule.forRoot(),\n        FormlyBootstrapModule,\n        AdydImgEditable,\n      ],\n    }),\n  ],\n  args: {\n    formlyFields: formData,\n    editableModel: initialModel,\n  },\n  render: (args) => {\n    const props = {\n      ...args,\n      formGroup: new FormGroup({}),\n      savedModel: null as Record<string, unknown> | null,\n      save(this: {\n        formGroup: FormGroup;\n        savedModel: Record<string, unknown> | null;\n      }): void {\n        this.savedModel = { ...this.formGroup.value };\n      },\n    };\n\n    return {\n      props,\n      template: `\n        <form [formGroup]=\"formGroup\" (ngSubmit)=\"save()\">\n          <adyd-form\n            [formGroupInputSignal]=\"formGroup\"\n            [formlyFields]=\"formlyFields\"\n            [editableModel]=\"editableModel\">\n            <adyd-img-editable\n              fieldName=\"imagen\"\n              imageUrl=\"https://placehold.co/600x400\"\n              [showButtons]=\"true\"\n              title=\"Imagen\">\n            </adyd-img-editable>\n          </adyd-form>\n\n          <button type=\"submit\" class=\"btn btn-primary mt-3\">\n            Guardar\n          </button>\n\n          <pre class=\"mt-3\">Modelo actual: {{ formGroup.value | json }}</pre>\n          <pre class=\"mt-3\">Guardado: {{ savedModel | json }}</pre>\n        </form>\n      `,\n    };\n  },\n}"
-            },
-            {
-                "name": "meta",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
                 "file": "projects/components/src/lib/adyd-carousel/adyd-carousel.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Meta<AdydCarousel>",
                 "defaultValue": "{\n  title: 'Moléculas/AdydCarousel',\n  component: AdydCarousel,\n  tags: ['autodocs'],\n  render: (args) => ({\n    props: { ...args, cards },\n    moduleMetadata: {\n      imports: [AdydCard],\n    },\n    template: `\n      <adyd-carousel [itemWidth]=\"itemWidth\" [controlsThreshold]=\"controlsThreshold\">\n        @for (card of cards; track card.id) {\n          <adyd-card [id]=\"card.id\" [tooltipText]=\"card.title\">\n            <div class=\"p-3\">{{ card.title }}</div>\n          </adyd-card>\n        }\n      </adyd-carousel>\n    `,\n  }),\n}"
-            },
-            {
-                "name": "meta",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
-                "coverageIgnore": false,
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Meta<AdydChip>",
-                "defaultValue": "{\n  title: 'Átomos/AdydChip',\n  component: AdydChip,\n  tags: ['autodocs'],\n  args: {\n    adydChipItemInputSignal: chipBase,\n    outputSignal: fn(),\n  },\n  argTypes: {\n    adydChipItemInputSignal: {\n      control: 'object',\n      description: 'Datos del chip: id, label y estado del marcador (direction).',\n    },\n    outputSignal: {\n      control: false,\n      description: 'Emite el chip con el estado del marcador invertido al pulsarlo.',\n    },\n  },\n}"
-            },
-            {
-                "name": "meta",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-modal/adyd-modal.stories.ts",
-                "coverageIgnore": false,
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Meta<AdydModal>",
-                "defaultValue": "{\n  title: 'Organismos/AdydModal',\n  component: AdydModal,\n  tags: ['autodocs'],\n  decorators: [moduleMetadata({ imports: [ModalStoryHost] })],\n}"
             },
             {
                 "name": "meta",
@@ -6269,12 +6399,23 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts",
+                "file": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
-                "type": "Meta<AdydMenu>",
-                "defaultValue": "{\n  title: 'Moléculas/AdydMenu',\n  component: AdydMenu,\n  tags: ['autodocs'],\n  argTypes: {\n    menuName: { control: 'text', description: 'Nombre del menú' },\n    menuElements: { control: 'object', description: 'Lista de elementos del menú' },\n    logout: { control: 'boolean', description: 'Mostrar opción de logout' },\n  },\n  decorators: [\n    moduleMetadata({\n      imports: [AdydMenu],\n      providers: [\n        { provide: AUTH_SERVICE, useValue: createMockAuth('player') },\n      ],\n    }),\n  ],\n}"
+                "type": "Meta<AdydChip>",
+                "defaultValue": "{\n  title: 'Átomos/AdydChip',\n  component: AdydChip,\n  tags: ['autodocs'],\n  args: {\n    adydChipItemInputSignal: chipBase,\n    outputSignal: fn(),\n  },\n  argTypes: {\n    adydChipItemInputSignal: {\n      control: 'object',\n      description: 'Datos del chip: id, label y estado del marcador (direction).',\n    },\n    outputSignal: {\n      control: false,\n      description: 'Emite el chip con el estado del marcador invertido al pulsarlo.',\n    },\n  },\n}"
+            },
+            {
+                "name": "meta",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Meta<AdydForm>",
+                "defaultValue": "{\n  title: 'Moléculas/AdydForm',\n  component: AdydForm,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      imports: [\n        CommonModule,\n        ReactiveFormsModule,\n        FormlyModule.forRoot(),\n        FormlyBootstrapModule,\n        AdydImgEditable,\n        AdydFormSideDirective,\n      ],\n    }),\n  ],\n  args: {\n    formlyFields: formData,\n    editableModel: initialModel,\n  },\n  render: (args) => {\n    const props = {\n      ...args,\n      formGroup: new FormGroup({}),\n      savedModel: null as Record<string, unknown> | null,\n      save(this: {\n        formGroup: FormGroup;\n        savedModel: Record<string, unknown> | null;\n      }): void {\n        this.savedModel = { ...this.formGroup.value };\n      },\n    };\n\n    return {\n      props,\n      template: `\n        <form [formGroup]=\"formGroup\" (ngSubmit)=\"save()\">\n          <adyd-form\n            [formGroupInputSignal]=\"formGroup\"\n            [formlyFields]=\"formlyFields\"\n            [editableModel]=\"editableModel\">\n            <adyd-img-editable\n              adydFormSide\n              fieldName=\"imagen\"\n              imageUrl=\"https://placehold.co/600x400\"\n              [showButtons]=\"true\"\n              title=\"Imagen\">\n            </adyd-img-editable>\n          </adyd-form>\n\n          <button type=\"submit\" class=\"btn btn-primary mt-3\">\n            Guardar\n          </button>\n\n          <pre class=\"mt-3\">Modelo actual: {{ formGroup.value | json }}</pre>\n          <pre class=\"mt-3\">Guardado: {{ savedModel | json }}</pre>\n        </form>\n      `,\n    };\n  },\n}"
             },
             {
                 "name": "meta",
@@ -6302,6 +6443,17 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-modal/adyd-modal.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Meta<AdydModal>",
+                "defaultValue": "{\n  title: 'Organismos/AdydModal',\n  component: AdydModal,\n  tags: ['autodocs'],\n  decorators: [moduleMetadata({ imports: [ModalStoryHost] })],\n}"
+            },
+            {
+                "name": "meta",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
                 "file": "projects/components/src/lib/adyd-navbar/adyd-navbar.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
@@ -6319,6 +6471,17 @@
                 "deprecationMessage": "",
                 "type": "Meta<AdydNavTab>",
                 "defaultValue": "{\n  title: 'Moléculas/AdydNavTab',\n  component: AdydNavTab,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      imports: [AdydTab],\n    }),\n  ],\n}"
+            },
+            {
+                "name": "meta",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Meta<AdydMenu>",
+                "defaultValue": "{\n  title: 'Moléculas/AdydMenu',\n  component: AdydMenu,\n  tags: ['autodocs'],\n  argTypes: {\n    menuName: { control: 'text', description: 'Nombre del menú' },\n    menuElements: { control: 'object', description: 'Lista de elementos del menú' },\n    logout: { control: 'boolean', description: 'Mostrar opción de logout' },\n  },\n  decorators: [\n    moduleMetadata({\n      imports: [AdydMenu],\n      providers: [\n        { provide: AUTH_SERVICE, useValue: createMockAuth('player') },\n      ],\n    }),\n  ],\n}"
             },
             {
                 "name": "meta",
@@ -6396,6 +6559,17 @@
                 "deprecationMessage": "",
                 "type": "Meta",
                 "defaultValue": "{\n  title: 'Directivas/SpinnerDirective',\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      imports: [SpinnerDirective],\n    }),\n  ],\n}"
+            },
+            {
+                "name": "modeloProducto",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "object",
+                "defaultValue": "{\n  nombre: 'Camiseta roja',\n  descripcion: 'Algoda 100% algodón, talla M.',\n}"
             },
             {
                 "name": "Mostrar",
@@ -6786,47 +6960,8 @@
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
                 "coverageIgnore": false,
-                "rawtype": "StoryObj<AdydForm>",
-                "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
-                "deprecated": false,
-                "deprecationMessage": "",
-                "rawdescription": "",
-                "description": "",
-                "kind": 184
-            },
-            {
-                "name": "Story",
-                "ctype": "miscellaneous",
-                "subtype": "typealias",
-                "coverageIgnore": false,
                 "rawtype": "StoryObj<AdydCarousel>",
                 "file": "projects/components/src/lib/adyd-carousel/adyd-carousel.stories.ts",
-                "deprecated": false,
-                "deprecationMessage": "",
-                "rawdescription": "",
-                "description": "",
-                "kind": 184
-            },
-            {
-                "name": "Story",
-                "ctype": "miscellaneous",
-                "subtype": "typealias",
-                "coverageIgnore": false,
-                "rawtype": "StoryObj<AdydChip>",
-                "file": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
-                "deprecated": false,
-                "deprecationMessage": "",
-                "rawdescription": "",
-                "description": "",
-                "kind": 184
-            },
-            {
-                "name": "Story",
-                "ctype": "miscellaneous",
-                "subtype": "typealias",
-                "coverageIgnore": false,
-                "rawtype": "StoryObj<AdydModal>",
-                "file": "projects/components/src/lib/adyd-modal/adyd-modal.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "rawdescription": "",
@@ -6851,8 +6986,21 @@
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
                 "coverageIgnore": false,
-                "rawtype": "StoryObj<AdydMenu>",
-                "file": "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts",
+                "rawtype": "StoryObj<AdydChip>",
+                "file": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "rawdescription": "",
+                "description": "",
+                "kind": 184
+            },
+            {
+                "name": "Story",
+                "ctype": "miscellaneous",
+                "subtype": "typealias",
+                "coverageIgnore": false,
+                "rawtype": "StoryObj<AdydForm>",
+                "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "rawdescription": "",
@@ -6890,6 +7038,19 @@
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
                 "coverageIgnore": false,
+                "rawtype": "StoryObj<AdydModal>",
+                "file": "projects/components/src/lib/adyd-modal/adyd-modal.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "rawdescription": "",
+                "description": "",
+                "kind": 184
+            },
+            {
+                "name": "Story",
+                "ctype": "miscellaneous",
+                "subtype": "typealias",
+                "coverageIgnore": false,
                 "rawtype": "StoryObj<AdydNavbar>",
                 "file": "projects/components/src/lib/adyd-navbar/adyd-navbar.stories.ts",
                 "deprecated": false,
@@ -6905,6 +7066,19 @@
                 "coverageIgnore": false,
                 "rawtype": "StoryObj<AdydNavTab>",
                 "file": "projects/components/src/lib/adyd-nav-tab/adyd-nav-tab.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "rawdescription": "",
+                "description": "",
+                "kind": 184
+            },
+            {
+                "name": "Story",
+                "ctype": "miscellaneous",
+                "subtype": "typealias",
+                "coverageIgnore": false,
+                "rawtype": "StoryObj<AdydMenu>",
+                "file": "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "rawdescription": "",
@@ -7383,6 +7557,17 @@
                     "defaultValue": "{}"
                 },
                 {
+                    "name": "camposProducto",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "[]",
+                    "defaultValue": "[\n  {\n    key: 'nombre',\n    type: 'input',\n    props: {\n      label: 'Nombre del producto',\n      placeholder: 'Introduce el nombre',\n      required: true,\n    },\n  },\n  {\n    key: 'descripcion',\n    type: 'textarea',\n    props: {\n      label: 'Descripción',\n      rows: 3,\n    },\n  },\n]"
+                },
+                {
                     "name": "formData",
                     "ctype": "miscellaneous",
                     "subtype": "variable",
@@ -7392,6 +7577,19 @@
                     "deprecationMessage": "",
                     "type": "FormlyFieldConfig[]",
                     "defaultValue": "[\n  {\n    key: 'id',\n    type: 'input',\n    props: {\n      label: 'ID',\n      description: 'Campo bloqueado',\n      locked: true,\n    },\n  },\n  {\n    key: 'nombre',\n    type: 'input',\n    props: {\n      label: 'Nombre',\n      placeholder: 'Introduce el nombre',\n      required: true,\n    },\n  },\n  {\n    key: 'email',\n    type: 'input',\n    props: {\n      label: 'Email',\n      type: 'email',\n      placeholder: 'correo@ejemplo.com',\n      required: true,\n    },\n  },\n  {\n    key: 'descripcion',\n    type: 'textarea',\n    props: {\n      label: 'Descripción',\n      placeholder: 'Escribe una descripción',\n      rows: 3,\n    },\n  },\n  {\n    key: 'activo',\n    type: 'checkbox',\n    props: {\n      label: 'Activo',\n      description: 'Campo bloqueado',\n      locked: true,\n    },\n  },\n]"
+                },
+                {
+                    "name": "ImagenLateral",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{\n  args: {\n    formlyFields: camposProducto,\n    editableModel: modeloProducto,\n  },\n  render: (args) => {\n    const props = {\n      ...args,\n      formGroup: new FormGroup({}),\n    };\n\n    return {\n      props,\n      template: `\n        <form [formGroup]=\"formGroup\">\n          <adyd-form\n            [formGroupInputSignal]=\"formGroup\"\n            [formlyFields]=\"formlyFields\"\n            [editableModel]=\"editableModel\">\n\n            <adyd-img-editable\n              adydFormSide\n              fieldName=\"imagen\"\n              imageUrl=\"https://placehold.co/600x400\"\n              [showButtons]=\"true\"\n              title=\"Foto del producto\">\n            </adyd-img-editable>\n\n          </adyd-form>\n\n          <p class=\"mt-3 text-muted small\">\n            Al subir un fichero desde el botón \"Editar Imagen\", el control\n            <code>formGroup.get('imagen')</code> recibe el <code>File</code>.\n          </p>\n          <pre class=\"mt-2\">Fichero en imagen: {{ formGroup.get('imagen')?.value ?? '— sin fichero —' }}</pre>\n        </form>\n      `,\n    };\n  },\n}",
+                    "rawdescription": "La imagen editable se proyecta en la columna lateral de `[adydFormSide]`.",
+                    "description": "<p>La imagen editable se proyecta en la columna lateral de <code>[adydFormSide]</code>.</p>\n"
                 },
                 {
                     "name": "initialModel",
@@ -7413,33 +7611,18 @@
                     "deprecated": false,
                     "deprecationMessage": "",
                     "type": "Meta<AdydForm>",
-                    "defaultValue": "{\n  title: 'Moléculas/AdydForm',\n  component: AdydForm,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      imports: [\n        CommonModule,\n        ReactiveFormsModule,\n        FormlyModule.forRoot(),\n        FormlyBootstrapModule,\n        AdydImgEditable,\n      ],\n    }),\n  ],\n  args: {\n    formlyFields: formData,\n    editableModel: initialModel,\n  },\n  render: (args) => {\n    const props = {\n      ...args,\n      formGroup: new FormGroup({}),\n      savedModel: null as Record<string, unknown> | null,\n      save(this: {\n        formGroup: FormGroup;\n        savedModel: Record<string, unknown> | null;\n      }): void {\n        this.savedModel = { ...this.formGroup.value };\n      },\n    };\n\n    return {\n      props,\n      template: `\n        <form [formGroup]=\"formGroup\" (ngSubmit)=\"save()\">\n          <adyd-form\n            [formGroupInputSignal]=\"formGroup\"\n            [formlyFields]=\"formlyFields\"\n            [editableModel]=\"editableModel\">\n            <adyd-img-editable\n              fieldName=\"imagen\"\n              imageUrl=\"https://placehold.co/600x400\"\n              [showButtons]=\"true\"\n              title=\"Imagen\">\n            </adyd-img-editable>\n          </adyd-form>\n\n          <button type=\"submit\" class=\"btn btn-primary mt-3\">\n            Guardar\n          </button>\n\n          <pre class=\"mt-3\">Modelo actual: {{ formGroup.value | json }}</pre>\n          <pre class=\"mt-3\">Guardado: {{ savedModel | json }}</pre>\n        </form>\n      `,\n    };\n  },\n}"
-                }
-            ],
-            "projects/components/src/lib/adyd-modal/adyd-modal.stories.ts": [
-                {
-                    "name": "Basico",
-                    "ctype": "miscellaneous",
-                    "subtype": "variable",
-                    "file": "projects/components/src/lib/adyd-modal/adyd-modal.stories.ts",
-                    "coverageIgnore": false,
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "Story",
-                    "defaultValue": "{\n  render: () => ({\n    template: `<app-modal-story-host></app-modal-story-host>`,\n  }),\n}",
-                    "rawdescription": "Abre el modal con un contenido de ejemplo que solo muestra un h1.",
-                    "description": "<p>Abre el modal con un contenido de ejemplo que solo muestra un h1.</p>\n"
+                    "defaultValue": "{\n  title: 'Moléculas/AdydForm',\n  component: AdydForm,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      imports: [\n        CommonModule,\n        ReactiveFormsModule,\n        FormlyModule.forRoot(),\n        FormlyBootstrapModule,\n        AdydImgEditable,\n        AdydFormSideDirective,\n      ],\n    }),\n  ],\n  args: {\n    formlyFields: formData,\n    editableModel: initialModel,\n  },\n  render: (args) => {\n    const props = {\n      ...args,\n      formGroup: new FormGroup({}),\n      savedModel: null as Record<string, unknown> | null,\n      save(this: {\n        formGroup: FormGroup;\n        savedModel: Record<string, unknown> | null;\n      }): void {\n        this.savedModel = { ...this.formGroup.value };\n      },\n    };\n\n    return {\n      props,\n      template: `\n        <form [formGroup]=\"formGroup\" (ngSubmit)=\"save()\">\n          <adyd-form\n            [formGroupInputSignal]=\"formGroup\"\n            [formlyFields]=\"formlyFields\"\n            [editableModel]=\"editableModel\">\n            <adyd-img-editable\n              adydFormSide\n              fieldName=\"imagen\"\n              imageUrl=\"https://placehold.co/600x400\"\n              [showButtons]=\"true\"\n              title=\"Imagen\">\n            </adyd-img-editable>\n          </adyd-form>\n\n          <button type=\"submit\" class=\"btn btn-primary mt-3\">\n            Guardar\n          </button>\n\n          <pre class=\"mt-3\">Modelo actual: {{ formGroup.value | json }}</pre>\n          <pre class=\"mt-3\">Guardado: {{ savedModel | json }}</pre>\n        </form>\n      `,\n    };\n  },\n}"
                 },
                 {
-                    "name": "meta",
+                    "name": "modeloProducto",
                     "ctype": "miscellaneous",
                     "subtype": "variable",
-                    "file": "projects/components/src/lib/adyd-modal/adyd-modal.stories.ts",
+                    "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
                     "coverageIgnore": false,
                     "deprecated": false,
                     "deprecationMessage": "",
-                    "type": "Meta<AdydModal>",
-                    "defaultValue": "{\n  title: 'Organismos/AdydModal',\n  component: AdydModal,\n  tags: ['autodocs'],\n  decorators: [moduleMetadata({ imports: [ModalStoryHost] })],\n}"
+                    "type": "object",
+                    "defaultValue": "{\n  nombre: 'Camiseta roja',\n  descripcion: 'Algoda 100% algodón, talla M.',\n}"
                 }
             ],
             "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts": [
@@ -7497,6 +7680,32 @@
                     "deprecationMessage": "",
                     "type": "Story",
                     "defaultValue": "{ args: { selectArray: [], buttonArray: [] } }"
+                }
+            ],
+            "projects/components/src/lib/adyd-modal/adyd-modal.stories.ts": [
+                {
+                    "name": "Basico",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/components/src/lib/adyd-modal/adyd-modal.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{\n  render: () => ({\n    template: `<app-modal-story-host></app-modal-story-host>`,\n  }),\n}",
+                    "rawdescription": "Abre el modal con un contenido de ejemplo que solo muestra un h1.",
+                    "description": "<p>Abre el modal con un contenido de ejemplo que solo muestra un h1.</p>\n"
+                },
+                {
+                    "name": "meta",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/components/src/lib/adyd-modal/adyd-modal.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Meta<AdydModal>",
+                    "defaultValue": "{\n  title: 'Organismos/AdydModal',\n  component: AdydModal,\n  tags: ['autodocs'],\n  decorators: [moduleMetadata({ imports: [ModalStoryHost] })],\n}"
                 }
             ],
             "projects/components/src/lib/adyd-carousel/adyd-carousel.stories.ts": [
@@ -8231,21 +8440,6 @@
                     "kind": 184
                 }
             ],
-            "projects/components/src/lib/adyd-form/adyd-form.stories.ts": [
-                {
-                    "name": "Story",
-                    "ctype": "miscellaneous",
-                    "subtype": "typealias",
-                    "coverageIgnore": false,
-                    "rawtype": "StoryObj<AdydForm>",
-                    "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "rawdescription": "",
-                    "description": "",
-                    "kind": 184
-                }
-            ],
             "projects/components/src/lib/adyd-carousel/adyd-carousel.stories.ts": [
                 {
                     "name": "Story",
@@ -8254,36 +8448,6 @@
                     "coverageIgnore": false,
                     "rawtype": "StoryObj<AdydCarousel>",
                     "file": "projects/components/src/lib/adyd-carousel/adyd-carousel.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "rawdescription": "",
-                    "description": "",
-                    "kind": 184
-                }
-            ],
-            "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts": [
-                {
-                    "name": "Story",
-                    "ctype": "miscellaneous",
-                    "subtype": "typealias",
-                    "coverageIgnore": false,
-                    "rawtype": "StoryObj<AdydChip>",
-                    "file": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "rawdescription": "",
-                    "description": "",
-                    "kind": 184
-                }
-            ],
-            "projects/components/src/lib/adyd-modal/adyd-modal.stories.ts": [
-                {
-                    "name": "Story",
-                    "ctype": "miscellaneous",
-                    "subtype": "typealias",
-                    "coverageIgnore": false,
-                    "rawtype": "StoryObj<AdydModal>",
-                    "file": "projects/components/src/lib/adyd-modal/adyd-modal.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "",
@@ -8306,14 +8470,29 @@
                     "kind": 184
                 }
             ],
-            "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts": [
+            "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts": [
                 {
                     "name": "Story",
                     "ctype": "miscellaneous",
                     "subtype": "typealias",
                     "coverageIgnore": false,
-                    "rawtype": "StoryObj<AdydMenu>",
-                    "file": "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts",
+                    "rawtype": "StoryObj<AdydChip>",
+                    "file": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "",
+                    "description": "",
+                    "kind": 184
+                }
+            ],
+            "projects/components/src/lib/adyd-form/adyd-form.stories.ts": [
+                {
+                    "name": "Story",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "coverageIgnore": false,
+                    "rawtype": "StoryObj<AdydForm>",
+                    "file": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "",
@@ -8351,6 +8530,21 @@
                     "kind": 184
                 }
             ],
+            "projects/components/src/lib/adyd-modal/adyd-modal.stories.ts": [
+                {
+                    "name": "Story",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "coverageIgnore": false,
+                    "rawtype": "StoryObj<AdydModal>",
+                    "file": "projects/components/src/lib/adyd-modal/adyd-modal.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "",
+                    "description": "",
+                    "kind": 184
+                }
+            ],
             "projects/components/src/lib/adyd-navbar/adyd-navbar.stories.ts": [
                 {
                     "name": "Story",
@@ -8374,6 +8568,21 @@
                     "coverageIgnore": false,
                     "rawtype": "StoryObj<AdydNavTab>",
                     "file": "projects/components/src/lib/adyd-nav-tab/adyd-nav-tab.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "",
+                    "description": "",
+                    "kind": 184
+                }
+            ],
+            "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts": [
+                {
+                    "name": "Story",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "coverageIgnore": false,
+                    "rawtype": "StoryObj<AdydMenu>",
+                    "file": "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "",
@@ -8494,7 +8703,7 @@
         "children": []
     },
     "coverage": {
-        "count": 5,
+        "count": 6,
         "status": "low",
         "files": [
             {
@@ -8758,10 +8967,30 @@
                 "type": "variable",
                 "linktype": "miscellaneous",
                 "linksubtype": "variable",
+                "name": "camposProducto",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
                 "name": "formData",
                 "coveragePercent": 0,
                 "coverageCount": "0/1",
                 "status": "low"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "ImagenLateral",
+                "coveragePercent": 100,
+                "coverageCount": "1/1",
+                "status": "very-good"
             },
             {
                 "filePath": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
@@ -8785,6 +9014,16 @@
             },
             {
                 "filePath": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "modeloProducto",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-form/adyd-form.stories.ts",
                 "type": "type alias",
                 "linktype": "miscellaneous",
                 "linksubtype": "typealias",
@@ -8798,9 +9037,9 @@
                 "type": "component",
                 "linktype": "component",
                 "name": "AdydForm",
-                "coveragePercent": 28,
-                "coverageCount": "2/7",
-                "status": "medium"
+                "coveragePercent": 16,
+                "coverageCount": "2/12",
+                "status": "low"
             },
             {
                 "filePath": "projects/components/src/lib/adyd-img-editable/adyd-img-editable.stories.ts",
@@ -9258,8 +9497,8 @@
                 "type": "component",
                 "linktype": "component",
                 "name": "AdydSidePanel",
-                "coveragePercent": 0,
-                "coverageCount": "0/3",
+                "coveragePercent": 25,
+                "coverageCount": "1/4",
                 "status": "low"
             },
             {
@@ -9475,6 +9714,15 @@
                 "name": "AdydFormFieldDirective",
                 "coveragePercent": 83,
                 "coverageCount": "5/6",
+                "status": "very-good"
+            },
+            {
+                "filePath": "projects/components/src/lib/directives/adyd-form-side-directive.ts",
+                "type": "directive",
+                "linktype": "directive",
+                "name": "AdydFormSideDirective",
+                "coveragePercent": 100,
+                "coverageCount": "1/1",
                 "status": "very-good"
             },
             {

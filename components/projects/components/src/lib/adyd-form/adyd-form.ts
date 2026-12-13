@@ -3,8 +3,6 @@ import {FormControl, FormGroup, ReactiveFormsModule} from "@angular/forms";
 import {FormlyFieldConfig, FormlyFormOptions, FormlyModule} from "@ngx-formly/core";
 import {AdydFormField} from "../model/AdydFormField";
 
-
-
 @Component({
     imports: [
         ReactiveFormsModule,

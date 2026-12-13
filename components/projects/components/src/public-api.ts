@@ -23,6 +23,7 @@ export * from './lib/components';
 // Directives
 export * from './lib/directives/admin-directive';
 export * from './lib/directives/adyd-form-field-directive';
+export * from './lib/directives/adyd-form-side-directive';
 export * from './lib/directives/adyd-tooltip-directive';
 export * from './lib/directives/player-directive';
 export * from './lib/directives/spinner-directive';
