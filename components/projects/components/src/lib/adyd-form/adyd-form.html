@@ -1,10 +1,9 @@
 <div class="container">
-        <ng-content></ng-content>
-        <formly-form
-                [form]="formGroupInputSignal()"
-                [fields]="formlyFields()"
-                [model]="editableModel()"
-                [options]="options">
-        </formly-form>
-
+    <ng-content></ng-content>
+    <formly-form
+            [form]="formGroupInputSignal()"
+            [fields]="formlyFields()"
+            [model]="editableModel()"
+            [options]="options">
+    </formly-form>
 </div>
