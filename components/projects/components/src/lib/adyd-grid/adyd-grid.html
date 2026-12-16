@@ -1,0 +1,25 @@
+<div class="container">
+    <div class="row mt-5 mb-5">
+        <ng-container [ngTemplateOutlet]="selectbar()" />
+    </div>
+    @for (row of cardRows(); track $index) {
+        <div class="row adyd-grid__row">
+                @for (item of row; track item.id) {
+                    <div class="col-4">
+                        <button
+                                type="button"
+                                class="adyd-carousel__trigger"
+                                (click)="open(item)"
+                                [attr.aria-label]="'Ver ' + item.title"
+                        >
+                            <ng-container
+                                    [ngTemplateOutlet]="card()"
+                                    [ngTemplateOutletContext]="{ $implicit: item, item: item }"
+                            />
+                        </button>
+                    </div>
+                }
+        </div>
+    }
+</div>
+

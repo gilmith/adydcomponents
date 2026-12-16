@@ -1,0 +1,4 @@
+/* Separación vertical entre las filas de cartas. */
+.adyd-grid__row + .adyd-grid__row {
+    margin-top: 1rem;
+}

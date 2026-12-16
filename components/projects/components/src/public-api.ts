@@ -8,6 +8,7 @@ export * from './lib/adyd-carousel/adyd-carousel';
 export * from './lib/adyd-chip/adyd-chip';
 export * from './lib/adyd-error-404/adyd-error-404';
 export * from './lib/adyd-form/adyd-form';
+export * from './lib/adyd-grid/adyd-grid';
 export * from './lib/adyd-img-editable/adyd-img-editable';
 export * from './lib/adyd-menu/adyd-menu';
 export * from './lib/adyd-nav-tab/adyd-nav-tab';
