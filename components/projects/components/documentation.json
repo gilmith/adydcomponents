@@ -1381,12 +1381,12 @@
         },
         {
             "name": "AdydFormSideDirective",
-            "id": "directive-AdydFormSideDirective-27bb52dc6129bc963119c5f958ff85f8ce84681b8ebeeb93477594bc1bfc242f91df49284d617c116d2c4f420cc69015306e0dbacb41acbcf4606b6da61cec28",
+            "id": "directive-AdydFormSideDirective-11eaeb15964a920c4c220f5bac277bd3d3e2c1daae51b4f5cad300d0c12b3d8ae79bb4c8043aa2452f2248bedae33bd885e51ac85ec062bd41f263143278c9fa",
             "file": "projects/components/src/lib/directives/adyd-form-side-directive.ts",
             "type": "directive",
-            "description": "<p>Marca contenido proyectado que debe colocarse en la columna lateral de\n<code>&lt;adyd-form&gt;</code> (por ejemplo, imágenes) en lugar del flujo normal sobre el formulario.</p>\n<b>Example :</b><div><pre class=\"line-numbers\"><code class=\"language-html\">&lt;adyd-form ...&gt;\n  &lt;adyd-img-editable adydFormSide fieldName=&quot;imagen&quot; imageUrl=&quot;...&quot; /&gt;\n&lt;/adyd-form&gt;</code></pre></div><p><code>&lt;adyd-form&gt;</code> detecta el marcador con la consulta al DOM\n<code>querySelector(&#39;[adydFormSide]&#39;)</code> en su <code>ngAfterViewInit</code>, y proyecta ese\ncontenido en una columna lateral de Bootstrap. Importar esta directiva es\nopcional: el atributo funciona como puro marcado CSS.</p>\n",
-            "rawdescription": "\n\nMarca contenido proyectado que debe colocarse en la columna lateral de\n`<adyd-form>` (por ejemplo, imágenes) en lugar del flujo normal sobre el formulario.\n\n```html\n<adyd-form ...>\n  <adyd-img-editable adydFormSide fieldName=\"imagen\" imageUrl=\"...\" />\n</adyd-form>\n```\n\n`<adyd-form>` detecta el marcador con la consulta al DOM\n`querySelector('[adydFormSide]')` en su `ngAfterViewInit`, y proyecta ese\ncontenido en una columna lateral de Bootstrap. Importar esta directiva es\nopcional: el atributo funciona como puro marcado CSS.\n",
-            "sourceCode": "import {Directive} from '@angular/core';\n\n/**\n * Marca contenido proyectado que debe colocarse en la columna lateral de\n * `<adyd-form>` (por ejemplo, imágenes) en lugar del flujo normal sobre el formulario.\n *\n * ```html\n * <adyd-form ...>\n *   <adyd-img-editable adydFormSide fieldName=\"imagen\" imageUrl=\"...\" />\n * </adyd-form>\n * ```\n *\n * `<adyd-form>` detecta el marcador con la consulta al DOM\n * `querySelector('[adydFormSide]')` en su `ngAfterViewInit`, y proyecta ese\n * contenido en una columna lateral de Bootstrap. Importar esta directiva es\n * opcional: el atributo funciona como puro marcado CSS.\n */\n@Directive({\n    selector: '[adydFormSide]',\n})\nexport class AdydFormSideDirective {\n}",
+            "description": "<p>Marca contenido proyectado que debe colocarse en la columna lateral de\n<code>&lt;adyd-form&gt;</code> (por ejemplo, imágenes) en lugar del flujo normal sobre el formulario.</p>\n<b>Example :</b><div><pre class=\"line-numbers\"><code class=\"language-html\">&lt;adyd-form ...&gt;\n  &lt;adyd-img-editable adydFormSide fieldName=&quot;imagen&quot; imageUrl=&quot;...&quot; /&gt;\n&lt;/adyd-form&gt;</code></pre></div><p>El layout lateral se aplica con puro CSS (<code>grid</code> + <code>:has()</code>) mediante el\nselector de atributo <code>[adydFormSide]</code>, así que la directiva es opcional:\nbasta añadir el atributo al elemento proyectado. Esta directiva existe para\ndocumentar la convención y permitir tooling estático sobre el marcador.</p>\n",
+            "rawdescription": "\n\nMarca contenido proyectado que debe colocarse en la columna lateral de\n`<adyd-form>` (por ejemplo, imágenes) en lugar del flujo normal sobre el formulario.\n\n```html\n<adyd-form ...>\n  <adyd-img-editable adydFormSide fieldName=\"imagen\" imageUrl=\"...\" />\n</adyd-form>\n```\n\nEl layout lateral se aplica con puro CSS (`grid` + `:has()`) mediante el\nselector de atributo `[adydFormSide]`, así que la directiva es opcional:\nbasta añadir el atributo al elemento proyectado. Esta directiva existe para\ndocumentar la convención y permitir tooling estático sobre el marcador.\n",
+            "sourceCode": "import {Directive} from '@angular/core';\n\n/**\n * Marca contenido proyectado que debe colocarse en la columna lateral de\n * `<adyd-form>` (por ejemplo, imágenes) en lugar del flujo normal sobre el formulario.\n *\n * ```html\n * <adyd-form ...>\n *   <adyd-img-editable adydFormSide fieldName=\"imagen\" imageUrl=\"...\" />\n * </adyd-form>\n * ```\n *\n * El layout lateral se aplica con puro CSS (`grid` + `:has()`) mediante el\n * selector de atributo `[adydFormSide]`, así que la directiva es opcional:\n * basta añadir el atributo al elemento proyectado. Esta directiva existe para\n * documentar la convención y permitir tooling estático sobre el marcador.\n */\n@Directive({\n    selector: '[adydFormSide]',\n})\nexport class AdydFormSideDirective {\n}",
             "selector": "[adydFormSide]",
             "providers": [],
             "hostDirectives": [],
@@ -1403,13 +1403,13 @@
             "jsdoctags": [
                 {
                     "pos": 42,
-                    "end": 615,
+                    "end": 650,
                     "kind": 321,
                     "id": 0,
                     "flags": 16777216,
                     "modifierFlagsCache": 0,
                     "transformFlags": 0,
-                    "comment": "Marca contenido proyectado que debe colocarse en la columna lateral de\n`<adyd-form>` (por ejemplo, imágenes) en lugar del flujo normal sobre el formulario.\n\n```html\n<adyd-form ...>\n  <adyd-img-editable adydFormSide fieldName=\"imagen\" imageUrl=\"...\" />\n</adyd-form>\n```\n\n`<adyd-form>` detecta el marcador con la consulta al DOM\n`querySelector('[adydFormSide]')` en su `ngAfterViewInit`, y proyecta ese\ncontenido en una columna lateral de Bootstrap. Importar esta directiva es\nopcional: el atributo funciona como puro marcado CSS."
+                    "comment": "Marca contenido proyectado que debe colocarse en la columna lateral de\n`<adyd-form>` (por ejemplo, imágenes) en lugar del flujo normal sobre el formulario.\n\n```html\n<adyd-form ...>\n  <adyd-img-editable adydFormSide fieldName=\"imagen\" imageUrl=\"...\" />\n</adyd-form>\n```\n\nEl layout lateral se aplica con puro CSS (`grid` + `:has()`) mediante el\nselector de atributo `[adydFormSide]`, así que la directiva es opcional:\nbasta añadir el atributo al elemento proyectado. Esta directiva existe para\ndocumentar la convención y permitir tooling estático sobre el marcador."
                 }
             ],
             "extends": [],
@@ -1971,6 +1971,11 @@
             "extends": [],
             "relationships": {
                 "incoming": [
+                    {
+                        "name": "GridStoryHost",
+                        "type": "component",
+                        "description": "Host de historia que pasa las plantillas selectbar y card al grid. `cardTemplate` declara `let-item`: el grid le pasa contexto `{ $implic..."
+                    },
                     {
                         "name": "StyleGuideComponent",
                         "type": "component"
@@ -2587,7 +2592,7 @@
         },
         {
             "name": "AdydForm",
-            "id": "component-AdydForm-2d6fbe5d1de301333eaaceef4e6c11bceef8f10d7753c0a59d612d9aa48e9a9b25b447d2c00e7fbcc6cae772b6a267648cd5343b4a79f54e1af5637472b7fb0c",
+            "id": "component-AdydForm-a55cd4da354ca74257f7dabda003514fded7f742663561b6cbbe14a1de691891dce3971c08b3d5928391207f25c5f494e7016977f21a8af782c8e6368d59d408",
             "file": "projects/components/src/lib/adyd-form/adyd-form.ts",
             "changeDetection": "ChangeDetectionStrategy.OnPush",
             "encapsulation": [],
@@ -2616,7 +2621,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 19,
+                    "line": 18,
                     "rawdescription": "\n",
                     "modifierKind": [
                         125
@@ -2632,7 +2637,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 17,
+                    "line": 16,
                     "rawdescription": "\n",
                     "modifierKind": [
                         125
@@ -2648,7 +2653,7 @@
                     "indexKey": "",
                     "optional": false,
                     "description": "",
-                    "line": 18,
+                    "line": 17,
                     "rawdescription": "\n",
                     "modifierKind": [
                         125
@@ -2659,57 +2664,6 @@
             "outputsClass": [],
             "propertiesClass": [
                 {
-                    "name": "domMarker",
-                    "coverageIgnore": false,
-                    "defaultValue": "signal(false)",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "unknown",
-                    "indexKey": "",
-                    "optional": false,
-                    "description": "<p>Respaldo: marcador hallado por consulta al DOM si la directiva no se instanció.</p>\n",
-                    "line": 26,
-                    "rawdescription": "\nRespaldo: marcador hallado por consulta al DOM si la directiva no se instanció.",
-                    "modifierKind": [
-                        123,
-                        148
-                    ]
-                },
-                {
-                    "name": "elementRef",
-                    "coverageIgnore": false,
-                    "defaultValue": "inject<ElementRef>(ElementRef)",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "unknown",
-                    "indexKey": "",
-                    "optional": false,
-                    "description": "",
-                    "line": 33,
-                    "rawdescription": "\n",
-                    "modifierKind": [
-                        123,
-                        148
-                    ]
-                },
-                {
-                    "name": "hasSideContent",
-                    "coverageIgnore": false,
-                    "defaultValue": "computed(() => this.sideMarker() !== undefined || this.domMarker())",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "unknown",
-                    "indexKey": "",
-                    "optional": false,
-                    "description": "<p><code>true</code> cuando hay contenido proyectado marcado con <code>[adydFormSide]</code>.</p>\n",
-                    "line": 29,
-                    "rawdescription": "\n`true` cuando hay contenido proyectado marcado con `[adydFormSide]`.",
-                    "modifierKind": [
-                        125,
-                        148
-                    ]
-                },
-                {
                     "name": "options",
                     "coverageIgnore": false,
                     "defaultValue": "{formState: {}}",
@@ -2718,9 +2672,9 @@
                     "type": "FormlyFormOptions",
                     "indexKey": "",
                     "optional": false,
-                    "description": "",
-                    "line": 31,
-                    "rawdescription": "\n",
+                    "description": "<p>Opciones de Formly. <code>formState</code> queda disponible en <code>field.options.formState</code>.</p>\n",
+                    "line": 24,
+                    "rawdescription": "\nOpciones de Formly. `formState` queda disponible en `field.options.formState`.",
                     "modifierKind": [
                         125,
                         148
@@ -2735,47 +2689,16 @@
                     "type": "unknown",
                     "indexKey": "",
                     "optional": false,
-                    "description": "",
+                    "description": "<p>Componente proyectado que aporta valores extra al formulario.</p>\n",
                     "line": 21,
-                    "rawdescription": "\n",
-                    "modifierKind": [
-                        125,
-                        148
-                    ]
-                },
-                {
-                    "name": "sideMarker",
-                    "coverageIgnore": false,
-                    "defaultValue": "contentChild(AdydFormSideDirective)",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "unknown",
-                    "indexKey": "",
-                    "optional": false,
-                    "description": "",
-                    "line": 23,
-                    "rawdescription": "\n",
+                    "rawdescription": "\nComponente proyectado que aporta valores extra al formulario.",
                     "modifierKind": [
                         125,
                         148
                     ]
                 }
             ],
-            "methodsClass": [
-                {
-                    "name": "ngAfterViewChecked",
-                    "coverageIgnore": false,
-                    "args": [],
-                    "optional": false,
-                    "returnType": "void",
-                    "typeParameters": [],
-                    "line": 60,
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "rawdescription": "\n",
-                    "description": ""
-                }
-            ],
+            "methodsClass": [],
             "coverageIgnore": false,
             "deprecated": false,
             "deprecationMessage": "",
@@ -2795,12 +2718,12 @@
             "description": "",
             "rawdescription": "\n",
             "type": "component",
-            "sourceCode": "import {Component, ElementRef, contentChild, effect, inject, input, signal, computed} from '@angular/core';\nimport {FormControl, FormGroup, ReactiveFormsModule} from \"@angular/forms\";\nimport {FormlyFieldConfig, FormlyFormOptions, FormlyModule} from \"@ngx-formly/core\";\nimport {AdydFormField} from \"../model/AdydFormField\";\nimport {AdydFormSideDirective} from \"../directives/adyd-form-side-directive\";\n\n@Component({\n    imports: [\n        ReactiveFormsModule,\n        FormlyModule\n    ],\n    selector: 'adyd-form',\n    styleUrl: './adyd-form.css',\n    templateUrl: './adyd-form.html',\n})\nexport class AdydForm<T extends Record<string, any> = Record<string, any>> {\n    public formGroupInputSignal = input.required<FormGroup>();\n    public formlyFields = input.required<FormlyFieldConfig[]>();\n    public editableModel = input.required<T>();\n\n    public readonly projectedField = contentChild(AdydFormField);\n\n    public readonly sideMarker = contentChild(AdydFormSideDirective);\n\n    /** Respaldo: marcador hallado por consulta al DOM si la directiva no se instanció. */\n    private readonly domMarker = signal(false);\n\n    /** `true` cuando hay contenido proyectado marcado con `[adydFormSide]`. */\n    public readonly hasSideContent = computed(() => this.sideMarker() !== undefined || this.domMarker());\n\n    public readonly options: FormlyFormOptions = {formState: {}};\n\n    private readonly elementRef = inject<ElementRef>(ElementRef);\n\n    constructor() {\n        effect(() => {\n            const field = this.projectedField();\n            if (!field) {\n                return;\n            }\n\n            const name = field.fieldName();\n            const value = field.fieldValue();\n\n            this.options.formState = {\n                ...(this.options.formState as Record<string, unknown>),\n                [name]: value,\n            };\n\n            const group = this.formGroupInputSignal();\n            const control = group.get(name);\n            if (control) {\n                control.setValue(value, {emitEvent: false});\n            } else {\n                group.addControl(name, new FormControl(value));\n            }\n        });\n    }\n\n    ngAfterViewChecked(): void {\n        if (!this.domMarker() && this.elementRef.nativeElement.querySelector('[adydFormSide]') !== null) {\n            this.domMarker.set(true);\n        }\n    }\n}",
+            "sourceCode": "import {Component, contentChild, effect, input} from '@angular/core';\nimport {FormControl, FormGroup, ReactiveFormsModule} from \"@angular/forms\";\nimport {FormlyFieldConfig, FormlyFormOptions, FormlyModule} from \"@ngx-formly/core\";\nimport {AdydFormField} from \"../model/AdydFormField\";\n\n@Component({\n    imports: [\n        ReactiveFormsModule,\n        FormlyModule\n    ],\n    selector: 'adyd-form',\n    styleUrl: './adyd-form.css',\n    templateUrl: './adyd-form.html',\n})\nexport class AdydForm<T extends Record<string, any> = Record<string, any>> {\n    public formGroupInputSignal = input.required<FormGroup>();\n    public formlyFields = input.required<FormlyFieldConfig[]>();\n    public editableModel = input.required<T>();\n\n    /** Componente proyectado que aporta valores extra al formulario. */\n    public readonly projectedField = contentChild(AdydFormField);\n\n    /** Opciones de Formly. `formState` queda disponible en `field.options.formState`. */\n    public readonly options: FormlyFormOptions = {formState: {}};\n\n    constructor() {\n        effect(() => {\n            const field = this.projectedField();\n            if (!field) {\n                return;\n            }\n\n            const name = field.fieldName();\n            const value = field.fieldValue();\n\n            this.options.formState = {\n                ...(this.options.formState as Record<string, unknown>),\n                [name]: value,\n            };\n\n            const group = this.formGroupInputSignal();\n            const control = group.get(name);\n            if (control) {\n                control.setValue(value, {emitEvent: false});\n            } else {\n                group.addControl(name, new FormControl(value));\n            }\n        });\n    }\n}",
             "styleUrl": "./adyd-form.css",
             "assetsDirs": [],
             "styleUrlsData": [
                 {
-                    "data": "",
+                    "data": "/* Disposición por defecto: contenido proyectado apilado sobre el formulario. */\n.container {\n    display: grid;\n    grid-template-columns: 1fr;\n}\n\n/* Cuando existe un elemento marcado con [adydFormSide], se pasa a una\n   retícula de dos columnas: contenido lateral a la izquierda y formulario\n   a la derecha. Se aplica solo con CSS (:has()), sin necesidad de que la\n   directiva se instale en el alcance de quien proyecta. */\n.container:has(> [adydFormSide]) {\n    grid-template-columns: minmax(260px, 35%) 1fr;\n    column-gap: 1rem;\n}\n\n/* El elemento marcado ocupa siempre la primera columna, independientemente\n   de su posición en el orden de proyección. */\n.container > :where([adydFormSide]) {\n    order: -1;\n}",
                     "styleUrl": "./adyd-form.css"
                 }
             ],
@@ -2811,7 +2734,7 @@
                 "deprecated": false,
                 "deprecationMessage": "",
                 "args": [],
-                "line": 33,
+                "line": 24,
                 "rawdescription": "\n"
             },
             "extends": [],
@@ -2828,7 +2751,222 @@
                     }
                 ]
             },
-            "templateData": "<div class=\"container\">\n    @if (hasSideContent()) {\n        <!-- Contenido marcado con [adydFormSide] pasa a una columna lateral -->\n        <div class=\"row g-3\">\n            <div class=\"col-md-4 col-xl-3\">\n                <ng-content select=\"[adydFormSide]\"></ng-content>\n            </div>\n            <div class=\"col-md-8 col-xl-9\">\n                <ng-content></ng-content>\n                <formly-form\n                        [form]=\"formGroupInputSignal()\"\n                        [fields]=\"formlyFields()\"\n                        [model]=\"editableModel()\"\n                        [options]=\"options\">\n                </formly-form>\n            </div>\n        </div>\n    } @else {\n        <!-- Disposición por defecto: contenido proyectado sobre el formulario -->\n        <ng-content></ng-content>\n        <formly-form\n                [form]=\"formGroupInputSignal()\"\n                [fields]=\"formlyFields()\"\n                [model]=\"editableModel()\"\n                [options]=\"options\">\n        </formly-form>\n    }\n</div>"
+            "templateData": "<div class=\"container\">\n    <ng-content></ng-content>\n    <formly-form\n            [form]=\"formGroupInputSignal()\"\n            [fields]=\"formlyFields()\"\n            [model]=\"editableModel()\"\n            [options]=\"options\">\n    </formly-form>\n</div>"
+        },
+        {
+            "name": "AdydGrid",
+            "id": "component-AdydGrid-a5f41ddd5a3395873bbe04de8325f114b8ba2f006220f91c76037db76caf1603435db799f7bae1296a419b7fa7d57b0102473a86227d43b92ddf62f458d76cdc",
+            "file": "projects/components/src/lib/adyd-grid/adyd-grid.ts",
+            "changeDetection": "ChangeDetectionStrategy.OnPush",
+            "encapsulation": [],
+            "entryComponents": [],
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "adyd-grid",
+            "styleUrls": [
+                "./adyd-grid.css"
+            ],
+            "styles": [],
+            "templateUrl": [
+                "./adyd-grid.html"
+            ],
+            "templateVariables": [],
+            "viewProviders": [],
+            "hostDirectives": [],
+            "inputsClass": [
+                {
+                    "name": "card",
+                    "coverageIgnore": false,
+                    "defaultValue": "null",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "TemplateRef<{ $implicit: CardItem; item: CardItem }> | null",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "<p>Plantilla que debe contener cada carta individual. Se reutiliza en las celdas\n y se le pasa contexto <code>{ $implicit: item, item }</code> con la <code>CardItem</code> correspondiente\n a cada carta: admite tanto <code>let-item</code> (vía <code>$implicit</code>) como <code>let-item=&quot;item&quot;</code>.</p>\n",
+                    "line": 20,
+                    "rawdescription": "\nPlantilla que debe contener cada carta individual. Se reutiliza en las celdas\n y se le pasa contexto `{ $implicit: item, item }` con la `CardItem` correspondiente\n a cada carta: admite tanto `let-item` (vía `$implicit`) como `let-item=\"item\"`.",
+                    "modifierKind": [
+                        125,
+                        148
+                    ],
+                    "required": false
+                },
+                {
+                    "name": "cardItems",
+                    "coverageIgnore": false,
+                    "defaultValue": "[]",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "CardItem[]",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "<p>Cartas a mostrar en la cuadrícula.</p>\n",
+                    "line": 23,
+                    "rawdescription": "\nCartas a mostrar en la cuadrícula.",
+                    "modifierKind": [
+                        125,
+                        148
+                    ],
+                    "required": false
+                },
+                {
+                    "name": "selectbar",
+                    "coverageIgnore": false,
+                    "defaultValue": "null",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "TemplateRef<unknown> | null",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "<p>Plantilla opcional de la barra de búsqueda/selección, renderizada encima del grid.</p>\n",
+                    "line": 15,
+                    "rawdescription": "\nPlantilla opcional de la barra de búsqueda/selección, renderizada encima del grid.",
+                    "modifierKind": [
+                        125,
+                        148
+                    ],
+                    "required": false
+                }
+            ],
+            "outputsClass": [
+                {
+                    "name": "itemOpen",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "CardItem",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "<p>Se dispara al abrir una carta, devolviendo el item pulsado.</p>\n",
+                    "line": 36,
+                    "rawdescription": "\nSe dispara al abrir una carta, devolviendo el item pulsado.",
+                    "modifierKind": [
+                        125,
+                        148
+                    ],
+                    "required": false
+                }
+            ],
+            "propertiesClass": [
+                {
+                    "name": "cardRows",
+                    "coverageIgnore": false,
+                    "defaultValue": "computed(() => {\n        const items = this.cardItems();\n        const rows: CardItem[][] = [];\n        for (let i = 0; i < items.length; i += AdydGrid.CARDS_PER_ROW) {\n            rows.push(items.slice(i, i + AdydGrid.CARDS_PER_ROW));\n        }\n        return rows;\n    })",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "unknown",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "<p>Agrupa las cartas en filas de 3 para el renderizado.</p>\n",
+                    "line": 26,
+                    "rawdescription": "\nAgrupa las cartas en filas de 3 para el renderizado.",
+                    "modifierKind": [
+                        125,
+                        148
+                    ]
+                },
+                {
+                    "name": "CARDS_PER_ROW",
+                    "coverageIgnore": false,
+                    "defaultValue": "3",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "number",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "<p>Número de cartas por fila en la cuadrícula.</p>\n",
+                    "line": 40,
+                    "rawdescription": "\nNúmero de cartas por fila en la cuadrícula.",
+                    "modifierKind": [
+                        123,
+                        126,
+                        148
+                    ]
+                }
+            ],
+            "methodsClass": [
+                {
+                    "name": "open",
+                    "coverageIgnore": false,
+                    "args": [
+                        {
+                            "name": "item",
+                            "type": "CardItem",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": ""
+                        }
+                    ],
+                    "optional": false,
+                    "returnType": "void",
+                    "typeParameters": [],
+                    "line": 43,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\nMarca la carta pulsada y notifica al consumidor mediante `itemOpen`.",
+                    "description": "<p>Marca la carta pulsada y notifica al consumidor mediante <code>itemOpen</code>.</p>\n",
+                    "modifierKind": [
+                        124
+                    ],
+                    "jsdoctags": [
+                        {
+                            "name": "item",
+                            "type": "CardItem",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": "",
+                            "tagName": {
+                                "text": "param"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "coverageIgnore": false,
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [],
+            "hostListeners": [],
+            "standalone": true,
+            "imports": [
+                {
+                    "name": "NgTemplateOutlet"
+                }
+            ],
+            "description": "",
+            "rawdescription": "\n",
+            "type": "component",
+            "sourceCode": "import {Component, computed, input, output, TemplateRef} from '@angular/core';\nimport {NgTemplateOutlet} from \"@angular/common\";\nimport {CardItem} from \"../model/card-item\";\n\n@Component({\n    imports: [\n        NgTemplateOutlet\n    ],\n  selector: 'adyd-grid',\n  styleUrl: './adyd-grid.css',\n  templateUrl: './adyd-grid.html',\n})\nexport class AdydGrid {\n    /** Plantilla opcional de la barra de búsqueda/selección, renderizada encima del grid. */\n    public readonly selectbar = input<TemplateRef<unknown> | null>(null);\n\n    /** Plantilla que debe contener cada carta individual. Se reutiliza en las celdas\n     *  y se le pasa contexto `{ $implicit: item, item }` con la `CardItem` correspondiente\n     *  a cada carta: admite tanto `let-item` (vía `$implicit`) como `let-item=\"item\"`. */\n    public readonly card = input<TemplateRef<{ $implicit: CardItem; item: CardItem }> | null>(null);\n\n    /** Cartas a mostrar en la cuadrícula. */\n    public readonly cardItems = input<CardItem[]>([]);\n\n    /** Agrupa las cartas en filas de 3 para el renderizado. */\n    public readonly cardRows = computed(() => {\n        const items = this.cardItems();\n        const rows: CardItem[][] = [];\n        for (let i = 0; i < items.length; i += AdydGrid.CARDS_PER_ROW) {\n            rows.push(items.slice(i, i + AdydGrid.CARDS_PER_ROW));\n        }\n        return rows;\n    });\n\n    /** Se dispara al abrir una carta, devolviendo el item pulsado. */\n    public readonly itemOpen = output<CardItem>();\n\n\n    /** Número de cartas por fila en la cuadrícula. */\n    private static readonly CARDS_PER_ROW = 3;\n\n    /** Marca la carta pulsada y notifica al consumidor mediante `itemOpen`. */\n    protected open(item: CardItem): void {\n        this.itemOpen.emit(item);\n    }\n\n}",
+            "styleUrl": "./adyd-grid.css",
+            "assetsDirs": [],
+            "styleUrlsData": [
+                {
+                    "data": "",
+                    "styleUrl": "./adyd-grid.css"
+                }
+            ],
+            "stylesData": "",
+            "extends": [],
+            "relationships": {
+                "incoming": [
+                    {
+                        "name": "GridStoryHost",
+                        "type": "component",
+                        "description": "Host de historia que pasa las plantillas selectbar y card al grid. `cardTemplate` declara `let-item`: el grid le pasa contexto `{ $implic..."
+                    }
+                ],
+                "outgoing": [
+                    {
+                        "name": "NgTemplateOutlet",
+                        "type": "module"
+                    }
+                ]
+            },
+            "templateData": "<div class=\"container\">\n    <div class=\"row mt-5 mb-5\">\n        <ng-container [ngTemplateOutlet]=\"selectbar()\" />\n    </div>\n    @for (row of cardRows(); track $index) {\n        <div class=\"row\">\n                @for (item of row; track item.id) {\n                    <div class=\"col-4\">\n                        <button\n                                type=\"button\"\n                                class=\"adyd-carousel__trigger\"\n                                (click)=\"open(item)\"\n                                [attr.aria-label]=\"'Ver ' + item.title\"\n                        >\n                            <ng-container\n                                    [ngTemplateOutlet]=\"card()\"\n                                    [ngTemplateOutletContext]=\"{ $implicit: item, item: item }\"\n                            />\n                        </button>\n                    </div>\n                }\n        </div>\n    }\n</div>\n\n"
         },
         {
             "name": "AdydImgEditable",
@@ -4929,6 +5067,170 @@
             }
         },
         {
+            "name": "GridStoryHost",
+            "id": "component-GridStoryHost-5d8492bf3e84698433d086742a215c07a4a49920484ae179ff282d665c5e325fffcddb85b0a9b4b495f7d19b5612b7a375b6f796036b9016565995bb9ff3863c",
+            "file": "projects/components/src/lib/adyd-grid/adyd-grid.stories.ts",
+            "changeDetection": "ChangeDetectionStrategy.OnPush",
+            "encapsulation": [],
+            "entryComponents": [],
+            "inputs": [],
+            "outputs": [],
+            "providers": [],
+            "selector": "app-grid-story-host",
+            "styleUrls": [],
+            "styles": [],
+            "template": "<ng-template #selectbarTemplate>\n    <div class=\"d-flex gap-2\">\n        <input type=\"search\" class=\"form-control\" placeholder=\"Buscar carta...\" />\n        <button type=\"button\" class=\"btn btn-outline-secondary\">Filtrar</button>\n    </div>\n</ng-template>\n\n<ng-template #cardTemplate let-item>\n    <adyd-card [id]=\"item.id\" [tooltipText]=\"item.description\" theme=\"parchment\">\n        <img [src]=\"item.url\" [alt]=\"item.title\" />\n    </adyd-card>\n</ng-template>\n\n<adyd-grid\n    [selectbar]=\"selectbarTemplate\"\n    [card]=\"cardTemplate\"\n    [cardItems]=\"cards\"\n    (itemOpen)=\"onItemOpen($event)\"\n></adyd-grid>\n\n@if (lastOpened) {\n    <p class=\"mt-3 text-body-secondary\">\n        Última carta abierta: {{ lastOpened.title }} (id {{ lastOpened.id }})\n    </p>\n}\n",
+            "templateUrl": [],
+            "templateVariables": [],
+            "viewProviders": [],
+            "hostDirectives": [],
+            "inputsClass": [
+                {
+                    "coverageIgnore": false,
+                    "name": "cardCount",
+                    "defaultValue": "demoCards.length",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\nNúmero de cartas visibles del mazo de ejemplo (por defecto, todas).",
+                    "description": "<p>Número de cartas visibles del mazo de ejemplo (por defecto, todas).</p>\n",
+                    "line": 52,
+                    "type": "any",
+                    "decorators": []
+                },
+                {
+                    "coverageIgnore": false,
+                    "name": "items",
+                    "defaultValue": "null",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\nCartas concretas que se pasan como argumento. Si se proporcionan,\n tienen prioridad sobre el recorte por `cardCount`.",
+                    "description": "<p>Cartas concretas que se pasan como argumento. Si se proporcionan,\n tienen prioridad sobre el recorte por <code>cardCount</code>.</p>\n",
+                    "line": 56,
+                    "type": "CardItem[] | null",
+                    "decorators": []
+                }
+            ],
+            "outputsClass": [],
+            "propertiesClass": [
+                {
+                    "name": "lastOpened",
+                    "coverageIgnore": false,
+                    "defaultValue": "null",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "CardItem | null",
+                    "indexKey": "",
+                    "optional": false,
+                    "description": "",
+                    "line": 64,
+                    "rawdescription": "\n",
+                    "modifierKind": [
+                        124
+                    ]
+                }
+            ],
+            "methodsClass": [
+                {
+                    "name": "onItemOpen",
+                    "coverageIgnore": false,
+                    "args": [
+                        {
+                            "name": "item",
+                            "type": "CardItem",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": ""
+                        }
+                    ],
+                    "optional": false,
+                    "returnType": "void",
+                    "typeParameters": [],
+                    "line": 67,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "\nReacciona al output `itemOpen` para demostrar la comunicación del evento.",
+                    "description": "<p>Reacciona al output <code>itemOpen</code> para demostrar la comunicación del evento.</p>\n",
+                    "modifierKind": [
+                        124
+                    ],
+                    "jsdoctags": [
+                        {
+                            "name": "item",
+                            "type": "CardItem",
+                            "optional": false,
+                            "dotDotDotToken": false,
+                            "deprecated": false,
+                            "deprecationMessage": "",
+                            "tagName": {
+                                "text": "param"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "coverageIgnore": false,
+            "deprecated": false,
+            "deprecationMessage": "",
+            "hostBindings": [],
+            "hostListeners": [],
+            "standalone": true,
+            "imports": [
+                {
+                    "name": "AdydGrid"
+                },
+                {
+                    "name": "AdydCard"
+                }
+            ],
+            "description": "<p>Host de historia que pasa las plantillas selectbar y card al grid.\n <code>cardTemplate</code> declara <code>let-item</code>: el grid le pasa contexto <code>{ $implicit }</code>\n (la <code>CardItem</code> correspondiente a cada celda).</p>\n",
+            "rawdescription": "\nHost de historia que pasa las plantillas selectbar y card al grid.\n `cardTemplate` declara `let-item`: el grid le pasa contexto `{ $implicit }`\n (la `CardItem` correspondiente a cada celda).",
+            "type": "component",
+            "sourceCode": "import { Component, Input } from '@angular/core';\nimport { Meta, StoryObj, moduleMetadata } from '@storybook/angular';\nimport { AdydGrid } from './adyd-grid';\nimport { AdydCard } from '../adyd-card/adyd-card';\nimport { CardItem } from '../model/card-item';\n\n/** Datos mock de la historia: un mazo de cartas de ejemplo. */\nconst demoCards: CardItem[] = Array.from({ length: 9 }, (_, index) => ({\n    id: index + 1,\n    url: `https://placehold.co/220x300?text=${index + 1}`,\n    title: `Carta ${index + 1}`,\n    description: 'Muestra de carta para la historia del grid.',\n}));\n\n/** Host de historia que pasa las plantillas selectbar y card al grid.\n *  `cardTemplate` declara `let-item`: el grid le pasa contexto `{ $implicit }`\n *  (la `CardItem` correspondiente a cada celda). */\n@Component({\n    selector: 'app-grid-story-host',\n    standalone: true,\n    imports: [AdydGrid, AdydCard],\n    template: `\n        <ng-template #selectbarTemplate>\n            <div class=\"d-flex gap-2\">\n                <input type=\"search\" class=\"form-control\" placeholder=\"Buscar carta...\" />\n                <button type=\"button\" class=\"btn btn-outline-secondary\">Filtrar</button>\n            </div>\n        </ng-template>\n\n        <ng-template #cardTemplate let-item>\n            <adyd-card [id]=\"item.id\" [tooltipText]=\"item.description\" theme=\"parchment\">\n                <img [src]=\"item.url\" [alt]=\"item.title\" />\n            </adyd-card>\n        </ng-template>\n\n        <adyd-grid\n            [selectbar]=\"selectbarTemplate\"\n            [card]=\"cardTemplate\"\n            [cardItems]=\"cards\"\n            (itemOpen)=\"onItemOpen($event)\"\n        ></adyd-grid>\n\n        @if (lastOpened) {\n            <p class=\"mt-3 text-body-secondary\">\n                Última carta abierta: {{ lastOpened.title }} (id {{ lastOpened.id }})\n            </p>\n        }\n    `,\n})\nclass GridStoryHost {\n    /** Número de cartas visibles del mazo de ejemplo (por defecto, todas). */\n    @Input() cardCount = demoCards.length;\n\n    /** Cartas concretas que se pasan como argumento. Si se proporcionan,\n     *  tienen prioridad sobre el recorte por `cardCount`. */\n    @Input() items: CardItem[] | null = null;\n\n    /** Mocks de `CardItem[]` que el grid recorre con `@for`: las pasadas como\n     *  argumento o, si no, recortadas del mazo a `cardCount`. */\n    protected get cards(): CardItem[] {\n        return this.items ?? demoCards.slice(0, this.cardCount);\n    }\n\n    protected lastOpened: CardItem | null = null;\n\n    /** Reacciona al output `itemOpen` para demostrar la comunicación del evento. */\n    protected onItemOpen(item: CardItem): void {\n        this.lastOpened = item;\n    }\n}\n\nconst meta: Meta<AdydGrid> = {\n    title: 'Organismos/AdydGrid',\n    component: AdydGrid,\n    tags: ['autodocs'],\n    decorators: [moduleMetadata({ imports: [GridStoryHost] })],\n};\n\nexport default meta;\ntype Story = StoryObj<AdydGrid>;\n\n/** Muestra el grid completo con datos mock: buscador arriba y fila de cartas. */\nexport const Basico: Story = {\n    render: () => ({\n        template: `<app-grid-story-host></app-grid-story-host>`,\n    }),\n};\n\n/** Cartas concretas para la variante de seis: se pasan como argumento al host. */\nconst seisCards: CardItem[] = demoCards.slice(0, 6);\n\n/** Variante con 6 cartas pasadas como argumento: se reparten en dos filas de 3. */\nexport const SeisCartas: Story = {\n    render: () => ({\n        props: { items: seisCards },\n        template: `<app-grid-story-host [items]=\"items\"></app-grid-story-host>`,\n    }),\n};",
+            "assetsDirs": [],
+            "styleUrlsData": "",
+            "stylesData": "",
+            "jsdoctags": [
+                {
+                    "pos": 576,
+                    "end": 779,
+                    "kind": 321,
+                    "id": 0,
+                    "flags": 16777216,
+                    "modifierFlagsCache": 0,
+                    "transformFlags": 0,
+                    "comment": "Host de historia que pasa las plantillas selectbar y card al grid.\n`cardTemplate` declara `let-item`: el grid le pasa contexto `{ $implicit }`\n(la `CardItem` correspondiente a cada celda)."
+                }
+            ],
+            "extends": [],
+            "accessors": {
+                "cards": {
+                    "name": "cards",
+                    "getSignature": {
+                        "name": "cards",
+                        "type": "[]",
+                        "returnType": "CardItem[]",
+                        "line": 60,
+                        "rawdescription": "\nMocks de `CardItem[]` que el grid recorre con `@for`: las pasadas como\n argumento o, si no, recortadas del mazo a `cardCount`.",
+                        "description": "<p>Mocks de <code>CardItem[]</code> que el grid recorre con <code>@for</code>: las pasadas como\n argumento o, si no, recortadas del mazo a <code>cardCount</code>.</p>\n"
+                    }
+                }
+            },
+            "relationships": {
+                "incoming": [],
+                "outgoing": [
+                    {
+                        "name": "AdydGrid",
+                        "type": "component"
+                    },
+                    {
+                        "name": "AdydCard",
+                        "type": "component"
+                    }
+                ]
+            }
+        },
+        {
             "name": "HeaderComponent",
             "id": "component-HeaderComponent-d444c967236c860e83de019719be2a91328f65c987ef05b611325c2dd2415ec3ea051e9c269d9765b080f9351330ead4ad258df3f6567d9e51fd0b00893b3e07",
             "file": "projects/components/src/stories/header.component.ts",
@@ -5900,12 +6202,14 @@
                 "name": "Basico",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts",
+                "file": "projects/components/src/lib/adyd-grid/adyd-grid.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Story",
-                "defaultValue": "{}"
+                "defaultValue": "{\n    render: () => ({\n        template: `<app-grid-story-host></app-grid-story-host>`,\n    }),\n}",
+                "rawdescription": "Muestra el grid completo con datos mock: buscador arriba y fila de cartas.",
+                "description": "<p>Muestra el grid completo con datos mock: buscador arriba y fila de cartas.</p>\n"
             },
             {
                 "name": "Basico",
@@ -5919,6 +6223,17 @@
                 "defaultValue": "{\n  render: () => ({\n    template: `<app-modal-story-host></app-modal-story-host>`,\n  }),\n}",
                 "rawdescription": "Abre el modal con un contenido de ejemplo que solo muestra un h1.",
                 "description": "<p>Abre el modal con un contenido de ejemplo que solo muestra un h1.</p>\n"
+            },
+            {
+                "name": "Basico",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{}"
             },
             {
                 "name": "buttons",
@@ -6001,7 +6316,7 @@
                 "name": "createMockAuth",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-navbar/adyd-navbar.stories.ts",
+                "file": "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
@@ -6012,7 +6327,7 @@
                 "name": "createMockAuth",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts",
+                "file": "projects/components/src/lib/adyd-navbar/adyd-navbar.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
@@ -6100,17 +6415,6 @@
                 "name": "Default",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts",
-                "coverageIgnore": false,
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Story",
-                "defaultValue": "{\n  args: {},\n}"
-            },
-            {
-                "name": "Default",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
                 "file": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
@@ -6122,12 +6426,12 @@
                 "name": "Default",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-navbar/adyd-navbar.stories.ts",
+                "file": "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Story",
-                "defaultValue": "{\n  render: () => ({\n    template: `<adyd-navbar></adyd-navbar>`,\n  }),\n}"
+                "defaultValue": "{\n  args: {},\n}"
             },
             {
                 "name": "Default",
@@ -6139,6 +6443,17 @@
                 "deprecationMessage": "",
                 "type": "Story",
                 "defaultValue": "{\n  render: () => ({\n    template: `\n      <adyd-nav-tab>\n        <ng-template adydTab title=\"Inicio\">\n          <h3>Inicio</h3>\n          <p>Contenido de la pestaña Inicio.</p>\n        </ng-template>\n\n        <ng-template adydTab title=\"Perfil\">\n          <h3>Perfil</h3>\n          <p>Datos del usuario.</p>\n        </ng-template>\n\n        <ng-template adydTab title=\"Proyectos\">\n          <h3>Proyectos</h3>\n          <ul>\n            <li>Proyecto A</li>\n            <li>Proyecto B</li>\n          </ul>\n        </ng-template>\n\n        <ng-template adydTab title=\"Equipo\">\n          <h3>Equipo</h3>\n          <p>Miembros del equipo.</p>\n        </ng-template>\n\n        <ng-template adydTab title=\"Ajustes\">\n          <h3>Ajustes</h3>\n          <p>Configuración de la cuenta.</p>\n        </ng-template>\n      </adyd-nav-tab>\n    `,\n  }),\n}"
+            },
+            {
+                "name": "Default",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-navbar/adyd-navbar.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{\n  render: () => ({\n    template: `<adyd-navbar></adyd-navbar>`,\n  }),\n}"
             },
             {
                 "name": "Default",
@@ -6172,6 +6487,19 @@
                 "deprecationMessage": "",
                 "type": "Story",
                 "defaultValue": "{\n  render: () => ({\n    template: `\n      <div class=\"p-4\">\n        <span tooltipText=\"Este es un tooltip con placement por defecto (top)\">\n          Pasa el mouse por aquí\n        </span>\n      </div>\n    `,\n  }),\n}"
+            },
+            {
+                "name": "demoCards",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-grid/adyd-grid.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "CardItem[]",
+                "defaultValue": "Array.from({ length: 9 }, (_, index) => ({\n    id: index + 1,\n    url: `https://placehold.co/220x300?text=${index + 1}`,\n    title: `Carta ${index + 1}`,\n    description: 'Muestra de carta para la historia del grid.',\n}))",
+                "rawdescription": "Datos mock de la historia: un mazo de cartas de ejemplo.",
+                "description": "<p>Datos mock de la historia: un mazo de cartas de ejemplo.</p>\n"
             },
             {
                 "name": "Editable",
@@ -6388,23 +6716,23 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts",
-                "coverageIgnore": false,
-                "deprecated": false,
-                "deprecationMessage": "",
-                "type": "Meta<AdydError404>",
-                "defaultValue": "{\n  component: AdydError404,\n  title: 'Error/404',\n  tags: ['autodocs'],\n  render: (args) => ({\n    props: args,\n    template: `<adyd-error-404></adyd-error-404>`,\n  }),\n}"
-            },
-            {
-                "name": "meta",
-                "ctype": "miscellaneous",
-                "subtype": "variable",
                 "file": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
                 "type": "Meta<AdydChip>",
                 "defaultValue": "{\n  title: 'Átomos/AdydChip',\n  component: AdydChip,\n  tags: ['autodocs'],\n  args: {\n    adydChipItemInputSignal: chipBase,\n    outputSignal: fn(),\n  },\n  argTypes: {\n    adydChipItemInputSignal: {\n      control: 'object',\n      description: 'Datos del chip: id, label y estado del marcador (direction).',\n    },\n    outputSignal: {\n      control: false,\n      description: 'Emite el chip con el estado del marcador invertido al pulsarlo.',\n    },\n  },\n}"
+            },
+            {
+                "name": "meta",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Meta<AdydError404>",
+                "defaultValue": "{\n  component: AdydError404,\n  title: 'Error/404',\n  tags: ['autodocs'],\n  render: (args) => ({\n    props: args,\n    template: `<adyd-error-404></adyd-error-404>`,\n  }),\n}"
             },
             {
                 "name": "meta",
@@ -6421,6 +6749,17 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-grid/adyd-grid.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Meta<AdydGrid>",
+                "defaultValue": "{\n    title: 'Organismos/AdydGrid',\n    component: AdydGrid,\n    tags: ['autodocs'],\n    decorators: [moduleMetadata({ imports: [GridStoryHost] })],\n}"
+            },
+            {
+                "name": "meta",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
                 "file": "projects/components/src/lib/adyd-img-editable/adyd-img-editable.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
@@ -6432,12 +6771,12 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts",
+                "file": "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
-                "type": "Meta<AdydNavBarCustom>",
-                "defaultValue": "{\n  title: 'Moléculas/AdydNavBarCustom',\n  component: AdydNavBarCustom,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      imports: [FormlyModule.forRoot(), FormlyBootstrapModule],\n    }),\n  ],\n  args: { selectArray: selectFields, selectModel: {}, buttonArray: buttons },\n}"
+                "type": "Meta<AdydMenu>",
+                "defaultValue": "{\n  title: 'Moléculas/AdydMenu',\n  component: AdydMenu,\n  tags: ['autodocs'],\n  argTypes: {\n    menuName: { control: 'text', description: 'Nombre del menú' },\n    menuElements: { control: 'object', description: 'Lista de elementos del menú' },\n    logout: { control: 'boolean', description: 'Mostrar opción de logout' },\n  },\n  decorators: [\n    moduleMetadata({\n      imports: [AdydMenu],\n      providers: [\n        { provide: AUTH_SERVICE, useValue: createMockAuth('player') },\n      ],\n    }),\n  ],\n}"
             },
             {
                 "name": "meta",
@@ -6454,12 +6793,12 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-navbar/adyd-navbar.stories.ts",
+                "file": "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
-                "type": "Meta<AdydNavbar>",
-                "defaultValue": "{\n  title: 'Organismos/AdydNavbar',\n  component: AdydNavbar,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      providers: [\n        { provide: AUTH_SERVICE, useValue: createMockAuth('player') },\n      ],\n    }),\n  ],\n}"
+                "type": "Meta<AdydNavBarCustom>",
+                "defaultValue": "{\n  title: 'Moléculas/AdydNavBarCustom',\n  component: AdydNavBarCustom,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      imports: [FormlyModule.forRoot(), FormlyBootstrapModule],\n    }),\n  ],\n  args: { selectArray: selectFields, selectModel: {}, buttonArray: buttons },\n}"
             },
             {
                 "name": "meta",
@@ -6476,12 +6815,12 @@
                 "name": "meta",
                 "ctype": "miscellaneous",
                 "subtype": "variable",
-                "file": "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts",
+                "file": "projects/components/src/lib/adyd-navbar/adyd-navbar.stories.ts",
                 "coverageIgnore": false,
                 "deprecated": false,
                 "deprecationMessage": "",
-                "type": "Meta<AdydMenu>",
-                "defaultValue": "{\n  title: 'Moléculas/AdydMenu',\n  component: AdydMenu,\n  tags: ['autodocs'],\n  argTypes: {\n    menuName: { control: 'text', description: 'Nombre del menú' },\n    menuElements: { control: 'object', description: 'Lista de elementos del menú' },\n    logout: { control: 'boolean', description: 'Mostrar opción de logout' },\n  },\n  decorators: [\n    moduleMetadata({\n      imports: [AdydMenu],\n      providers: [\n        { provide: AUTH_SERVICE, useValue: createMockAuth('player') },\n      ],\n    }),\n  ],\n}"
+                "type": "Meta<AdydNavbar>",
+                "defaultValue": "{\n  title: 'Organismos/AdydNavbar',\n  component: AdydNavbar,\n  tags: ['autodocs'],\n  decorators: [\n    moduleMetadata({\n      providers: [\n        { provide: AUTH_SERVICE, useValue: createMockAuth('player') },\n      ],\n    }),\n  ],\n}"
             },
             {
                 "name": "meta",
@@ -6669,6 +7008,32 @@
                 "deprecationMessage": "",
                 "type": "Story",
                 "defaultValue": "{\n  args: {\n    label: 'Button',\n  },\n}"
+            },
+            {
+                "name": "seisCards",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-grid/adyd-grid.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "CardItem[]",
+                "defaultValue": "demoCards.slice(0, 6)",
+                "rawdescription": "Cartas concretas para la variante de seis: se pasan como argumento al host.",
+                "description": "<p>Cartas concretas para la variante de seis: se pasan como argumento al host.</p>\n"
+            },
+            {
+                "name": "SeisCartas",
+                "ctype": "miscellaneous",
+                "subtype": "variable",
+                "file": "projects/components/src/lib/adyd-grid/adyd-grid.stories.ts",
+                "coverageIgnore": false,
+                "deprecated": false,
+                "deprecationMessage": "",
+                "type": "Story",
+                "defaultValue": "{\n    render: () => ({\n        props: { items: seisCards },\n        template: `<app-grid-story-host [items]=\"items\"></app-grid-story-host>`,\n    }),\n}",
+                "rawdescription": "Variante con 6 cartas pasadas como argumento: se reparten en dos filas de 3.",
+                "description": "<p>Variante con 6 cartas pasadas como argumento: se reparten en dos filas de 3.</p>\n"
             },
             {
                 "name": "selectFields",
@@ -6973,8 +7338,8 @@
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
                 "coverageIgnore": false,
-                "rawtype": "StoryObj<AdydError404>",
-                "file": "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts",
+                "rawtype": "StoryObj<AdydChip>",
+                "file": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "rawdescription": "",
@@ -6986,8 +7351,8 @@
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
                 "coverageIgnore": false,
-                "rawtype": "StoryObj<AdydChip>",
-                "file": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
+                "rawtype": "StoryObj<AdydError404>",
+                "file": "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "rawdescription": "",
@@ -7012,6 +7377,19 @@
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
                 "coverageIgnore": false,
+                "rawtype": "StoryObj<AdydGrid>",
+                "file": "projects/components/src/lib/adyd-grid/adyd-grid.stories.ts",
+                "deprecated": false,
+                "deprecationMessage": "",
+                "rawdescription": "",
+                "description": "",
+                "kind": 184
+            },
+            {
+                "name": "Story",
+                "ctype": "miscellaneous",
+                "subtype": "typealias",
+                "coverageIgnore": false,
                 "rawtype": "StoryObj<AdydImgEditable>",
                 "file": "projects/components/src/lib/adyd-img-editable/adyd-img-editable.stories.ts",
                 "deprecated": false,
@@ -7025,8 +7403,8 @@
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
                 "coverageIgnore": false,
-                "rawtype": "StoryObj<AdydNavBarCustom>",
-                "file": "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts",
+                "rawtype": "StoryObj<AdydMenu>",
+                "file": "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "rawdescription": "",
@@ -7051,8 +7429,8 @@
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
                 "coverageIgnore": false,
-                "rawtype": "StoryObj<AdydNavbar>",
-                "file": "projects/components/src/lib/adyd-navbar/adyd-navbar.stories.ts",
+                "rawtype": "StoryObj<AdydNavBarCustom>",
+                "file": "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "rawdescription": "",
@@ -7077,8 +7455,8 @@
                 "ctype": "miscellaneous",
                 "subtype": "typealias",
                 "coverageIgnore": false,
-                "rawtype": "StoryObj<AdydMenu>",
-                "file": "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts",
+                "rawtype": "StoryObj<AdydNavbar>",
+                "file": "projects/components/src/lib/adyd-navbar/adyd-navbar.stories.ts",
                 "deprecated": false,
                 "deprecationMessage": "",
                 "rawdescription": "",
@@ -7625,6 +8003,97 @@
                     "defaultValue": "{\n  nombre: 'Camiseta roja',\n  descripcion: 'Algoda 100% algodón, talla M.',\n}"
                 }
             ],
+            "projects/components/src/lib/adyd-grid/adyd-grid.stories.ts": [
+                {
+                    "name": "Basico",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/components/src/lib/adyd-grid/adyd-grid.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{\n    render: () => ({\n        template: `<app-grid-story-host></app-grid-story-host>`,\n    }),\n}",
+                    "rawdescription": "Muestra el grid completo con datos mock: buscador arriba y fila de cartas.",
+                    "description": "<p>Muestra el grid completo con datos mock: buscador arriba y fila de cartas.</p>\n"
+                },
+                {
+                    "name": "demoCards",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/components/src/lib/adyd-grid/adyd-grid.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "CardItem[]",
+                    "defaultValue": "Array.from({ length: 9 }, (_, index) => ({\n    id: index + 1,\n    url: `https://placehold.co/220x300?text=${index + 1}`,\n    title: `Carta ${index + 1}`,\n    description: 'Muestra de carta para la historia del grid.',\n}))",
+                    "rawdescription": "Datos mock de la historia: un mazo de cartas de ejemplo.",
+                    "description": "<p>Datos mock de la historia: un mazo de cartas de ejemplo.</p>\n"
+                },
+                {
+                    "name": "meta",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/components/src/lib/adyd-grid/adyd-grid.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Meta<AdydGrid>",
+                    "defaultValue": "{\n    title: 'Organismos/AdydGrid',\n    component: AdydGrid,\n    tags: ['autodocs'],\n    decorators: [moduleMetadata({ imports: [GridStoryHost] })],\n}"
+                },
+                {
+                    "name": "seisCards",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/components/src/lib/adyd-grid/adyd-grid.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "CardItem[]",
+                    "defaultValue": "demoCards.slice(0, 6)",
+                    "rawdescription": "Cartas concretas para la variante de seis: se pasan como argumento al host.",
+                    "description": "<p>Cartas concretas para la variante de seis: se pasan como argumento al host.</p>\n"
+                },
+                {
+                    "name": "SeisCartas",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/components/src/lib/adyd-grid/adyd-grid.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{\n    render: () => ({\n        props: { items: seisCards },\n        template: `<app-grid-story-host [items]=\"items\"></app-grid-story-host>`,\n    }),\n}",
+                    "rawdescription": "Variante con 6 cartas pasadas como argumento: se reparten en dos filas de 3.",
+                    "description": "<p>Variante con 6 cartas pasadas como argumento: se reparten en dos filas de 3.</p>\n"
+                }
+            ],
+            "projects/components/src/lib/adyd-modal/adyd-modal.stories.ts": [
+                {
+                    "name": "Basico",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/components/src/lib/adyd-modal/adyd-modal.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Story",
+                    "defaultValue": "{\n  render: () => ({\n    template: `<app-modal-story-host></app-modal-story-host>`,\n  }),\n}",
+                    "rawdescription": "Abre el modal con un contenido de ejemplo que solo muestra un h1.",
+                    "description": "<p>Abre el modal con un contenido de ejemplo que solo muestra un h1.</p>\n"
+                },
+                {
+                    "name": "meta",
+                    "ctype": "miscellaneous",
+                    "subtype": "variable",
+                    "file": "projects/components/src/lib/adyd-modal/adyd-modal.stories.ts",
+                    "coverageIgnore": false,
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "type": "Meta<AdydModal>",
+                    "defaultValue": "{\n  title: 'Organismos/AdydModal',\n  component: AdydModal,\n  tags: ['autodocs'],\n  decorators: [moduleMetadata({ imports: [ModalStoryHost] })],\n}"
+                }
+            ],
             "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts": [
                 {
                     "name": "Basico",
@@ -7680,32 +8149,6 @@
                     "deprecationMessage": "",
                     "type": "Story",
                     "defaultValue": "{ args: { selectArray: [], buttonArray: [] } }"
-                }
-            ],
-            "projects/components/src/lib/adyd-modal/adyd-modal.stories.ts": [
-                {
-                    "name": "Basico",
-                    "ctype": "miscellaneous",
-                    "subtype": "variable",
-                    "file": "projects/components/src/lib/adyd-modal/adyd-modal.stories.ts",
-                    "coverageIgnore": false,
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "Story",
-                    "defaultValue": "{\n  render: () => ({\n    template: `<app-modal-story-host></app-modal-story-host>`,\n  }),\n}",
-                    "rawdescription": "Abre el modal con un contenido de ejemplo que solo muestra un h1.",
-                    "description": "<p>Abre el modal con un contenido de ejemplo que solo muestra un h1.</p>\n"
-                },
-                {
-                    "name": "meta",
-                    "ctype": "miscellaneous",
-                    "subtype": "variable",
-                    "file": "projects/components/src/lib/adyd-modal/adyd-modal.stories.ts",
-                    "coverageIgnore": false,
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "type": "Meta<AdydModal>",
-                    "defaultValue": "{\n  title: 'Organismos/AdydModal',\n  component: AdydModal,\n  tags: ['autodocs'],\n  decorators: [moduleMetadata({ imports: [ModalStoryHost] })],\n}"
                 }
             ],
             "projects/components/src/lib/adyd-carousel/adyd-carousel.stories.ts": [
@@ -8455,21 +8898,6 @@
                     "kind": 184
                 }
             ],
-            "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts": [
-                {
-                    "name": "Story",
-                    "ctype": "miscellaneous",
-                    "subtype": "typealias",
-                    "coverageIgnore": false,
-                    "rawtype": "StoryObj<AdydError404>",
-                    "file": "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts",
-                    "deprecated": false,
-                    "deprecationMessage": "",
-                    "rawdescription": "",
-                    "description": "",
-                    "kind": 184
-                }
-            ],
             "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts": [
                 {
                     "name": "Story",
@@ -8478,6 +8906,21 @@
                     "coverageIgnore": false,
                     "rawtype": "StoryObj<AdydChip>",
                     "file": "projects/components/src/lib/adyd-chip/adyd-chip.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "",
+                    "description": "",
+                    "kind": 184
+                }
+            ],
+            "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts": [
+                {
+                    "name": "Story",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "coverageIgnore": false,
+                    "rawtype": "StoryObj<AdydError404>",
+                    "file": "projects/components/src/lib/adyd-error-404/adyd-error-404.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "",
@@ -8500,6 +8943,21 @@
                     "kind": 184
                 }
             ],
+            "projects/components/src/lib/adyd-grid/adyd-grid.stories.ts": [
+                {
+                    "name": "Story",
+                    "ctype": "miscellaneous",
+                    "subtype": "typealias",
+                    "coverageIgnore": false,
+                    "rawtype": "StoryObj<AdydGrid>",
+                    "file": "projects/components/src/lib/adyd-grid/adyd-grid.stories.ts",
+                    "deprecated": false,
+                    "deprecationMessage": "",
+                    "rawdescription": "",
+                    "description": "",
+                    "kind": 184
+                }
+            ],
             "projects/components/src/lib/adyd-img-editable/adyd-img-editable.stories.ts": [
                 {
                     "name": "Story",
@@ -8515,14 +8973,14 @@
                     "kind": 184
                 }
             ],
-            "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts": [
+            "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts": [
                 {
                     "name": "Story",
                     "ctype": "miscellaneous",
                     "subtype": "typealias",
                     "coverageIgnore": false,
-                    "rawtype": "StoryObj<AdydNavBarCustom>",
-                    "file": "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts",
+                    "rawtype": "StoryObj<AdydMenu>",
+                    "file": "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "",
@@ -8545,14 +9003,14 @@
                     "kind": 184
                 }
             ],
-            "projects/components/src/lib/adyd-navbar/adyd-navbar.stories.ts": [
+            "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts": [
                 {
                     "name": "Story",
                     "ctype": "miscellaneous",
                     "subtype": "typealias",
                     "coverageIgnore": false,
-                    "rawtype": "StoryObj<AdydNavbar>",
-                    "file": "projects/components/src/lib/adyd-navbar/adyd-navbar.stories.ts",
+                    "rawtype": "StoryObj<AdydNavBarCustom>",
+                    "file": "projects/components/src/lib/adyd-nav-bar-custom/adyd-nav-bar-custom.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "",
@@ -8575,14 +9033,14 @@
                     "kind": 184
                 }
             ],
-            "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts": [
+            "projects/components/src/lib/adyd-navbar/adyd-navbar.stories.ts": [
                 {
                     "name": "Story",
                     "ctype": "miscellaneous",
                     "subtype": "typealias",
                     "coverageIgnore": false,
-                    "rawtype": "StoryObj<AdydMenu>",
-                    "file": "projects/components/src/lib/adyd-menu/adyd-menu.stories.ts",
+                    "rawtype": "StoryObj<AdydNavbar>",
+                    "file": "projects/components/src/lib/adyd-navbar/adyd-navbar.stories.ts",
                     "deprecated": false,
                     "deprecationMessage": "",
                     "rawdescription": "",
@@ -8703,7 +9161,7 @@
         "children": []
     },
     "coverage": {
-        "count": 6,
+        "count": 9,
         "status": "low",
         "files": [
             {
@@ -9037,9 +9495,87 @@
                 "type": "component",
                 "linktype": "component",
                 "name": "AdydForm",
-                "coveragePercent": 16,
-                "coverageCount": "2/12",
+                "coveragePercent": 28,
+                "coverageCount": "2/7",
+                "status": "medium"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-grid/adyd-grid.stories.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "GridStoryHost",
+                "coveragePercent": 80,
+                "coverageCount": "4/5",
+                "status": "very-good"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-grid/adyd-grid.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "Basico",
+                "coveragePercent": 100,
+                "coverageCount": "1/1",
+                "status": "very-good"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-grid/adyd-grid.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "demoCards",
+                "coveragePercent": 100,
+                "coverageCount": "1/1",
+                "status": "very-good"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-grid/adyd-grid.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "meta",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
                 "status": "low"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-grid/adyd-grid.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "seisCards",
+                "coveragePercent": 100,
+                "coverageCount": "1/1",
+                "status": "very-good"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-grid/adyd-grid.stories.ts",
+                "type": "variable",
+                "linktype": "miscellaneous",
+                "linksubtype": "variable",
+                "name": "SeisCartas",
+                "coveragePercent": 100,
+                "coverageCount": "1/1",
+                "status": "very-good"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-grid/adyd-grid.stories.ts",
+                "type": "type alias",
+                "linktype": "miscellaneous",
+                "linksubtype": "typealias",
+                "name": "Story",
+                "coveragePercent": 0,
+                "coverageCount": "0/1",
+                "status": "low"
+            },
+            {
+                "filePath": "projects/components/src/lib/adyd-grid/adyd-grid.ts",
+                "type": "component",
+                "linktype": "component",
+                "name": "AdydGrid",
+                "coveragePercent": 87,
+                "coverageCount": "7/8",
+                "status": "very-good"
             },
             {
                 "filePath": "projects/components/src/lib/adyd-img-editable/adyd-img-editable.stories.ts",
