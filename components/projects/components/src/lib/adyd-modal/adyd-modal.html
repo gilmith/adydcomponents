@@ -1,4 +1,4 @@
-<dialog #dialogEl class="adyd-dialog" [id]="dialogId()" [attr.aria-labelledby]="titleId()" (click)="onBackdropClick($event)">
+<dialog #dialogEl class="adyd-dialog adyd-carousel__lightbox" [id]="dialogId()" [attr.aria-labelledby]="titleId()" (click)="onBackdropClick($event)">
     <div class="adyd-dialog__header">
         <h1 class="adyd-dialog__title" [id]="titleId()">{{ title() }}</h1>
         <button type="button" class="adyd-dialog__close" aria-label="Cerrar" (click)="close()"></button>
