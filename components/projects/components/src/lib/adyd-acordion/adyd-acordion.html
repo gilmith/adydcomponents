@@ -1,0 +1,13 @@
+<div class="accordion">
+    <details class="accordion-item adyd-accordion__item" name="this.name()" open
+             [class.is-active]="active()">
+        <summary class="accordion-header adyd-accordion__header"
+                 (click)="toggleActive()">
+            {{this.title()}}
+            <i class="bi bi-chevron-down" aria-hidden="true"></i>
+        </summary>
+        <div class="accordion-body">
+            <ng-content></ng-content>
+        </div>
+    </details>
+</div>

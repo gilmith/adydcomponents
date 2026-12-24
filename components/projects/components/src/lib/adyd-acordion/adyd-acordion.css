@@ -1,0 +1,26 @@
+.adyd-accordion__item {
+    background: linear-gradient(180deg, #f4e6c1 0%, #e8d2a0 100%);
+    border: 2px solid #8c6a32;
+    border-radius: 6px;
+}
+.adyd-accordion__header {
+    background: linear-gradient(180deg, #2d1e12 0%, #1d120a 100%);
+    color: #f3d799;
+}
+
+/* Estado activo: cambia los colores del item y del header */
+.adyd-accordion__item.is-active {
+    border-color: #f0c869;
+    box-shadow: 0 0 10px rgba(240, 200, 105, 0.45);
+    background: linear-gradient(180deg, #ffe9b3 0%, #f0c869 100%);
+}
+
+.adyd-accordion__item.is-active .adyd-accordion__header {
+    background: linear-gradient(180deg, #4a331d 0%, #2d1e12 100%);
+    color: #ffe9b3;
+}
+
+.adyd-accordion__item.is-active .bi-chevron-down {
+    transform: rotate(180deg);
+    transition: transform 0.2s ease;
+}
